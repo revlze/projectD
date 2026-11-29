@@ -151,13 +151,4 @@ USD is computed from the recorded tokens at the list prices on the [Mistral pric
 
 Total tokens and billed work rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Most of them arrive on turns where the phase changes the tool set: such turns carry 18.6k of the 22.2k uncached tokens of A/VBC (cached share 49%, against 95% when the tools stay the same), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool set changes together with the phase, so this is an association and not an isolated effect; keeping one tool schema for all phases would test it. E5 ran a day after E2.
 
-Money for the whole account, from the provider's usage page (1 November to 29 November 2026 16:07, UTC+2):
-
-| Model | Usage type on the page | API requests | Cost, USD |
-| --- | --- | ---: | ---: |
-| deepseek-v4-1-flash-1017 | Vibe Code | 79.44k | 26.14 |
-| deepseek-v4-1-flash-1017 | Completion | 54.25k | 14.74 |
-| mistral-small-2603 | Completion | 40.66k | 4.71 |
-| Total | | 174.35k | 45.59 |
-
-These are account totals, not costs of E2 or of one method. They also cover development, smoke and discarded runs, AgentBeats and any other use of these models on the account. The usage type follows the request metadata the client sent (`call_source`, added on 26 November); it is the provider's label for the same kind of requests. The figures are usage valued by the provider and covered by the plan's included allowance.
+Total API spend for both models on the account, 1-29 November 2026, including development runs: $45.59 (DeepSeek $40.88, Mistral Small $4.71).
