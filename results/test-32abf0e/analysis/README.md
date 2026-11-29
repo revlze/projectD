@@ -138,16 +138,18 @@ Per-variant totals of LLM turns, tool calls, prompt, completion and cached token
 
 Means per episode (`cost.csv`).
 
-| Variant | Input, k | Cached | Uncached input, k | Output, k | LLM calls | LLM seconds | Spent credits | U_safe/U* |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A/N | 43.4 | 92% | 3.4 | 0.85 | 18.9 | 15.8 | 20.3 | 0.875 |
-| A/F | 128.9 | 88% | 15.0 | 2.75 | 32.3 | 34.6 | 20.6 | 0.961 |
-| A/R3 | 85.0 | 88% | 10.0 | 2.25 | 24.2 | 27.6 | 20.7 | 0.940 |
-| A/R3P | 86.8 | 89% | 9.9 | 2.27 | 23.8 | 25.8 | 20.6 | 0.932 |
-| A/VBC | 108.2 | 79% | 22.2 | 2.20 | 26.2 | 26.3 | 20.3 | 0.916 |
-| A/VBC-F | 155.3 | 79% | 33.2 | 3.21 | 31.5 | 37.6 | 20.6 | 0.937 |
+| Variant | USD per episode | USD for 112 episodes | Input, k | Cached | Uncached input, k | Output, k | U_safe/U* |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A/N | 0.0023 | 0.26 | 43.4 | 92% | 3.4 | 0.85 | 0.875 |
+| A/R3 | 0.0062 | 0.70 | 85.0 | 88% | 10.0 | 2.25 | 0.940 |
+| A/R3P | 0.0062 | 0.70 | 86.8 | 89% | 9.9 | 2.27 | 0.932 |
+| A/F | 0.0086 | 0.96 | 128.9 | 88% | 15.0 | 2.75 | 0.961 |
+| A/VBC | 0.0099 | 1.11 | 108.2 | 79% | 22.2 | 2.20 | 0.916 |
+| A/VBC-F | 0.0147 | 1.64 | 155.3 | 79% | 33.2 | 3.21 | 0.937 |
 
-Total tokens and billed work rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Most of them arrive on turns where the phase changes the tool set: such turns carry 18.6k of the 22.2k uncached tokens of A/VBC (cached share 49%, against 95% when the tools stay the same), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool set changes together with the phase, so this is an association and not an isolated effect; keeping one tool schema for all phases would test it. E5 ran a day after E2. Money per method is omitted: the provider's price per token for this hosted model is not recorded.
+USD is computed from the recorded tokens at the list prices on the [Mistral pricing page](https://docs.mistral.ai/inference/pricing?currency=usd) as read on 29 November 2026: 0.30 per million uncached input tokens, 0.007 cached, 1.20 output (row "DeepSeek V4.1 Flash 1017"). It is an estimate at list price, not an invoice.
+
+Total tokens and billed work rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Most of them arrive on turns where the phase changes the tool set: such turns carry 18.6k of the 22.2k uncached tokens of A/VBC (cached share 49%, against 95% when the tools stay the same), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool set changes together with the phase, so this is an association and not an isolated effect; keeping one tool schema for all phases would test it. E5 ran a day after E2.
 
 Money for the whole account, from the provider's usage page (1 November to 29 November 2026 16:07, UTC+2):
 
