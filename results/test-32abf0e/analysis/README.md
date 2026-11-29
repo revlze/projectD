@@ -133,3 +133,29 @@ All differences from delay 1 are within ±0.011. In A/R3P at delay 8, messages p
 ## Usage (`usage.csv`)
 
 Per-variant totals of LLM turns, tool calls, prompt, completion and cached tokens, HTTP attempts and LLM time. Free messaging is the most expensive baseline: E2 A/F uses 14.4M prompt tokens over 112 episodes, against 4.9M for A/N and 12.1M for A/VBC. Reasoning tokens are 0 everywhere (`reasoning_effort="none"`).
+
+## Actual cost
+
+Means per episode (`cost.csv`).
+
+| Variant | Input, k | Cached | Uncached input, k | Output, k | LLM calls | LLM seconds | Spent credits | U_safe/U* |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A/N | 43.4 | 92% | 3.4 | 0.85 | 18.9 | 15.8 | 20.3 | 0.875 |
+| A/F | 128.9 | 88% | 15.0 | 2.75 | 32.3 | 34.6 | 20.6 | 0.961 |
+| A/R3 | 85.0 | 88% | 10.0 | 2.25 | 24.2 | 27.6 | 20.7 | 0.940 |
+| A/R3P | 86.8 | 89% | 9.9 | 2.27 | 23.8 | 25.8 | 20.6 | 0.932 |
+| A/VBC | 108.2 | 79% | 22.2 | 2.20 | 26.2 | 26.3 | 20.3 | 0.916 |
+| A/VBC-F | 155.3 | 79% | 33.2 | 3.21 | 31.5 | 37.6 | 20.6 | 0.937 |
+
+Total tokens and billed work rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Most of them arrive on turns where the phase changes the tool set: such turns carry 18.6k of the 22.2k uncached tokens of A/VBC (cached share 49%, against 95% when the tools stay the same), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool set changes together with the phase, so this is an association and not an isolated effect; keeping one tool schema for all phases would test it. E5 ran a day after E2. Money per method is omitted: the provider's price per token for this hosted model is not recorded.
+
+Money for the whole account, from the provider's usage page (1 November to 29 November 2026 16:07, UTC+2):
+
+| Model | Usage type on the page | API requests | Cost, USD |
+| --- | --- | ---: | ---: |
+| deepseek-v4-1-flash-1017 | Vibe Code | 79.44k | 26.14 |
+| deepseek-v4-1-flash-1017 | Completion | 54.25k | 14.74 |
+| mistral-small-2603 | Completion | 40.66k | 4.71 |
+| Total | | 174.35k | 45.59 |
+
+These are account totals, not costs of E2 or of one method. They also cover development, smoke and discarded runs, AgentBeats and any other use of these models on the account. The usage type follows the request metadata the client sent (`call_source`, added on 26 November); it is the provider's label for the same kind of requests. The figures are usage valued by the provider and covered by the plan's included allowance.
