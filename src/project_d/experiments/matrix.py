@@ -1,4 +1,4 @@
-"""Experiment matrix E0-E5 (docs/experiments.md, section 3) and its resumable runner."""
+"""Experiment matrix E0-E6 (docs/experiments.md, section 3) and its resumable runner."""
 
 from __future__ import annotations
 
@@ -21,13 +21,27 @@ from pathlib import Path
 from threading import Event
 from typing import Any
 
+from project_d.agents.centralized import (
+    CENTRAL_ACTOR,
+    CENTRAL_PROMPT,
+    CENTRAL_PROMPT_VERSION,
+    PORTFOLIO_TOOLS,
+    PRIORITY_VERSION,
+    public_text,
+    run_centralized_episode,
+)
 from project_d.agents.llm_client import (
     DEFAULT_MODEL,
     ChatClient,
     LLMConfig,
     OpenAICompatibleClient,
 )
-from project_d.agents.prompts import PROMPT_VERSION, build_protocol_prompt, prompt_sha256
+from project_d.agents.prompts import (
+    PROMPT_VERSION,
+    STRICT_PROMPT_VERSION,
+    build_protocol_prompt,
+    prompt_sha256,
+)
 from project_d.agents.providers import PROVIDERS, is_local, provider_config
 from project_d.agents.runner import LLMEpisode, TurnRecord, run_llm_episode, write_episode
 from project_d.agents.tools import tool_schemas
@@ -36,14 +50,17 @@ from project_d.environment.env import Environment
 from project_d.environment.journal import EpisodeMetadata, LogEntry
 from project_d.environment.model import (
     AgentSpec,
+    Comm,
     Job,
     Option,
     RunConfig,
     Scenario,
     load_scenario,
 )
+from project_d.environment.public_plan import PublicPlanningInput
 from project_d.evaluation.audit import audit_episode
 from project_d.evaluation.metrics import agreement_metrics, episode_metrics, root_conflict
+from project_d.experiments.e6_dataset import E6_ROOT, validate_e6
 from project_d.experiments.generator import validate_dataset
 from project_d.experiments.storage import RunStore, file_sha256, fingerprint
 from project_d.simulation.scheduler import ScriptedPolicy, run_episode
@@ -78,7 +95,17 @@ E4_DELAY_VARIANTS = ("A/R3P", "A/VBC")
 E4_DELAYS = (4, 8)
 E4_COMMIT_DELAYS = (0, 1, 3)
 E4_START_GAPS = (0, 2, 4)
-SERIES = ("E1", "E2", "E3", "E4-H1", "E4-delay", "E5", "E5-dev")
+E6_VARIANTS = (
+    "A/F",
+    "A/R3P",
+    "A/VBC",
+    "A/VBC-F",
+    "A/VBC-Strict",
+    Comm.CENTRAL_LLM.value,
+    Comm.PRIORITY.value,
+)
+E6_MODEL = "deepseek-v4-1-flash-1017"
+SERIES = ("E1", "E2", "E3", "E4-H1", "E4-delay", "E5", "E5-dev", "E6")
 
 
 @dataclass(frozen=True)
@@ -90,6 +117,12 @@ class EpisodeSpec:
     commit_delay: int | None = None
     start_gap: int = 0
     message_delay: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.series != "E6" and self.variant in E6_VARIANTS[4:]:
+            raise ValueError(f"{self.variant} is exclusive to E6")
+        if self.series == "E6" and self.variant not in E6_VARIANTS:
+            raise ValueError(f"{self.variant} is outside the E6 matrix")
 
     @property
     def split(self) -> str:
@@ -138,6 +171,8 @@ def verify_profiles(data_root: Path, manifest: dict[str, Any], profiles: Iterabl
 
 
 def build_matrix(series: str, manifest: dict[str, Any]) -> list[EpisodeSpec]:
+    if (series == "E6") != (manifest.get("series") == "E6"):
+        raise ValueError("E6 requires its own frozen sample and vice versa")
     files = manifest["files"]
     split = {
         name: [p for p in sorted(files) if p.startswith(f"{name}/")] for name in ("dev", "test")
@@ -151,6 +186,8 @@ def build_matrix(series: str, manifest: dict[str, Any]) -> list[EpisodeSpec]:
         ]
 
     match series:
+        case "E6":
+            return grid(split["test"], E6_VARIANTS)
         case "E1":
             return grid(split["dev"], E1_VARIANTS)
         case "E2":
@@ -442,7 +479,7 @@ def run_specs(
     specs: list[EpisodeSpec],
     data_root: Path,
     output_dir: Path,
-    client_for_seed: Callable[[int], ChatClient],
+    client_for_seed: Callable[[int], ChatClient] | None,
     base_seed: int = 0,
     context_length: int | None = None,
     *,
@@ -454,7 +491,16 @@ def run_specs(
         raise ValueError("Episode selection must be nonempty and have unique keys")
     if workers < 1:
         raise ValueError("Worker count must be positive")
-    manifest = load_manifest(data_root)
+    e6 = {spec.series for spec in specs} == {"E6"}
+    if not e6 and any(spec.series == "E6" for spec in specs):
+        raise ValueError("E6 cannot share a run with earlier series")
+    if client_for_seed is None and any(spec.variant != Comm.PRIORITY for spec in specs):
+        raise ValueError("the selection includes methods that require an LLM client")
+    manifest = (
+        validate_e6(data_root)
+        if e6 and any(s.split == "test" for s in specs)
+        else load_manifest(data_root)
+    )
     verify_profiles(data_root, manifest, (spec.profile for spec in specs))
     source_root = Path(__file__).resolve().parents[1]
     source_hashes = {
@@ -467,6 +513,21 @@ def run_specs(
     for spec in specs:
         scenario = load_scenario(data_root / spec.profile)
         config = spec.run_config(scenario)
+        if config.variant.centralized:
+            public = PublicPlanningInput.from_scenario(scenario, config)
+            priority = config.variant.comm is Comm.PRIORITY
+            identities[spec.name] = {
+                "spec": asdict(spec),
+                "llm_seed": None if priority else base_seed + spec.repeat,
+                "scenario_sha256": file_sha256(data_root / spec.profile),
+                "config": asdict(config),
+                "metadata": asdict(Environment(scenario, config).metadata),
+                "input_sha256": prompt_sha256(public_text(public)),
+                "prompt_version": PRIORITY_VERSION if priority else CENTRAL_PROMPT_VERSION,
+                "system_sha256": {} if priority else {CENTRAL_ACTOR: prompt_sha256(CENTRAL_PROMPT)},
+                "tools_sha256": {} if priority else {"planning": fingerprint(PORTFOLIO_TOOLS)},
+            }
+            continue
         resolved = config.apply(scenario)
         ids = [agent.agent_id for agent in resolved.agents]
         opens = config.open_times(ids)
@@ -502,6 +563,11 @@ def run_specs(
                 )
             },
         }
+        if config.variant.strict:
+            identities[spec.name]["prompt_version"] = STRICT_PROMPT_VERSION
+            identities[spec.name]["tools_sha256"]["confirm_blocked"] = fingerprint(
+                tool_schemas(config.variant, "confirm_blocked")
+            )
         if config.variant.free_negotiation:
             identities[spec.name]["tools_sha256"]["free_negotiation"] = fingerprint(
                 tool_schemas(config.variant, "free_negotiation")
@@ -543,8 +609,16 @@ def run_specs(
             if halt.is_set():
                 raise RuntimeError("Run halted after an environment failure")
             scenario = load_scenario(data_root / spec.profile)
-            client = client_for_seed(base_seed + spec.repeat)
-            episode = run_llm_episode(scenario, spec.run_config(scenario), client)
+            config = spec.run_config(scenario)
+            if config.variant.comm is Comm.PRIORITY:
+                episode = run_centralized_episode(scenario, config)
+            else:
+                assert client_for_seed is not None
+                client = client_for_seed(base_seed + spec.repeat)
+                if config.variant.centralized:
+                    episode = run_centralized_episode(scenario, config, client)
+                else:
+                    episode = run_llm_episode(scenario, config, client)
             write_episode(output_dir, spec.name, episode)
             row = summarize_episode(spec, scenario, episode, context_length)
             store.complete(spec.name, row)
@@ -612,10 +686,13 @@ def run_e0(output_dir: Path) -> list[dict[str, Any]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("series", choices=("E0", *SERIES))
-    parser.add_argument("--data-root", type=Path, default=DATA_ROOT)
+    parser.add_argument("--data-root", type=Path)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--provider", choices=tuple(PROVIDERS), default="ollama")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--provider", choices=tuple(PROVIDERS))
+    parser.add_argument("--model")
+    parser.add_argument(
+        "--priority-only", action="store_true", help="Run only the 40 offline E6 episodes"
+    )
     parser.add_argument("--base-url", help="Overrides the provider's endpoint")
     parser.add_argument(
         "--reasoning-effort",
@@ -653,8 +730,14 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"runs": len(rows), "violations": sum(r["violated"] for r in rows)}))
         return 1 if any(r["audit_issues"] for r in rows) else 0
 
-    manifest = load_manifest(args.data_root)
+    e6 = args.series == "E6"
+    if args.priority_only and not e6:
+        parser.error("--priority-only is exclusive to E6")
+    data_root = args.data_root or (E6_ROOT if e6 else DATA_ROOT)
+    manifest = validate_e6(data_root) if e6 else load_manifest(data_root)
     specs = build_matrix(args.series, manifest)
+    if args.priority_only:
+        specs = [spec for spec in specs if spec.variant == Comm.PRIORITY]
     if args.profiles:
         wanted = set(args.profiles.split(","))
         if not wanted <= {Path(spec.profile).stem for spec in specs}:
@@ -672,7 +755,11 @@ def main(argv: list[str] | None = None) -> int:
         specs = [spec for spec in specs if spec.variant in BASELINE_VARIANTS]
     specs = [s for s in specs if s.repeat < args.repeats]
     if args.dry_run:
-        print(json.dumps({"series": args.series, "episodes": len(specs)}))
+        counts = {"series": args.series, "episodes": len(specs)}
+        if e6:
+            counts["offline_episodes"] = sum(spec.variant == Comm.PRIORITY for spec in specs)
+            counts["llm_episodes"] = len(specs) - counts["offline_episodes"]
+        print(json.dumps(counts))
         return 0
     uses_test = any(spec.split == "test" for spec in specs)
     if uses_test and (
@@ -687,12 +774,30 @@ def main(argv: list[str] | None = None) -> int:
     if not specs:
         print("Empty episode selection.", file=sys.stderr)
         return 2
-    verify_profiles(args.data_root, manifest, (spec.profile for spec in specs))
+    verify_profiles(data_root, manifest, (spec.profile for spec in specs))
 
+    provider = args.provider or ("mistral" if e6 else "ollama")
+    model = args.model or (E6_MODEL if e6 else DEFAULT_MODEL)
+    if (
+        e6
+        and not args.priority_only
+        and (
+            provider != "mistral"
+            or model != E6_MODEL
+            or args.base_url is not None
+            or args.temperature != 0.3
+            or args.reasoning_effort != "none"
+            or args.llm_seed != 0
+        )
+    ):
+        parser.error("E6 requires the frozen Mistral model and decoding configuration")
     effort = None if args.reasoning_effort == "omit" else args.reasoning_effort
-    base = LLMConfig(model=args.model, temperature=args.temperature, reasoning_effort=effort)
-    llm = provider_config(args.provider, base, base_url=args.base_url)
-    if is_local(args.provider):
+    base = LLMConfig(model=model, temperature=args.temperature, reasoning_effort=effort)
+    llm = provider_config(provider, base, base_url=args.base_url)
+    if args.priority_only:
+        actual_context = None
+        runtime = {"provider": None, "git_commit": _command_output("git", "rev-parse", "HEAD")}
+    elif is_local(provider):
         actual_context = loaded_context_length(llm)
         if actual_context != args.context_length:
             print(
@@ -716,12 +821,14 @@ def main(argv: list[str] | None = None) -> int:
     else:
         # Hosted context windows exceed the episode budget; there is no server to query.
         actual_context = None
-        runtime = run_manifest(llm, args.llm_seed, actual_context, args.provider)
+        runtime = run_manifest(llm, args.llm_seed, actual_context, provider)
     rows = run_specs(
         specs,
-        args.data_root,
+        data_root,
         output_dir,
-        lambda seed: OpenAICompatibleClient(replace(llm, seed=seed)),
+        None
+        if args.priority_only
+        else lambda seed: OpenAICompatibleClient(replace(llm, seed=seed)),
         args.llm_seed,
         actual_context,
         run_identity=runtime,

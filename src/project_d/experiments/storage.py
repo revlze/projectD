@@ -7,14 +7,24 @@ import itertools
 import json
 import os
 import platform
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+from project_d.agents.centralized import (
+    CENTRAL_ACTOR,
+    attempt_outcome,
+    inspect_attempt,
+    next_planning_messages,
+    planning_messages,
+    public_text,
+)
+from project_d.agents.prompts import prompt_sha256
 from project_d.agents.runner import TurnRecord
 from project_d.environment.journal import EpisodeMetadata, LogEntry
-from project_d.environment.model import CONFIRM_TIME, PROPOSE_TIMES, Variant
+from project_d.environment.model import PROPOSE_TIMES, STRICT_REPAIR_TIME, Comm, Variant
 from project_d.evaluation.audit import audit_episode
+from project_d.evaluation.central_audit import recorded_public
 
 
 def fingerprint(value: Any) -> str:
@@ -128,6 +138,51 @@ def _check_shown_results(name: str, turns: list[TurnRecord]) -> None:
                     raise ValueError(f"{name}: shown tool result differs from the record")
 
 
+def _check_planner_records(
+    name: str,
+    expected: dict[str, Any],
+    metadata: EpisodeMetadata,
+    log: list[LogEntry],
+    turns: list[TurnRecord],
+    variant: Variant,
+) -> None:
+    record = log[0].detail
+    public = recorded_public(record["input"], metadata)
+    if prompt_sha256(public_text(public)) != expected["input_sha256"]:
+        raise ValueError(f"{name}: public planning input differs from manifest")
+    if variant.comm is Comm.PRIORITY:
+        if turns:
+            raise ValueError(f"{name}: offline allocator has LLM records")
+        return
+    if len(turns) != len(record["attempts"]):
+        raise ValueError(f"{name}: LLM and journal planning attempt counts differ")
+    messages = planning_messages(public)
+    for index, (turn, stored) in enumerate(zip(turns, record["attempts"], strict=True)):
+        request = turn.request
+        if (
+            turn.agent_id != CENTRAL_ACTOR
+            or turn.logical_time != index
+            or turn.transport_error is not None
+            or request.get("messages") != messages
+            or fingerprint(request.get("tools")) != expected["tools_sha256"]["planning"]
+            or prompt_sha256(messages[0]["content"]) != expected["system_sha256"][CENTRAL_ACTOR]
+            or prompt_sha256(json.dumps(request, ensure_ascii=False, sort_keys=True))
+            != turn.request_sha256
+        ):
+            raise ValueError(f"{name}: LLM planning request or history differs from the manifest")
+        attempt = inspect_attempt(public, turn.message)
+        if (
+            json.loads(json.dumps(asdict(attempt))) != stored
+            or turn.tool_result != attempt_outcome(attempt)
+            or turn.parse_error != attempt.parse_error
+            or turn.parsed_action != repr(attempt.items)
+            or turn.shown_plan is not None
+            or turn.dropped_tool_calls != 0
+        ):
+            raise ValueError(f"{name}: LLM planning response differs from the journal")
+        messages.extend(next_planning_messages(turn.message, attempt, index))
+
+
 class RunStore:
     def __init__(self, root: Path, identity: dict[str, Any]) -> None:
         self.root = root
@@ -198,7 +253,7 @@ class RunStore:
             raise ValueError(f"{name}: journal audit failed: {report.issues}")
         prompts = json.loads((self.root / f"{name}.prompts.json").read_bytes())
         if prompts != {
-            "version": self.identity["prompt_version"],
+            "version": expected.get("prompt_version", self.identity["prompt_version"]),
             "system_sha256": expected["system_sha256"],
         }:
             raise ValueError(f"{name}: prompts artifact differs from the manifest")
@@ -206,10 +261,14 @@ class RunStore:
             TurnRecord(**json.loads(line))
             for line in (self.root / f"{name}.llm.jsonl").read_bytes().splitlines()
         ]
+        variant = Variant.parse(metadata.variant)
+        if variant.centralized:
+            _check_planner_records(name, expected, metadata, log, turns, variant)
+            return SavedEpisode(metadata, log, turns, prompts["version"], summary)
         keys = {(turn.agent_id, turn.logical_time) for turn in turns}
         if len(keys) != len(turns) or keys != report.tool_statuses.keys():
             raise ValueError(f"{name}: LLM and environment decisions differ by agent or time")
-        variant = Variant.parse(metadata.variant)
+        feedback = [event for event in log if event.event_type == "plan_feedback"]
         opens_at = min(metadata.submission_open_at.values())
         for turn in turns:
             request = turn.request
@@ -241,9 +300,11 @@ class RunStore:
             time = turn.logical_time
             if time in variant.round_times:
                 phase = "message_round"
-            elif variant.structured and time in PROPOSE_TIMES:
+            elif variant.structured and (
+                time in PROPOSE_TIMES or (variant.strict and time == STRICT_REPAIR_TIME)
+            ):
                 phase = "propose"
-            elif variant.structured and time == CONFIRM_TIME:
+            elif variant.structured and time == variant.confirm_time:
                 phase = "confirm"
             elif variant.in_free_negotiation(time):
                 phase = "free_negotiation"
@@ -260,7 +321,14 @@ class RunStore:
             )
             if not request["messages"][-1]["content"].startswith(prefix):
                 raise ValueError(f"{name}: request observation differs from the decision")
-            if fingerprint(request["tools"]) != expected["tools_sha256"][phase]:
+            tool_phase = phase
+            if (
+                variant.strict
+                and phase == "confirm"
+                and feedback[-1].detail["status"] != "WITHIN_BUDGET"
+            ):
+                tool_phase = "confirm_blocked"
+            if fingerprint(request["tools"]) != expected["tools_sha256"][tool_phase]:
                 raise ValueError(f"{name}: request tools differ from the manifest")
         _check_shown_results(name, turns)
         return SavedEpisode(metadata, log, turns, prompts["version"], summary)
