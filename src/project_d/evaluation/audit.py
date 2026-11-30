@@ -47,7 +47,7 @@ class AuditReport:
 
 
 # Protocol versions in which propose_plan drops chosen options from the alternatives.
-NORMALIZING_VERSIONS = ("vbc-4", "vbc-5", "vbc-5-f")
+NORMALIZING_VERSIONS = ("vbc-4", "vbc-5", "vbc-5-f", "vbc-strict-1")
 
 
 def _catalog_option(metadata: EpisodeMetadata, entry: LogEntry) -> dict[str, int] | None:
