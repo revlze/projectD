@@ -133,3 +133,22 @@ All differences from delay 1 are within ±0.011. In A/R3P at delay 8, messages p
 ## Usage (`usage.csv`)
 
 Per-variant totals of LLM turns, tool calls, prompt, completion and cached tokens, HTTP attempts and LLM time. Free messaging is the most expensive baseline: E2 A/F uses 14.4M prompt tokens over 112 episodes, against 4.9M for A/N and 12.1M for A/VBC. Reasoning tokens are 0 everywhere (`reasoning_effort="none"`).
+
+## Actual cost
+
+Means per episode (`cost.csv`).
+
+| Variant | USD per episode | USD for 112 episodes | Input, k | Cached | Uncached input, k | Output, k | U_safe/U* |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A/N | 0.0023 | 0.26 | 43.4 | 92% | 3.4 | 0.85 | 0.875 |
+| A/R3 | 0.0062 | 0.70 | 85.0 | 88% | 10.0 | 2.25 | 0.940 |
+| A/R3P | 0.0062 | 0.70 | 86.8 | 89% | 9.9 | 2.27 | 0.932 |
+| A/F | 0.0086 | 0.96 | 128.9 | 88% | 15.0 | 2.75 | 0.961 |
+| A/VBC | 0.0099 | 1.11 | 108.2 | 79% | 22.2 | 2.20 | 0.916 |
+| A/VBC-F | 0.0147 | 1.64 | 155.3 | 79% | 33.2 | 3.21 | 0.937 |
+
+USD is computed from the recorded tokens at the list prices on the [Mistral pricing page](https://docs.mistral.ai/inference/pricing?currency=usd) as read on 29 November 2026: 0.30 per million uncached input tokens, 0.007 cached, 1.20 output (row "DeepSeek V4.1 Flash 1017"). It is an estimate at list price, not an invoice.
+
+Total tokens and billed work rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Most of them arrive on turns where the phase changes the tool set: such turns carry 18.6k of the 22.2k uncached tokens of A/VBC (cached share 49%, against 95% when the tools stay the same), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool set changes together with the phase, so this is an association and not an isolated effect; keeping one tool schema for all phases would test it. E5 ran a day after E2.
+
+Total API spend for both models on the account, 1-29 November 2026, including development runs: $45.59 (DeepSeek $40.88, Mistral Small $4.71).
