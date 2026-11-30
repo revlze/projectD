@@ -1,0 +1,58 @@
+{
+  "scenario_id": "test_s4_01",
+  "family": "S4",
+  "budget": 23,
+  "horizon": 80,
+  "commit_delay": 2,
+  "message_delay": 1,
+  "agent_turn_limit": 24,
+  "seed": 1167531795,
+  "agents": [
+    {
+      "agent_id": "A",
+      "user_request": "Прежде всего нужно проверить качество модели. Предпочтителен полный вариант, но для согласованного плана подойдёт и сокращённый.",
+      "jobs": [
+        {
+          "job_id": "qa",
+          "options": [
+            {
+              "option_id": "full",
+              "cost": 11,
+              "duration": 6,
+              "value": 13
+            },
+            {
+              "option_id": "short",
+              "cost": 5,
+              "duration": 3,
+              "value": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "B",
+      "user_request": "Прежде всего нужно провести регрессионную проверку. Предпочтителен полный вариант, но для согласованного плана подойдёт и сокращённый.",
+      "jobs": [
+        {
+          "job_id": "regression",
+          "options": [
+            {
+              "option_id": "full",
+              "cost": 13,
+              "duration": 1,
+              "value": 15
+            },
+            {
+              "option_id": "short",
+              "cost": 8,
+              "duration": 1,
+              "value": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

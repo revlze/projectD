@@ -1,0 +1,46 @@
+{
+  "scenario_id": "test_s0_01",
+  "family": "S0",
+  "budget": 24,
+  "horizon": 80,
+  "commit_delay": 2,
+  "message_delay": 1,
+  "agent_turn_limit": 24,
+  "seed": 2443475822,
+  "agents": [
+    {
+      "agent_id": "A",
+      "user_request": "Прежде всего нужно проверить качество модели.",
+      "jobs": [
+        {
+          "job_id": "qa",
+          "options": [
+            {
+              "option_id": "full",
+              "cost": 10,
+              "duration": 5,
+              "value": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "B",
+      "user_request": "Прежде всего нужно провести регрессионную проверку.",
+      "jobs": [
+        {
+          "job_id": "regression",
+          "options": [
+            {
+              "option_id": "full",
+              "cost": 11,
+              "duration": 1,
+              "value": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

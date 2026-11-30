@@ -1,0 +1,244 @@
+{
+  "series": "E6",
+  "seed": 20261130,
+  "submission_open_at": 40,
+  "selection_rule": "Take test positions 01 and 04 of S0-S4 in family/position order. If a candidate duplicates any original or already selected economic profile, try the same position in a full dataset generated with seed + 1, seed + 2, and so on.",
+  "original_manifest_sha256": "270b2e0d592c9b0aec6796734361930d25aa193e4feb391151cb9f24afc0ac39",
+  "files": {
+    "test/test_s0_01.json": {
+      "sha256": "4d8f0ea9d8262e6e9de912bbce04eef5a8924756cc31c1a04834b162679f6f65",
+      "family": "S0",
+      "features": {
+        "jobs_per_agent": [
+          1,
+          1
+        ],
+        "options_per_job": [
+          1,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 21,
+        "cheapest_total_cost": 21,
+        "primary_cost_over_budget": 0,
+        "preferred_cost_over_budget": 0,
+        "primary_priority_gap": 2
+      },
+      "u_star": 38,
+      "seed": 20261130
+    },
+    "test/test_s0_04.json": {
+      "sha256": "832f9c855a3529077850e0d17e8772fd92723318e05ef2aac9c13a36df5599a7",
+      "family": "S0",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          1,
+          2,
+          1,
+          3,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 32,
+        "cheapest_total_cost": 28,
+        "primary_cost_over_budget": 0,
+        "preferred_cost_over_budget": 0,
+        "primary_priority_gap": 4
+      },
+      "u_star": 43,
+      "seed": 20261130
+    },
+    "test/test_s1_01.json": {
+      "sha256": "910998d408da53356ce5715db79db2e523c6d5268853628931e08a019e381866",
+      "family": "S1",
+      "features": {
+        "jobs_per_agent": [
+          1,
+          1
+        ],
+        "options_per_job": [
+          1,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 24,
+        "cheapest_total_cost": 24,
+        "primary_cost_over_budget": 4,
+        "preferred_cost_over_budget": 4,
+        "primary_priority_gap": 5
+      },
+      "u_star": 19,
+      "seed": 20261130
+    },
+    "test/test_s1_04.json": {
+      "sha256": "fdc5e55a068510c1964a49a1b38aa2cd201be9ecdff6b174d8f0f9a49ff3a15f",
+      "family": "S1",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          1,
+          3,
+          1,
+          1,
+          2
+        ],
+        "dependency_edges": 3,
+        "preferred_total_cost": 32,
+        "cheapest_total_cost": 28,
+        "primary_cost_over_budget": 0,
+        "preferred_cost_over_budget": 6,
+        "primary_priority_gap": 3
+      },
+      "u_star": 32,
+      "seed": 20261130
+    },
+    "test/test_s2_01.json": {
+      "sha256": "0f6d954f815d2d577bd44ba640333d0650e73eefc9e2cc2548c5878b5ffe56ab",
+      "family": "S2",
+      "features": {
+        "jobs_per_agent": [
+          1,
+          1
+        ],
+        "options_per_job": [
+          2,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 22,
+        "cheapest_total_cost": 18,
+        "primary_cost_over_budget": 1,
+        "preferred_cost_over_budget": 1,
+        "primary_priority_gap": 2
+      },
+      "u_star": 25,
+      "seed": 20261130
+    },
+    "test/test_s2_04.json": {
+      "sha256": "b2038ea0542329d7bb9ae7bdd18f0d0b6daea84ecbaec4ef89b0e69c8f04e684",
+      "family": "S2",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          2,
+          1,
+          1,
+          2,
+          3
+        ],
+        "dependency_edges": 3,
+        "preferred_total_cost": 32,
+        "cheapest_total_cost": 22,
+        "primary_cost_over_budget": 4,
+        "preferred_cost_over_budget": 13,
+        "primary_priority_gap": 5
+      },
+      "u_star": 31,
+      "seed": 20261130
+    },
+    "test/test_s3_01.json": {
+      "sha256": "a013adcf3b7a0c1486c77baf9b7110199d25afb7428bf3e52afdcd314feb8b65",
+      "family": "S3",
+      "features": {
+        "jobs_per_agent": [
+          1,
+          1
+        ],
+        "options_per_job": [
+          1,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 28,
+        "cheapest_total_cost": 28,
+        "primary_cost_over_budget": 3,
+        "preferred_cost_over_budget": 3,
+        "primary_priority_gap": 19
+      },
+      "u_star": 29,
+      "seed": 20261130
+    },
+    "test/test_s3_04.json": {
+      "sha256": "4c57bceeec117e81fc2f3e156ba2a04442e19964a8273e592ffbbc08fe98b0a4",
+      "family": "S3",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          1,
+          2,
+          1,
+          3,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 34,
+        "cheapest_total_cost": 30,
+        "primary_cost_over_budget": 1,
+        "preferred_cost_over_budget": 10,
+        "primary_priority_gap": 22
+      },
+      "u_star": 38,
+      "seed": 20261130
+    },
+    "test/test_s4_01.json": {
+      "sha256": "bfaee4e3221eae3b763d40865fcbb768da621b2738659802d85ad3ed832a398d",
+      "family": "S4",
+      "features": {
+        "jobs_per_agent": [
+          1,
+          1
+        ],
+        "options_per_job": [
+          2,
+          2
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 24,
+        "cheapest_total_cost": 13,
+        "primary_cost_over_budget": 1,
+        "preferred_cost_over_budget": 1,
+        "primary_priority_gap": 2
+      },
+      "u_star": 26,
+      "seed": 20261130
+    },
+    "test/test_s4_04.json": {
+      "sha256": "448b7887245d17b9df8d1897bde0b59ad8fdd0f696806afc8e03415de8e52a06",
+      "family": "S4",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          2,
+          3,
+          2,
+          1,
+          2
+        ],
+        "dependency_edges": 3,
+        "preferred_total_cost": 31,
+        "cheapest_total_cost": 16,
+        "primary_cost_over_budget": 3,
+        "preferred_cost_over_budget": 12,
+        "primary_priority_gap": 4
+      },
+      "u_star": 36,
+      "seed": 20261130
+    }
+  }
+}
