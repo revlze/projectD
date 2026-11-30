@@ -59,6 +59,7 @@ from project_d.environment.model import (
 )
 from project_d.environment.public_plan import PublicPlanningInput
 from project_d.evaluation.audit import audit_episode
+from project_d.evaluation.e6_metrics import e6_metrics
 from project_d.evaluation.metrics import agreement_metrics, episode_metrics, root_conflict
 from project_d.experiments.e6_dataset import E6_ROOT, validate_e6
 from project_d.experiments.generator import validate_dataset
@@ -364,6 +365,8 @@ def _summarize_records(
         }
         for agent in resolved.agents
     }
+    if spec.series == "E6" and row["failure"] is None:
+        row.update(e6_metrics(scenario, metadata, log, turns, metrics))
     return row
 
 
@@ -723,7 +726,8 @@ def main(argv: list[str] | None = None) -> int:
         help="Required for the frozen test split, after prompts and configuration are fixed",
     )
     args = parser.parse_args(argv)
-    output_dir = args.output_dir or Path("outputs") / args.series.lower()
+    default_output = "e6-priority" if args.priority_only else args.series.lower()
+    output_dir = args.output_dir or Path("outputs") / default_output
 
     if args.series == "E0":
         rows = run_e0(output_dir)
