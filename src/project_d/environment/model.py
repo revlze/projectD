@@ -40,6 +40,8 @@ class Comm(StrEnum):
     R3 = "R3"
     R3P = "R3P"
     S = "S"
+    CENTRAL_LLM = "Central-LLM"
+    PRIORITY = "Priority"
 
 
 _VARIANT_RE = re.compile(r"^(U|A)/(N|F|R1|R3P|R3)$")
@@ -76,6 +78,8 @@ class Variant:
     strict: bool = False
 
     def __post_init__(self) -> None:
+        if self.centralized and self.execution != "A":
+            raise ScenarioError("centralized methods require atomic execution")
         if self.execution not in ("U", "A"):
             raise ScenarioError(f"unknown execution {self.execution!r}")
         if (self.verify or self.guard) and not self.structured:
@@ -94,6 +98,8 @@ class Variant:
 
     @classmethod
     def parse(cls, name: str) -> Variant:
+        if name in (Comm.CENTRAL_LLM, Comm.PRIORITY):
+            return cls("A", Comm(name))
         if name == "A/VBC-Strict":
             return replace(cls.parse("A/VBC"), strict=True)
         if name in _STRUCTURED:
@@ -110,12 +116,18 @@ class Variant:
 
     @property
     def value(self) -> str:
+        if self.centralized:
+            return self.comm.value
         if self.strict:
             return "A/VBC-Strict"
         if self.structured:
             key = self._structured_key
             return next(name for name, flags in _STRUCTURED.items() if flags == key)
         return f"{self.execution}/{self.comm.value}"
+
+    @property
+    def centralized(self) -> bool:
+        return self.comm in (Comm.CENTRAL_LLM, Comm.PRIORITY)
 
     @property
     def reserves(self) -> bool:
@@ -132,7 +144,7 @@ class Variant:
     def messaging(self) -> bool:
         if self.structured:
             return self.free_negotiation or bool(self.rounds)
-        return self.comm is not Comm.N
+        return self.comm not in (Comm.N, Comm.CENTRAL_LLM, Comm.PRIORITY)
 
     @property
     def round_times(self) -> tuple[int, ...]:
