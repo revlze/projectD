@@ -114,6 +114,10 @@ uv run python -m project_d.experiments.matrix E2 --allow-test --provider mistral
 
 Hosted weights cannot be pinned, so a rerun reproduces the procedure, not the exact model outputs. The saved journals are the record.
 
+## Supplementary experiment E6
+
+E6 uses its own frozen sample and adds strict budget confirmation, a joint LLM planner and a deterministic priority allocator. The protocol and reproduction commands are in [docs/e6.md](docs/e6.md). The [fairness tables](results/fairness-e1-e5/fairness_methods.csv) were recalculated from existing E1-E5 journals.
+
 ## Qualitative negotiation analysis
 
 The completed analysis covers 213 episodes and 2,778 semantic labels. Reviewers recorded 3,341 decisions and resolved 8 disagreements. Human verification changed 33 semantic labels. The [final CSVs](results/test-32abf0e/annotation/final/) and [final analysis](results/test-32abf0e/annotation/analysis/final/) are available in the annotation directory.
