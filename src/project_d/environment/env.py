@@ -240,6 +240,8 @@ class Environment:
             protocol_version = "vbc-5-f"
         if self.variant.strict:
             protocol_version = "vbc-strict-1"
+        if self.variant.centralized:
+            protocol_version = "central-plan-1"
         return EpisodeMetadata(
             scenario_id=self.scenario.scenario_id,
             mode=self.mode.value,
@@ -294,8 +296,18 @@ class Environment:
             self._waiting[agent_id] = target
             self._record("auto_wait", reason, agent_id=agent_id, detail={"until": target})
 
-    def finish_episode(self, turns: dict[str, dict[str, int]]) -> None:
-        self._record("episode_end", "complete", detail={"turns": turns})
+    def record_planning(self, status: str, detail: dict[str, Any]) -> None:
+        if not self.variant.centralized or self._log or self._now != 0:
+            raise ScenarioError("planning must precede centralized execution")
+        self._record("central_planning", status, detail=detail)
+
+    def finish_episode(
+        self, turns: dict[str, dict[str, int]], execution_seconds: float | None = None
+    ) -> None:
+        detail: dict[str, Any] = {"turns": turns}
+        if execution_seconds is not None:
+            detail["execution_seconds"] = execution_seconds
+        self._record("episode_end", "complete", detail=detail)
 
     def unread_count(self, agent_id: str) -> int:
         surfaced = self._surfaced[agent_id]

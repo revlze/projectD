@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from time import perf_counter
 from typing import Any, Protocol
 
 from project_d.environment.actions import Action, Finish, SkipRound, ToolResult, WaitUntil
@@ -91,9 +92,18 @@ class EpisodeInterrupted(RuntimeError):
 
 
 def run_episode(
-    scenario: Scenario, config: RunConfig, policies: Mapping[str, Policy]
+    scenario: Scenario,
+    config: RunConfig,
+    policies: Mapping[str, Policy],
+    *,
+    planning: tuple[str, dict[str, Any]] | None = None,
 ) -> EpisodeResult:
+    started = perf_counter() if planning is not None else None
     env = Environment(scenario, config)
+    if env.variant.centralized != (planning is not None):
+        raise ScenarioError("centralized execution requires exactly one planning record")
+    if planning is not None:
+        env.record_planning(*planning)
     missing = set(env.processing_order) - set(policies)
     if missing:
         raise ScenarioError(f"no policy for agents: {sorted(missing)}")
@@ -201,5 +211,5 @@ def run_episode(
                 )
                 env.suspend_until(agent_id, target, "between_rounds")
 
-    env.finish_episode(turns)
+    env.finish_episode(turns, None if started is None else perf_counter() - started)
     return snapshot()
