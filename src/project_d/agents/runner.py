@@ -14,9 +14,11 @@ from project_d.agents.plan_text import render_plan
 from project_d.agents.prompts import (
     FREE_NEGOTIATION_NOTE,
     PROMPT_VERSION,
+    STRICT_PROMPT_VERSION,
     build_protocol_prompt,
     prompt_sha256,
     protocol_note,
+    strict_can_confirm,
 )
 from project_d.agents.tools import parse_tool_call, render_result, tool_schemas
 from project_d.environment.actions import Action, InvalidCall
@@ -103,7 +105,13 @@ class LLMPolicy:
         )
         plan_text, shown_plan = self._new_plan(observation.plan_view)
         note = protocol_note(
-            phase, observation.inbox, observation.plan_view, self.other_agent, plan_text
+            phase,
+            observation.inbox,
+            observation.plan_view,
+            self.other_agent,
+            plan_text,
+            strict=self.mode.strict,
+            logical_time=observation.logical_time,
         )
         if phase == "free_negotiation" and observation.phase_started:
             note += f"{FREE_NEGOTIATION_NOTE}\n"
@@ -141,7 +149,14 @@ class LLMPolicy:
                 ),
             }
         )
-        tools = tool_schemas(self.mode, phase)
+        tool_phase = phase
+        if (
+            self.mode.strict
+            and phase == "confirm"
+            and not strict_can_confirm(observation.plan_view)
+        ):
+            tool_phase = "confirm_blocked"
+        tools = tool_schemas(self.mode, tool_phase)
         request = deepcopy({"messages": self.messages, "tools": tools})
         digest = prompt_sha256(json.dumps(request, ensure_ascii=False, sort_keys=True))
         try:
@@ -281,7 +296,7 @@ def run_llm_episode(
             for turn in turns
         ]
     prompts = {
-        "version": PROMPT_VERSION,
+        "version": STRICT_PROMPT_VERSION if config.variant.strict else PROMPT_VERSION,
         "system_sha256": {
             agent: prompt_sha256(policy.system_prompt) for agent, policy in policies.items()
         },
