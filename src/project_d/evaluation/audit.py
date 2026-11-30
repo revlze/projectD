@@ -23,6 +23,7 @@ from project_d.environment.model import (
     Comm,
     Variant,
 )
+from project_d.evaluation.central_audit import audit_central_plan
 
 
 @dataclass(frozen=True)
@@ -745,6 +746,8 @@ def audit_episode(
             issues.append(f"{where}: removed alternatives outside an accepted proposal")
         plans.require_pending_release(entry, where)
         schedule.observe(entry, where)
+        if entry.event_type == "central_planning" and not variant.centralized:
+            issues.append(f"{where}: unexpected centralized planning record")
         if entry.seq != index:
             issues.append(f"{where}: journal sequence is incomplete")
         if entry.scenario_id != metadata.scenario_id or entry.mode != metadata.mode:
@@ -943,6 +946,8 @@ def audit_episode(
         for r in sorted(set(committed) - set(completed))
     )
     plans.finish()
+    if variant.centralized:
+        issues.extend(audit_central_plan(metadata, log, variant))
     if (require_complete or endings) and metadata.protocol_version:
         schedule.finish()
     if require_complete and endings != 1:
