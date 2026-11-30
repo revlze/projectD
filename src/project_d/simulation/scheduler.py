@@ -105,7 +105,6 @@ def run_episode(
     last_results: dict[str, ToolResult | None] = dict.fromkeys(env.processing_order)
     calls: list[ToolCall] = []
     previous_phases: dict[str, str | None] = dict.fromkeys(env.processing_order)
-    scheduled = env.variant.slot_times
 
     def snapshot() -> EpisodeResult:
         return EpisodeResult(
@@ -128,6 +127,7 @@ def run_episode(
         if time == env.scenario.horizon:
             break
 
+        scheduled = env.slot_times
         budget_phase = "preparation" if time < config.submission_open_at else "execution"
         phase_limit = preparation_limit if budget_phase == "preparation" else execution_limit
         ready = []
@@ -196,7 +196,7 @@ def run_episode(
             calls.append(ToolCall(time, agent_id, decisions[agent_id], result))
             if time in env.variant.slot_times:
                 target = next(
-                    (wake for wake in env.variant.wake_times if wake > time),
+                    (wake for wake in env.wake_times if wake > time),
                     config.submission_open_at,
                 )
                 env.suspend_until(agent_id, target, "between_rounds")

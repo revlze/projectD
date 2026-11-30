@@ -28,10 +28,11 @@ from project_d.environment.actions import (
 )
 from project_d.environment.journal import EpisodeMetadata, LogEntry
 from project_d.environment.model import (
-    CONFIRM_TIME,
     FEEDBACK_TIMES,
     PROPOSE_TIMES,
     SNAPSHOT_TIMES,
+    STRICT_REPAIR_TIME,
+    STRICT_SNAPSHOT_TIME,
     Comm,
     Job,
     JobStatus,
@@ -176,6 +177,7 @@ class Environment:
         self._versions: dict[int, dict[str, dict[str, Any]]] = {}
         self._feedback: dict[int, dict[str, Any]] = {}
         self._confirmations: dict[str, int] = {}
+        self._repair_required: bool | None = None
         # G stops binding once an agreed submission is refused for lack of budget.
         self._plan_released = False
         # Protocol state shown at each agent's next decision (agreement, release of G).
@@ -195,6 +197,20 @@ class Environment:
                 for time in FEEDBACK_TIMES:
                     self._queue.push(time, EventKind.PLAN_FEEDBACK)
             self._queue.push(self.config.submission_open_at, EventKind.AGREEMENT)
+
+    @property
+    def slot_times(self) -> tuple[int, ...]:
+        slots = self.variant.slot_times
+        if self._repair_required is False:
+            return tuple(time for time in slots if time != STRICT_REPAIR_TIME)
+        return slots
+
+    @property
+    def wake_times(self) -> tuple[int, ...]:
+        wakes = self.variant.wake_times
+        if self.variant.strict and not self._repair_required:
+            return tuple(time for time in wakes if time != STRICT_REPAIR_TIME)
+        return wakes
 
     @property
     def now(self) -> int:
@@ -222,6 +238,8 @@ class Environment:
         protocol_version = "vbc-5" if self.variant.structured else "baseline-phases-1"
         if self.variant.free_negotiation:
             protocol_version = "vbc-5-f"
+        if self.variant.strict:
+            protocol_version = "vbc-strict-1"
         return EpisodeMetadata(
             scenario_id=self.scenario.scenario_id,
             mode=self.mode.value,
@@ -298,7 +316,7 @@ class Environment:
                     del self._waiting[agent_id]
                     self._record("wake", "target_reached", agent_id=agent_id)
                 elif tick in (
-                    *self.variant.wake_times,
+                    *self.wake_times,
                     self.config.submission_open_at,
                     self.submission_open_at[agent_id],
                 ):
@@ -403,9 +421,11 @@ class Environment:
         now = self._now if time is None else time
         if now in self.variant.round_times:
             return "message_round"
-        if self.variant.structured and now in PROPOSE_TIMES:
+        if self.variant.structured and (
+            now in PROPOSE_TIMES or (now == STRICT_REPAIR_TIME and self._repair_required)
+        ):
             return "propose"
-        if self.variant.structured and now == CONFIRM_TIME:
+        if self.variant.structured and now == self.variant.confirm_time:
             return "confirm"
         if self.variant.in_free_negotiation(now):
             return "free_negotiation"
@@ -715,7 +735,7 @@ class Environment:
         return None
 
     def _propose(self, agent_id: str, action: ProposePlan) -> ToolResult:
-        if not self.variant.structured or self._now not in PROPOSE_TIMES:
+        if self.phase() != "propose":
             return self._refuse(agent_id, "propose_plan", ToolStatus.WRONG_PHASE)
         error = self._plan_error(agent_id, action)
         if error is not None:
@@ -752,12 +772,29 @@ class Environment:
         return self._result(agent_id, ToolStatus.OK, data)
 
     def _confirm(self, agent_id: str, plan_version: int) -> ToolResult:
-        if not self.variant.structured or self._now != CONFIRM_TIME:
+        if self.phase() != "confirm":
             return self._refuse(agent_id, "confirm_plan", ToolStatus.WRONG_PHASE)
         final = max(self._versions, default=None)
+        expected = len(SNAPSHOT_TIMES) + bool(self._repair_required)
+        if self.variant.strict:
+            reason = None
+            if plan_version != final or final != expected:
+                reason = "wrong_plan_version"
+            elif self._feedback[final]["status"] == "INCOMPLETE":
+                reason = "incomplete_plan"
+            elif self._feedback[final]["status"] == "OVER_BUDGET":
+                reason = "over_budget"
+            if reason:
+                return self._refuse(
+                    agent_id,
+                    "confirm_plan",
+                    ToolStatus.INVALID_PLAN,
+                    {"plan_version": plan_version, "reason": reason},
+                    data={"reason": reason, "latest_version": final},
+                )
         if (
             plan_version != final
-            or final != len(SNAPSHOT_TIMES)
+            or final != expected
             or set(self._versions[final]) != set(self.processing_order)
         ):
             return self._refuse(
@@ -791,6 +828,11 @@ class Environment:
         feedback = self._compute_feedback(version)
         self._feedback[version] = feedback
         self._record("plan_feedback", ToolStatus.OK.value, detail=feedback)
+        if self.variant.strict and version == 2:
+            self._repair_required = feedback["status"] == "OVER_BUDGET"
+            if self._repair_required:
+                self._queue.push(STRICT_SNAPSHOT_TIME, EventKind.PLAN_SNAPSHOT)
+                self._queue.push(STRICT_SNAPSHOT_TIME, EventKind.PLAN_FEEDBACK)
 
     def _compute_feedback(self, version: int) -> dict[str, Any]:
         """Arithmetic over disclosed proposals only: no value, no ranking, no recommendation."""

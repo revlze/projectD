@@ -24,6 +24,9 @@ VBC_ROUND_TIMES = (13, 20)
 FREE_NEGOTIATION_START = 8
 FREE_NEGOTIATION_END = 32
 CONFIRM_TIME = 37
+STRICT_REPAIR_TIME = 36
+STRICT_SNAPSHOT_TIME = 37
+STRICT_CONFIRM_TIME = 38
 
 
 class ScenarioError(ValueError):
@@ -70,6 +73,7 @@ class Variant:
     verify: bool = False
     guard: bool = False
     rounds: int | None = 0
+    strict: bool = False
 
     def __post_init__(self) -> None:
         if self.execution not in ("U", "A"):
@@ -83,11 +87,15 @@ class Variant:
                 f"no structured protocol {self.execution} with V={self.verify}, "
                 f"G={self.guard}, r={self.rounds}"
             )
+        if self.strict and (not self.structured or self._structured_key != _STRUCTURED["A/VBC"]):
+            raise ScenarioError("strict confirmation requires A/VBC")
         if not self.structured and self.rounds:
             raise ScenarioError("only structured protocols take a round count")
 
     @classmethod
     def parse(cls, name: str) -> Variant:
+        if name == "A/VBC-Strict":
+            return replace(cls.parse("A/VBC"), strict=True)
         if name in _STRUCTURED:
             execution, verify, guard, rounds = _STRUCTURED[name]
             return cls(execution, Comm.S, True, verify, guard, rounds)
@@ -102,6 +110,8 @@ class Variant:
 
     @property
     def value(self) -> str:
+        if self.strict:
+            return "A/VBC-Strict"
         if self.structured:
             key = self._structured_key
             return next(name for name, flags in _STRUCTURED.items() if flags == key)
@@ -135,10 +145,15 @@ class Variant:
         return ()
 
     @property
+    def confirm_time(self) -> int:
+        return STRICT_CONFIRM_TIME if self.strict else CONFIRM_TIME
+
+    @property
     def slot_times(self) -> tuple[int, ...]:
         """Mandatory decision slots before opening; between them the environment waits."""
         if self.structured:
-            return tuple(sorted((*PROPOSE_TIMES, *self.round_times, CONFIRM_TIME)))
+            repair = (STRICT_REPAIR_TIME,) if self.strict else ()
+            return tuple(sorted((*PROPOSE_TIMES, *self.round_times, *repair, self.confirm_time)))
         return self.round_times
 
     @property
