@@ -155,6 +155,8 @@ def tool_schemas(variant: Variant, phase: str | None = None) -> list[dict[str, A
         allowed = {"propose_plan", "wait_until"}
     elif phase == "confirm":
         allowed = {"confirm_plan", "wait_until"}
+    elif phase == "confirm_blocked":
+        allowed = {"wait_until"}
     elif phase in ("preparation", "execution_wait") or (
         phase == "free_negotiation" and variant.free_negotiation
     ):

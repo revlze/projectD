@@ -13,12 +13,22 @@ from typing import Any
 from project_d.environment.model import (
     FREE_NEGOTIATION_END,
     PROPOSE_TIMES,
+    STRICT_REPAIR_TIME,
     AgentSpec,
     Comm,
     Variant,
 )
 
 PROMPT_VERSION = "phases-6-vbc"
+STRICT_PROMPT_VERSION = "phases-vbc-strict-1"
+
+STRICT_INSTRUCTION = (
+    "Подтверждать можно только полную последнюю версию в пределах бюджета. "
+    "Если полная версия 2 превышает бюджет, среда открывает один дополнительный пересмотр "
+    "и публикует версию 3. Каждый агент сам выбирает свои работы и уступки. "
+    "Подтверди допустимую версию только если согласен её выполнять. Если соглашения нет, "
+    "действуют обычные правила атомарного исполнения без ограничения по плану."
+)
 
 FREE_NEGOTIATION_NOTE = (
     f"Открыто окно свободных переговоров до t={FREE_NEGOTIATION_END} включительно. "
@@ -124,6 +134,8 @@ def build_protocol_prompt(
     elif variant.structured:
         lines.append(plan_mechanics(other_agent))
         lines.append(PLAN_INSTRUCTION)
+        if variant.strict:
+            lines.append(STRICT_INSTRUCTION)
         if variant.guard:
             lines.append(GUARD_RULE)
     elif variant.comm is Comm.F:
@@ -147,6 +159,9 @@ def protocol_note(
     plan_view: dict[str, Any] | None,
     other_agent: str,
     plan_text: str | None = None,
+    *,
+    strict: bool = False,
+    logical_time: int | None = None,
 ) -> str:
     """Per-turn context for slot protocols. It never states how many rounds remain.
 
@@ -168,13 +183,36 @@ def protocol_note(
             "Фаза предложения. Передай через propose_plan выбранные свои работы и варианты; "
             "альтернативы и пояснение по желанию. Без предложения твой план будет отсутствовать."
         )
+    elif phase == "propose" and strict:
+        version = plan_view["plan_version"]
+        if logical_time == STRICT_REPAIR_TIME:
+            parts.append(
+                f"Версия {version} полная и превышает бюджет. Открыт единственный "
+                "дополнительный пересмотр. Если хочешь изменить выбор своих работ, вызови "
+                "propose_plan. Если не хочешь, вызови wait_until(38). Среда сохранит последнее "
+                "корректное предложение и опубликует версию 3 после этого слота."
+            )
+        else:
+            parts.append(
+                f"Показана версия {version}. Передай пересмотренный выбор своих вариантов "
+                "через propose_plan. Если не меняешь выбор, вызови wait_until(38). "
+                "Без нового корректного предложения сохранится последнее."
+            )
     elif phase == "propose":
         parts.append(
             "Фаза пересмотра. Передай через propose_plan окончательный выбор своих вариантов. "
             "Если не вызовешь propose_plan, сохранится твоё последнее корректное предложение."
         )
     elif phase == "confirm":
-        if plan_view is None or len(plan_view["proposals"]) != 2:
+        if strict and not strict_can_confirm(plan_view):
+            version = plan_view["plan_version"] if plan_view else 0
+            status = plan_view["plan_feedback"]["status"] if plan_view else "INCOMPLETE"
+            reason = "превышает бюджет" if status == "OVER_BUDGET" else "неполный"
+            parts.append(
+                f"Фаза подтверждения. План версии {version} {reason}; подтверждение "
+                "недоступно. Вызови wait_until(40)."
+            )
+        elif plan_view is None or len(plan_view["proposals"]) != 2:
             parts.append(
                 "Фаза подтверждения. Совместный план неполный; подтверждение недоступно. "
                 "Вызови wait_until(40)."
@@ -188,6 +226,10 @@ def protocol_note(
                 "вызови wait_until(40)."
             )
     return "".join(f"{part}\n" for part in parts)
+
+
+def strict_can_confirm(plan_view: dict[str, Any] | None) -> bool:
+    return bool(plan_view and plan_view["plan_feedback"]["status"] == "WITHIN_BUDGET")
 
 
 def prompt_sha256(text: str) -> str:
