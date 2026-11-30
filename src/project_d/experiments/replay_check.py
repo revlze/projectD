@@ -10,6 +10,7 @@ from itertools import zip_longest
 from pathlib import Path
 from typing import Any
 
+from project_d.agents.centralized import run_centralized_episode
 from project_d.agents.llm_client import (
     ChatResponse,
     LLMConfig,
@@ -18,9 +19,12 @@ from project_d.agents.llm_client import (
 )
 from project_d.agents.runner import LLMEpisode, TurnRecord, run_llm_episode
 from project_d.environment.journal import journal_lines
-from project_d.environment.model import RunConfig, Variant, load_scenario
+from project_d.environment.model import Comm, RunConfig, Variant, load_scenario
+from project_d.experiments.e6_dataset import E6_ROOT
 from project_d.experiments.matrix import DATA_ROOT
-from project_d.experiments.storage import file_sha256
+from project_d.experiments.storage import file_sha256, verified_historical_bytes
+
+LEGACY_ATTRIBUTION_COMMITS = ("32abf0e", "6a5b6f70")
 
 
 def _first_key(expected: Any, actual: Any, path: str) -> str | None:
@@ -53,9 +57,12 @@ def _turn_label(index: int, turn: TurnRecord) -> str:
 class _ReplayClient(OpenAICompatibleClient):
     """Build the live client's HTTP payload, then substitute the stored response."""
 
-    def __init__(self, config: LLMConfig, turns: list[TurnRecord]) -> None:
+    def __init__(
+        self, config: LLMConfig, turns: list[TurnRecord], *, legacy_attribution: bool = False
+    ) -> None:
         super().__init__(config)
         self.turns = iter(turns)
+        self.legacy_attribution = legacy_attribution
         self.calls = 0
         self.wire_mismatches: set[tuple[str, int]] = set()
 
@@ -65,7 +72,14 @@ class _ReplayClient(OpenAICompatibleClient):
         if turn is None:
             raise ValueError(f"extra call at turn {self.calls}")
         if turn.http:
-            body = json.dumps(self.build_payload(messages, tools), ensure_ascii=False)
+            payload = self.build_payload(messages, tools)
+            if self.legacy_attribution and self.config.request_metadata:
+                secondary = bool(messages and messages[-1].get("role") == "tool")
+                payload["metadata"] = {
+                    "call_type": "secondary_call" if secondary else "main_call",
+                    "call_source": "vibe_code",
+                }
+            body = json.dumps(payload, ensure_ascii=False)
             if hashlib.sha256(body.encode("utf-8")).hexdigest() != turn.http["payload_sha256"]:
                 self.wire_mismatches.add((turn.agent_id, turn.logical_time))
         if turn.transport_error is not None:
@@ -96,21 +110,39 @@ def _request_difference(
     return None
 
 
-def _journal_difference(path: Path, episode: LLMEpisode) -> str | None:
+def _journal_difference(
+    path: Path, episode: LLMEpisode, historical_digest: str | None = None
+) -> str | None:
     if episode.result is None:
         return "line 1 missing regenerated metadata"
     actual = journal_lines(episode.result.metadata, episode.result.log)
-    with path.open(encoding="utf-8", newline="") as expected:
-        for index, (left, right) in enumerate(zip_longest(expected, actual), 1):
-            if left == right:
-                continue
-            if left is None or right is None:
-                return f"line {index} {'extra' if left is None else 'missing'} regenerated row"
-            try:
-                key = _first_key(json.loads(left), json.loads(right), "$")
-            except json.JSONDecodeError:
-                return f"line {index} invalid recorded JSON"
-            return f"line {index} {key or 'JSON bytes'}"
+    historical = historical_digest is not None
+    data = verified_historical_bytes(path, historical_digest) if historical else path.read_bytes()
+    centralized = Variant.parse(episode.result.metadata.variant).centralized
+    expected = (line.decode("utf-8") for line in data.splitlines(keepends=True))
+    for index, (left, right) in enumerate(zip_longest(expected, actual), 1):
+        if left == right:
+            continue
+        if left is None or right is None:
+            return f"line {index} {'extra' if left is None else 'missing'} regenerated row"
+        try:
+            stored, regenerated = json.loads(left), json.loads(right)
+        except json.JSONDecodeError:
+            return f"line {index} invalid recorded JSON"
+        if centralized and stored.get("event_type") == regenerated.get("event_type"):
+            field = {
+                "central_planning": "planning_seconds",
+                "episode_end": "execution_seconds",
+            }.get(stored.get("event_type"))
+            if field:
+                stored["detail"].pop(field, None)
+                regenerated["detail"].pop(field, None)
+                if json.dumps(stored, ensure_ascii=False) == json.dumps(
+                    regenerated, ensure_ascii=False
+                ):
+                    continue
+        key = _first_key(stored, regenerated, "$")
+        return f"line {index} {key or 'JSON bytes'}"
     return None
 
 
@@ -120,6 +152,8 @@ def _replay(
     identity: dict[str, Any],
     llm_settings: dict[str, Any],
     data_root: Path,
+    *,
+    legacy_attribution: bool = False,
 ) -> tuple[str | None, str | None]:
     profile = data_root / identity["spec"]["profile"]
     if file_sha256(profile) != identity["scenario_sha256"]:
@@ -134,18 +168,31 @@ def _replay(
     call_order = sorted(
         recorded, key=lambda turn: (turn.logical_time, turn.agent_id != config.first_agent)
     )
-    client = _ReplayClient(LLMConfig(**llm_settings, seed=identity["llm_seed"]), call_order)
-    episode = run_llm_episode(scenario, config, client)
+    client = _ReplayClient(
+        LLMConfig(**llm_settings, seed=identity["llm_seed"]),
+        call_order,
+        legacy_attribution=legacy_attribution,
+    )
+    if mode.centralized:
+        episode = run_centralized_episode(
+            scenario, config, None if mode.comm is Comm.PRIORITY else client
+        )
+    else:
+        episode = run_llm_episode(scenario, config, client)
     request = _request_difference(recorded, episode.turns, client.wire_mismatches)
     if request is None and client.calls > len(recorded):
         request = f"turn {client.calls} extra request"
-    return request, _journal_difference(root / f"{name}.log.jsonl", episode)
+    digest = None
+    if legacy_attribution:
+        receipt = json.loads((root / f"{name}.receipt.json").read_bytes())
+        digest = receipt["sha256"]["log.jsonl"]
+    return request, _journal_difference(root / f"{name}.log.jsonl", episode, digest)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dirs", type=Path, nargs="+")
-    parser.add_argument("--data-root", type=Path, default=DATA_ROOT)
+    parser.add_argument("--data-root", type=Path)
     args = parser.parse_args(argv)
     total = total_requests = total_journals = errors = 0
     for root in args.run_dirs:
@@ -153,6 +200,16 @@ def main(argv: list[str] | None = None) -> int:
             manifest = json.loads((root / "run_manifest.json").read_bytes())
             identities = manifest["episodes"]
             llm_settings = manifest["runtime"].get("llm", {})
+            commit = manifest["runtime"].get("git_commit") or ""
+            legacy = commit.startswith(LEGACY_ATTRIBUTION_COMMITS)
+            data_root = args.data_root or (
+                E6_ROOT
+                if any(
+                    item["spec"]["series"] == "E6" and item["spec"]["profile"].startswith("test/")
+                    for item in identities.values()
+                )
+                else DATA_ROOT
+            )
             names = set(identities)
             for suffix in (".log.jsonl", ".llm.jsonl"):
                 names.update(path.name.removesuffix(suffix) for path in root.glob(f"*{suffix}"))
@@ -167,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         for name in sorted(names):
             try:
                 request, journal = _replay(
-                    root, name, identities[name], llm_settings, args.data_root
+                    root, name, identities[name], llm_settings, data_root, legacy_attribution=legacy
                 )
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 print(f"{root}/{name}: {exc}", file=sys.stderr)

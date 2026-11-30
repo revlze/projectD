@@ -19,6 +19,7 @@ from project_d.agents.centralized import (
     planning_messages,
     public_text,
 )
+from project_d.agents.plan_text import render_plan
 from project_d.agents.prompts import prompt_sha256
 from project_d.agents.runner import TurnRecord
 from project_d.environment.journal import EpisodeMetadata, LogEntry
@@ -43,6 +44,16 @@ def write_json(path: Path, value: Any) -> None:
 
 def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verified_historical_bytes(path: Path, expected_digest: str) -> bytes:
+    """Recover original LF bytes from a Git checkout only when they match the receipt."""
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        data = data.replace(b"\r\n", b"\n")
+        if hashlib.sha256(data).hexdigest() != expected_digest:
+            raise ValueError(f"{path}: content differs from original receipt")
+    return data
 
 
 # When a run was first started is a record, not configuration: a resumed run keeps it.
@@ -183,6 +194,39 @@ def _check_planner_records(
         messages.extend(next_planning_messages(turn.message, attempt, index))
 
 
+def _check_strict_plan_views(name: str, log: list[LogEntry], turns: list[TurnRecord]) -> None:
+    versions = {
+        row.detail["plan_version"]: row.detail for row in log if row.event_type == "plan_version"
+    }
+    feedback = [row for row in log if row.event_type == "plan_feedback"]
+    last_seen: dict[str, int] = {}
+    agents = {turn.agent_id for turn in turns}
+    for turn in sorted(turns, key=lambda turn: turn.logical_time):
+        published = [row for row in feedback if row.time <= turn.logical_time]
+        row = published[-1] if published else None
+        shown = None
+        if row is not None and last_seen.get(turn.agent_id) != row.detail["plan_version"]:
+            version = row.detail["plan_version"]
+            last_seen[turn.agent_id] = version
+            text = render_plan(
+                versions[version] | {"plan_feedback": row.detail},
+                turn.agent_id,
+                next(iter(agents - {turn.agent_id})),
+            )
+            if text not in turn.request["messages"][-1]["content"]:
+                raise ValueError(f"{name}: strict plan text differs from the audited snapshot")
+            status = row.detail["status"]
+            shown = {
+                "plan_version": version,
+                "status": status,
+                "feedback_shown": True,
+                "overage": row.detail["overage"] if status != "INCOMPLETE" else None,
+                "text_sha256": prompt_sha256(text),
+            }
+        if turn.shown_plan != shown:
+            raise ValueError(f"{name}: strict plan view differs from the audited snapshot")
+
+
 class RunStore:
     def __init__(self, root: Path, identity: dict[str, Any]) -> None:
         self.root = root
@@ -217,7 +261,7 @@ class RunStore:
     def __exit__(self, *_: Any) -> None:
         self.lock.unlink()
 
-    def load(self, name: str) -> SavedEpisode | None:
+    def load(self, name: str, *, archive_incomplete: bool = True) -> SavedEpisode | None:
         summary_path = self.root / f"{name}.summary.json"
         receipt_path = self.root / f"{name}.receipt.json"
         if not receipt_path.exists():
@@ -227,7 +271,8 @@ class RunStore:
             ):
                 raise ValueError(f"{name}: unresolved environment failure")
             # Interrupted between the summary and its receipt: the attempt is not trusted.
-            self._archive_attempt(name)
+            if archive_incomplete:
+                self._archive_attempt(name)
             return None
         receipt = json.loads(receipt_path.read_bytes())
         expected = self.identity["episodes"][name]
@@ -331,6 +376,8 @@ class RunStore:
             if fingerprint(request["tools"]) != expected["tools_sha256"][tool_phase]:
                 raise ValueError(f"{name}: request tools differ from the manifest")
         _check_shown_results(name, turns)
+        if variant.strict:
+            _check_strict_plan_views(name, log, turns)
         return SavedEpisode(metadata, log, turns, prompts["version"], summary)
 
     def complete(self, name: str, summary: dict[str, Any]) -> None:
