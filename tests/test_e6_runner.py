@@ -166,9 +166,24 @@ def test_parallel_e6_records_telemetry_replays_and_builds_analysis(
     monkeypatch.setattr(e6_analysis, "build_matrix", lambda *args: specs)
     monkeypatch.setattr(e6_analysis, "validate_e6", lambda *args: load_manifest(DATA_ROOT))
     flat = e6_analysis.verified_rows(run, DATA_ROOT)
+    for row in flat:
+        assert "tool_calls" not in row
+        match row["variant"]:
+            case Comm.CENTRAL_LLM:
+                assert row["llm_calls"] == row["model_tool_calls"] == 2
+                assert row["environment_actions"] == 4  # Each executor waits and finishes.
+            case Comm.PRIORITY:
+                assert row["llm_calls"] == row["model_tool_calls"] == 0
+                assert row["environment_actions"] > 4
+            case _:
+                assert row["environment_actions"] == row["llm_calls"] > 0
     output = tmp_path / "analysis"
     e6_analysis.write_analysis(flat, output)
-    assert len((output / "methods.csv").read_text().splitlines()) == 8
+    methods = (output / "methods.csv").read_text().splitlines()
+    assert len(methods) == 8
+    assert {"mean_llm_calls", "mean_model_tool_calls", "mean_environment_actions"} <= set(
+        methods[0].split(",")
+    )
     for image in ("utility", "api_cost", "fairness", "agreements"):
         assert ElementTree.parse(output / f"{image}.svg").getroot().tag.endswith("svg")
 

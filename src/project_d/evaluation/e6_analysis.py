@@ -50,8 +50,9 @@ OPERATIONS = (
     "unused_budget",
     "completion_time",
     "budget_refusals",
-    "llm_turns",
+    "llm_calls",
     "model_tool_calls",
+    "environment_actions",
     "http_attempts",
     "http_seconds",
     "prompt_tokens",
@@ -98,7 +99,12 @@ def _flatten(row: Row) -> Row:
     repair = row["v3_status"] is not None
     status = row["planning_result"]
     return {
-        **{key: value for key, value in row.items() if not isinstance(value, dict)},
+        **{
+            key: value
+            for key, value in row.items()
+            if key not in {"llm_turns", "tool_calls"} and not isinstance(value, dict)
+        },
+        "llm_calls": row["llm_turns"],
         **flatten_fairness(row["fairness"], row["role_swap"], row["first_agent"]),
         **flatten_feasibility(row["agreement_feasibility"]),
         "no_agreement": row["agreement"] == "agreement_failed" if row["agreement"] else None,
@@ -146,7 +152,9 @@ def verified_rows(root: Path, data_root: Path = E6_ROOT) -> list[Row]:
         )
         if row["failure"] is not None or fingerprint(saved.summary) != fingerprint(row):
             raise ValueError(f"{spec.name}: summary is inconsistent with its journals")
-        rows.append(_flatten(row))
+        # RunStore's complete journal audit requires one recorded action per decision.
+        environment_actions = sum(entry.event_type == "decision" for entry in saved.log)
+        rows.append(_flatten(row) | {"environment_actions": environment_actions})
     return rows
 
 
