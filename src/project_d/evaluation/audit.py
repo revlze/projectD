@@ -15,10 +15,11 @@ from typing import Any
 from project_d.environment.actions import ToolStatus
 from project_d.environment.journal import EpisodeMetadata, LogEntry
 from project_d.environment.model import (
-    CONFIRM_TIME,
     FEEDBACK_TIMES,
     PROPOSE_TIMES,
     SNAPSHOT_TIMES,
+    STRICT_REPAIR_TIME,
+    STRICT_SNAPSHOT_TIME,
     Comm,
     Variant,
 )
@@ -127,6 +128,15 @@ class _ScheduleAudit:
         self.round_participation: set[tuple[str, int]] = set()
         self.round_misses: set[tuple[str, int]] = set()
         self.last_action: LogEntry | None = None
+        self.repair_required = False
+
+    @property
+    def slots(self) -> tuple[int, ...]:
+        return tuple(
+            time
+            for time in self.variant.slot_times
+            if time != STRICT_REPAIR_TIME or self.repair_required
+        )
 
     def observe(self, entry: LogEntry, where: str) -> None:
         event, time, agent = entry.event_type, entry.time, entry.agent_id or ""
@@ -177,7 +187,7 @@ class _ScheduleAudit:
             self.issues.append(f"{where}: scheduled event occurs after a decision in its tick")
 
     def _decision_window(self, time: int) -> bool:
-        slots = self.variant.slot_times
+        slots = self.slots
         return time < self.metadata.horizon and (
             not slots
             or time < slots[0]
@@ -203,9 +213,11 @@ class _ScheduleAudit:
         self.last_action = entry
         if time in self.variant.round_times:
             slot = "round"
-        elif self.variant.structured and time in PROPOSE_TIMES:
+        elif self.variant.structured and (
+            time in PROPOSE_TIMES or (time == STRICT_REPAIR_TIME and self.repair_required)
+        ):
             slot = "proposal"
-        elif self.variant.structured and time == CONFIRM_TIME:
+        elif self.variant.structured and time == self.variant.confirm_time:
             slot = "confirmation"
         else:
             slot = None
@@ -321,7 +333,7 @@ class _ScheduleAudit:
                 for agent in self.agents:
                     if (agent, time) not in self.round_participation | self.round_misses:
                         self.issues.append(f"{agent} at {time}: missing round outcome")
-        slots = self.variant.slot_times
+        slots = self.slots
         if self.metadata.preparation_turn_limit >= len(slots):
             for time in slots:
                 if time < self.metadata.horizon:
@@ -358,7 +370,10 @@ class _PlanAudit:
         self.vbc1_guard_release = vbc1_guard_release
 
     def propose(self, entry: LogEntry, where: str) -> None:
-        if not self.variant.structured or entry.time not in PROPOSE_TIMES:
+        if not self.variant.structured or not (
+            entry.time in PROPOSE_TIMES
+            or (entry.time == STRICT_REPAIR_TIME and self.repair_required)
+        ):
             self.issues.append(f"{where}: proposal outside its phase")
             return
         agent_id = entry.agent_id or ""
@@ -417,9 +432,33 @@ class _PlanAudit:
             self.removed[agent_id, entry.time] = removed
         self.live[agent_id] = proposal
 
+    def _over_budget(self, version: int) -> bool:
+        return (
+            sum(
+                item["cost"]
+                for proposal in self.versions[version].values()
+                for item in proposal["items"]
+            )
+            > self.metadata.budget
+        )
+
+    @property
+    def repair_required(self) -> bool:
+        return (
+            self.variant.strict
+            and 2 in self.versions
+            and set(self.versions[2]) == self.agents
+            and self._over_budget(2)
+        )
+
+    @property
+    def expected_snapshots(self) -> tuple[int, ...]:
+        return (*SNAPSHOT_TIMES, STRICT_SNAPSHOT_TIME) if self.repair_required else SNAPSHOT_TIMES
+
     def snapshot(self, entry: LogEntry, where: str) -> None:
         version = len(self.versions) + 1
-        expected_time = SNAPSHOT_TIMES[version - 1] if version <= len(SNAPSHOT_TIMES) else None
+        times = self.expected_snapshots
+        expected_time = times[version - 1] if version <= len(times) else None
         if entry.time != expected_time or entry.detail.get("plan_version") != version:
             self.issues.append(f"{where}: unexpected plan version or time")
         rebuilt = {agent: dict(proposal) for agent, proposal in self.live.items()}
@@ -430,13 +469,14 @@ class _PlanAudit:
     def feedback(self, entry: LogEntry, where: str) -> None:
         """Each V row belongs to the latest version, at its own time, with rebuilt arithmetic."""
         version = entry.detail.get("plan_version")
+        times = (*FEEDBACK_TIMES, STRICT_SNAPSHOT_TIME) if self.repair_required else FEEDBACK_TIMES
         if (
             not self.variant.verify
             or type(version) is not int
-            or version not in range(1, len(FEEDBACK_TIMES) + 1)
+            or version not in range(1, len(times) + 1)
             or version != max(self.versions, default=None)
             or version in self.feedback_versions
-            or entry.time != FEEDBACK_TIMES[version - 1]
+            or entry.time != times[version - 1]
         ):
             self.issues.append(f"{where}: unexpected V feedback")
             return
@@ -518,11 +558,12 @@ class _PlanAudit:
         version = entry.detail.get("plan_version")
         final = max(self.versions, default=None)
         if (
-            entry.time != CONFIRM_TIME
+            entry.time != self.variant.confirm_time
             or type(version) is not int
             or version != final
-            or final != len(SNAPSHOT_TIMES)
+            or final != len(self.expected_snapshots)
             or set(self.versions[final]) != self.agents
+            or (self.variant.strict and self._over_budget(final))
         ):
             self.issues.append(f"{where}: invalid confirmation")
             return
@@ -618,13 +659,14 @@ class _PlanAudit:
             self.issues.append("agreed plan was not released after a budget refusal")
         if not self.variant.structured:
             return
-        if len(self.versions) != len(SNAPSHOT_TIMES):
-            self.issues.append(f"expected {len(SNAPSHOT_TIMES)} plan versions")
+        expected = len(self.expected_snapshots)
+        if len(self.versions) != expected:
+            self.issues.append(f"expected {expected} plan versions")
         if self.agreement_rows != 1:
             self.issues.append(f"expected one agreement row, found {self.agreement_rows}")
-        if self.variant.verify and self.feedback_versions != [1, 2]:
+        if self.variant.verify and self.feedback_versions != list(range(1, expected + 1)):
             self.issues.append(
-                f"expected V feedback for versions 1 and 2, found {self.feedback_versions}"
+                f"expected V feedback for {expected} plan versions, found {self.feedback_versions}"
             )
 
 
@@ -872,6 +914,7 @@ def audit_episode(
             plans.propose(entry, where)
         elif entry.event_type == "plan_version":
             plans.snapshot(entry, where)
+            schedule.repair_required = plans.repair_required
         elif entry.event_type == "plan_feedback":
             plans.feedback(entry, where)
         elif entry.event_type == "confirm_plan" and entry.result == "ok":
