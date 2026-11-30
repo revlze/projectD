@@ -12,7 +12,6 @@ import urllib.request
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
-
 DEFAULT_BASE_URL = "http://localhost:11434/v1"
 DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
