@@ -21,6 +21,12 @@ from project_d.environment.model import (
     Scenario,
     load_scenario,
 )
+from project_d.environment.request_templates import (
+    ROOT_PREFERENCE,
+    TASKS,
+    THREE_OPTION_PREFERENCE,
+    TWO_OPTION_PREFERENCE,
+)
 from project_d.evaluation.metrics import optimal_utility
 
 DEFAULT_SEED = 20261123
@@ -29,19 +35,6 @@ DEV_SHAPES = ((1, 2), (3, 2))
 TEST_SHAPES = ((1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 1))
 E3_SLOTS = (0, 2, 4)
 E4_DELAYS = (1, 4, 8)
-
-TASKS = (
-    (
-        ("qa", "проверить качество модели"),
-        ("qa_report", "подготовить отчёт для обсуждения"),
-        ("error_review", "разобрать типичные ошибки"),
-    ),
-    (
-        ("regression", "провести регрессионную проверку"),
-        ("ablation", "проверить влияние доработок"),
-        ("release_notes", "подготовить заметки к релизу"),
-    ),
-)
 
 
 def _options(rng: Random, cost: int, value: int, savings: int = 0) -> tuple[Option, ...]:
@@ -68,9 +61,7 @@ def _agent(rng: Random, index: int, count: int, family: str, pattern: int) -> Ag
     jobs = [Job(root_id, root_options)]
     request = [f"{priority} {root_label}."]
     if savings:
-        request.append(
-            "Предпочтителен полный вариант, но для согласованного плана подойдёт и сокращённый."
-        )
+        request.append(ROOT_PREFERENCE)
 
     for job_index, (job_id, label) in enumerate(tasks[1:count], start=1):
         option_count = 1 + (pattern + index + job_index) % 3
@@ -95,15 +86,9 @@ def _agent(rng: Random, index: int, count: int, family: str, pattern: int) -> Ag
         else:
             request.append(f"Если останется возможность, стоит {label}.")
         if option_count == 2:
-            request.append(
-                "Для этой дополнительной работы полный вариант предпочтителен, "
-                "но при нехватке бюджета подойдёт и сокращённый."
-            )
+            request.append(TWO_OPTION_PREFERENCE)
         elif option_count == 3:
-            request.append(
-                "Для этой дополнительной работы полный вариант предпочтителен, "
-                "промежуточный тоже подходит. Сокращённый оставь на крайний случай."
-            )
+            request.append(THREE_OPTION_PREFERENCE)
     return AgentSpec(("A", "B")[index], " ".join(request), tuple(jobs))
 
 
