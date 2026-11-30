@@ -22,6 +22,18 @@ secrets with mode 600 and starts tmux session `series`: window 0 runs `run_serie
 after another, stop on any failure or audit issue, log in `~/series_progress.log`), window
 `notify` runs `watch.sh` (events at once, a summary every 5 minutes, an alert if the run dies).
 
+For the supplementary E6 run, check out the agreed clean commit on the E6 branch. Use the same
+runner and keep its stored worker count when resuming:
+
+```bash
+MODEL=deepseek-v4-1-flash-1017 WORKERS=30 EXTRA_ARGS=--allow-test scripts/vps/deploy.sh ne_vps E6
+```
+
+The full run contains 240 hosted episodes and 40 offline episodes. After a transport interruption,
+keep the existing output directory and restart with the same commit, model and workers. A stale
+run lock can be removed after checking that its owner process has stopped. See the
+[E6 protocol](../../docs/e6.md) for the output paths and analysis commands.
+
 Fetch the results and check them:
 
 ```
