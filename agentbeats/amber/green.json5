@@ -1,9 +1,9 @@
 // Amber component manifest of the Project D green agent (assessor).
-// IMAGE is replaced by a pinned tag (sha-<commit>) when the leaderboard is set up.
+// The image is pinned to the tag of the submission of record.
 {
   manifest_version: "0.1.0",
   program: {
-    image: "ghcr.io/revlze/project-d-green:latest",
+    image: "ghcr.io/revlze/project-d-green:sha-6937a6d",
     entrypoint: "uv run --no-sync python -m agentbeats.green --host 0.0.0.0 --port 9009",
     env: {
       // Participant URLs arrive over A2A; referencing the slot lets Amber route to the proxy.

@@ -2,7 +2,7 @@
 {
   manifest_version: "0.1.0",
   program: {
-    image: "ghcr.io/revlze/project-d-purple:latest",
+    image: "ghcr.io/revlze/project-d-purple:sha-6937a6d",
     entrypoint: "uv run --no-sync python -m agentbeats.purple --host 0.0.0.0 --port 9009",
     env: {
       LLM_API_KEY: "${config.llm_api_key}",

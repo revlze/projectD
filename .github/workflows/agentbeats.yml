@@ -32,6 +32,8 @@ jobs:
 
   publish:
     needs: test
+    # A push to master only runs the tests. Images are published by tag or by hand.
+    if: startsWith(github.ref, 'refs/tags/agentbeats-v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
