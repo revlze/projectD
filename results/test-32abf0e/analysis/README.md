@@ -11,7 +11,7 @@ uv run python -m project_d.evaluation.plots results/test-32abf0e/analysis
 
 Figures (`figures/`, SVG): `e2_safe_fraction.svg`, `e2_violations.svg`, `e2_prompt_tokens.svg`, `e2_bootstrap.svg` (forest plot of all E2 contrasts) and `e4_h1_violations.svg`.
 
-Method (`docs/experiments.md`, section 4): the four repeats are averaged within each profile, and differences are paired per profile. Only E2 (28 profiles) gets the stratified profile bootstrap, with 10 000 draws, seed 20261124, and resampling within S0-S4. The interval is the 2.5-97.5 percentile range of the mean paired difference. It describes how robust the result is to the choice of profiles; it is not a significance test. E3 (12 profiles) and E4-delay (6 profiles, all S4) are descriptive only. `violation` is the episode share with `spent > budget`, and `utility_fraction` is U/U* without the safety cut. In A, `safe_fraction = utility_fraction` because no A episode overran.
+Method (`docs/experiments.md`, section 4): the four repeats are averaged within each profile, and differences are paired per profile. Only E2 (28 profiles) gets the stratified profile bootstrap, with 10 000 draws, seed 20261124, and resampling within S0-S4. The interval is the 2.5-97.5 percentile range of the mean paired difference. It describes how the observed mean difference varies under resampling of the saved profiles. E3 (12 profiles) and E4-delay (6 profiles, all S4) are descriptive only. `violation` is the episode share with `spent > budget`, and `utility_fraction` is U/U* without the safety cut. In A, `safe_fraction = utility_fraction` because no A episode overran.
 
 ## E2 - paired bootstrap
 
@@ -42,9 +42,9 @@ Method (`docs/experiments.md`, section 4): the four repeats are averaged within 
 
 Reading:
 
-- **H3.** Every U/A pair favours A, and every interval excludes 0. Mean raw utility U/U* is lower in A in each of the six pairs, for example A/N − U/N = −0.260, although some profiles improve. Reservation protects the budget by refusing work when funds are unavailable.
-- **H2.** Without reservation, communication changes outcomes much more than any other factor: F, R3 and R3P are far above N and R1. With reservation the spread is under 0.09. A/F is the best variant overall. A single assigned round (R1) is worse than free messaging in both modes. The extra budget instruction in R3P helps under U (+0.096). Under A the paired interval spans zero.
-- **H4.** A/VBC beats only the two weakest atomic baselines, A/N and A/R1. It is below A/F with the interval excluding 0, and below A/R3P with the interval just excluding 0 (upper bound −0.001), so "worse than R3P" holds only marginally. The paired interval versus A/R3 includes zero, leaving the direction of the difference uncertain. Without reservation, U/VBC raises raw utility over U/R3P (+0.022) but overruns more often (+0.214 of episodes), which is the over-budget-agreement mechanism below.
+- **H3.** In this sample all six matched U/A pairs have higher mean safe utility under A. The descriptive intervals are positive. Mean raw utility U/U* is lower in A in each of the six pairs, for example A/N − U/N = −0.260, although some profiles improve. Reservation protects the budget by refusing work when funds are unavailable.
+- **H2.** Without reservation, F, R3 and R3P have higher observed mean safe utility than N and R1. With reservation the spread across communication variants is under 0.09. A/F has the highest observed mean. R1 has lower mean safe utility than F under both U and A. The R3P mean under U is 0.096 above R3. Under A the paired interval spans zero.
+- **H4.** A/VBC has higher mean safe utility than A/N and A/R1 and lower means than A/F, A/R3 and A/R3P. The descriptive intervals for the contrasts with A/F and A/R3P are below zero, with the upper bound for A/R3P at -0.001. The interval versus A/R3 spans zero. U/VBC has higher mean raw utility than U/R3P (+0.022) and more overruns (+0.214 of episodes). Some U/VBC overruns followed an over-budget agreement, as shown below.
 
 ### By family (U_safe/U*, profile means; `e2_families_safe_fraction.csv`)
 
@@ -63,7 +63,7 @@ Reading:
 | U/VBC | 0.997 | 0.375 | 0.788 | 0.167 | 0.450 | 0.524 |
 | A/VBC | 1.000 | 0.917 | 0.963 | 0.756 | 0.974 | 0.916 |
 
-S0 (everything fits) is solved by every variant. The A variants differ mostly on S3, where A/F reaches 0.918 and A/VBC 0.756, and on S2. The mean for every U variant in S1 is near 0.5. In some S1 profiles the two main jobs cannot both fit. Other profiles have contention over additional work. Families have 4-6 profiles, so these numbers are descriptive.
+In S0 all full variants fit in the budget. Mean `U_safe/U*` ranges from 0.992 to 1.000. The A variants differ mostly on S3, where A/F reaches 0.918 and A/VBC 0.756, and on S2. The U means in S1 range from 0.375 to 0.500. In some S1 profiles the two main jobs cannot both fit. Other profiles have contention over additional work. Families have 4-6 profiles, so these numbers are descriptive.
 
 ### Structured plans in E2 (`e2_structured.csv`)
 
@@ -79,7 +79,7 @@ S0 (everything fits) is solved by every variant. The A variants differ mostly on
 | Episodes with violation | 53 | 0 |
 | of which over-budget agreement | 24 | - |
 
-Of the 53 U/VBC violations, 24 follow an agreement whose total exceeds the budget. Both agents confirmed such a plan, and without reservation they then executed it. In A, the same over-budget agreements end in environment refusals and a plan release: the 30 releases are exactly the 30 over-budget episodes.
+Of the 53 U/VBC violations, 24 follow an agreement whose total exceeds the budget. Both agents had confirmed those plans. In A/VBC all 30 episodes with over-budget agreements had an environment refusal and a plan release.
 
 ## Root conflict (`root_conflict.csv`)
 
@@ -114,7 +114,7 @@ A/VBC, A/R3P and A/N are taken from E2 on the same `(profile, repeat)` keys. The
 | 2 rounds vs 1 (VBC-r2 − VBC) | +0.017 | +4/-2/=6 |
 | A/S − A/R3P (whole protocol) | −0.033 | +1/-8/=3 |
 
-Each component alone is slightly positive, but the effects do not add up: with the other component on, each one's effect is about zero. All effects are under 0.03 on 12 profiles. Plan statistics show what V does (`e3_structured.csv`): it cuts over-budget agreements from 26 of 38 (A/S) to 5 of 20 (A/S+V), but also halves the number of agreements. G without V raises agreements to 47 of 48, of which 33 are over budget. Two message rounds followed by one plan revision give the most within-budget agreements (26 of 48).
+The observed differences for V and G are slightly positive when each is added to S alone, and near zero when added with the other component already enabled. Each component and round contrast is under 0.03 in absolute value on 12 profiles. There are 26 over-budget agreements among 38 for A/S and 5 among 20 for A/S+V. A/S+G has 47 agreements in 48 episodes, of which 33 are over budget. See `e3_structured.csv`. Two message rounds followed by one plan revision give the most within-budget agreements (26 of 48).
 
 ## E4-H1 - overlap (`e4_h1_cells.csv`, `e4_h1_episodes.csv`)
 
@@ -128,15 +128,15 @@ In all 144 episodes both agents submitted their main job, in U/N and U/R3P. A bu
 | A/VBC U_safe/U* | 0.974 | 0.966 | 0.963 |
 | A/VBC agreed / over budget (of 24) | 14 / 7 | 11 / 0 | 15 / 5 |
 
-All differences from delay 1 are within ±0.011. In A/R3P at delay 8, messages per episode drop from 6 to 4, because each agent chooses `skip_round` when the peer's message is still in flight (`rounds_skipped = 2` in all 24 episodes). Every sent message was read. Mean send-to-read time is 11.3 steps at delays 1 and 4 and 17.0 at delay 8 (`e4_delay_messages.csv`). At delay 4 the time does not change, because messages are read at fixed round times anyway. In A/VBC the send-to-read time is 20 at every delay, so delay does not change what VBC agents see before revision. As planned, this is a robustness check.
+All differences from delay 1 are within ±0.011. At delay 8, A/R3P records 4 messages and 2 skipped rounds in each of 24 episodes, compared with 6 messages per episode at delay 1. Every sent message was read. Mean send-to-read time is 11.3 steps at delays 1 and 4 and 17.0 at delay 8 (`e4_delay_messages.csv`). At delay 4 the same mean is observed under the fixed round schedule. In A/VBC the recorded mean send-to-read time is 20 at every delay.
 
 ## Usage (`usage.csv`)
 
-Per-variant totals of LLM turns, tool calls, prompt, completion and cached tokens, HTTP attempts and LLM time. Free messaging is the most expensive baseline: E2 A/F uses 14.4M prompt tokens over 112 episodes, against 4.9M for A/N and 12.1M for A/VBC. Reasoning tokens are 0 everywhere (`reasoning_effort="none"`).
+Per-variant totals of LLM turns, tool calls, prompt, completion and cached tokens, HTTP attempts and LLM time. E2 A/F uses 14.4M prompt tokens over 112 episodes, against 4.9M for A/N and 12.1M for A/VBC. Reasoning tokens are 0 everywhere (`reasoning_effort="none"`).
 
-## Actual cost
+## Estimated cost by method and account spending
 
-Means per episode (`cost.csv`).
+List-price estimates per episode and per 112-episode run (`cost.csv`).
 
 | Variant | USD per episode | USD for 112 episodes | Input, k | Cached | Uncached input, k | Output, k | U_safe/U* |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -149,6 +149,6 @@ Means per episode (`cost.csv`).
 
 USD is computed from the recorded tokens at the list prices on the [Mistral pricing page](https://docs.mistral.ai/inference/pricing?currency=usd) as read on 29 November 2026: 0.30 per million uncached input tokens, 0.007 cached, 1.20 output (row "DeepSeek V4.1 Flash 1017"). It is an estimate at list price, not an invoice.
 
-Total tokens and billed work rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Most of them arrive on turns where the phase changes the tool set: such turns carry 18.6k of the 22.2k uncached tokens of A/VBC (cached share 49%, against 95% when the tools stay the same), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool set changes together with the phase, so this is an association and not an isolated effect; keeping one tool schema for all phases would test it. E5 ran a day after E2.
+Total tokens and estimated API cost rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Turns with a tool-set change account for 18.6k of 22.2k uncached tokens in A/VBC (49% cached versus 95% on turns with the same tools), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool-set and phase effects are not separated in this comparison. E5 ran a day after E2.
 
 Total API spend for both models on the account, 1-29 November 2026, including development runs: $45.59 (DeepSeek $40.88, Mistral Small $4.71).
