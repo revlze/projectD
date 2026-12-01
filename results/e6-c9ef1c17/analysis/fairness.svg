@@ -1,0 +1,59 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='362' viewBox='0 0 900 362' role='img'>
+<title>Individual satisfaction and fairness</title>
+<rect width='900' height='362' fill='#ffffff'/>
+<text x='16.0' y='25.0' font-size='16' text-anchor='start' fill='#1f1f1f' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Individual satisfaction and fairness</text>
+<text x='16.0' y='44.0' font-size='11' text-anchor='start' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Mean safe ratios by original user role, with the episode minimum and Jain index</text>
+<line x1='65.0' y1='319.0' x2='880.0' y2='319.0' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='323.0' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.00</text>
+<line x1='65.0' y1='260.8' x2='880.0' y2='260.8' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='264.8' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.25</text>
+<line x1='65.0' y1='202.5' x2='880.0' y2='202.5' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='206.5' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.50</text>
+<line x1='65.0' y1='144.2' x2='880.0' y2='144.2' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='148.2' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.75</text>
+<line x1='65.0' y1='86.0' x2='880.0' y2='86.0' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='90.0' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>1.00</text>
+<rect x='65.0' y='58.0' width='11.0' height='11.0' fill='#257de0' stroke='none' stroke-width='2'/>
+<text x='80.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>User A</text>
+<path d='M80.4,319.0 V128.3 Q80.4,124.3 84.4,124.3 H95.8 Q99.8,124.3 99.8,128.3 V319.0 Z' fill='#257de0'/>
+<path d='M196.8,319.0 V131.4 Q196.8,127.4 200.8,127.4 H212.2 Q216.2,127.4 216.2,131.4 V319.0 Z' fill='#257de0'/>
+<path d='M313.3,319.0 V138.4 Q313.3,134.4 317.3,134.4 H328.7 Q332.7,134.4 332.7,138.4 V319.0 Z' fill='#257de0'/>
+<path d='M429.7,319.0 V132.4 Q429.7,128.4 433.7,128.4 H445.1 Q449.1,128.4 449.1,132.4 V319.0 Z' fill='#257de0'/>
+<path d='M546.1,319.0 V141.4 Q546.1,137.4 550.1,137.4 H561.5 Q565.5,137.4 565.5,141.4 V319.0 Z' fill='#257de0'/>
+<path d='M662.5,319.0 V145.7 Q662.5,141.7 666.5,141.7 H678.0 Q682.0,141.7 682.0,145.7 V319.0 Z' fill='#257de0'/>
+<path d='M779.0,319.0 V111.1 Q779.0,107.1 783.0,107.1 H794.4 Q798.4,107.1 798.4,111.1 V319.0 Z' fill='#257de0'/>
+<rect x='136.0' y='58.0' width='11.0' height='11.0' fill='#f47230' stroke='none' stroke-width='2'/>
+<text x='151.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>User B</text>
+<path d='M101.8,319.0 V151.3 Q101.8,147.3 105.8,147.3 H117.2 Q121.2,147.3 121.2,151.3 V319.0 Z' fill='#f47230'/>
+<path d='M218.2,319.0 V153.4 Q218.2,149.4 222.2,149.4 H233.6 Q237.6,149.4 237.6,153.4 V319.0 Z' fill='#f47230'/>
+<path d='M334.7,319.0 V148.5 Q334.7,144.5 338.7,144.5 H350.1 Q354.1,144.5 354.1,148.5 V319.0 Z' fill='#f47230'/>
+<path d='M451.1,319.0 V149.5 Q451.1,145.5 455.1,145.5 H466.5 Q470.5,145.5 470.5,149.5 V319.0 Z' fill='#f47230'/>
+<path d='M567.5,319.0 V144.1 Q567.5,140.1 571.5,140.1 H582.9 Q586.9,140.1 586.9,144.1 V319.0 Z' fill='#f47230'/>
+<path d='M684.0,319.0 V167.0 Q684.0,163.0 688.0,163.0 H699.4 Q703.4,163.0 703.4,167.0 V319.0 Z' fill='#f47230'/>
+<path d='M800.4,319.0 V164.4 Q800.4,160.4 804.4,160.4 H815.8 Q819.8,160.4 819.8,164.4 V319.0 Z' fill='#f47230'/>
+<rect x='207.0' y='58.0' width='11.0' height='11.0' fill='#107b68' stroke='none' stroke-width='2'/>
+<text x='222.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Minimum</text>
+<path d='M123.2,319.0 V179.6 Q123.2,175.6 127.2,175.6 H138.6 Q142.6,175.6 142.6,179.6 V319.0 Z' fill='#107b68'/>
+<path d='M239.6,319.0 V183.9 Q239.6,179.9 243.6,179.9 H255.0 Q259.0,179.9 259.0,183.9 V319.0 Z' fill='#107b68'/>
+<path d='M356.1,319.0 V187.8 Q356.1,183.8 360.1,183.8 H371.5 Q375.5,183.8 375.5,187.8 V319.0 Z' fill='#107b68'/>
+<path d='M472.5,319.0 V181.8 Q472.5,177.8 476.5,177.8 H487.9 Q491.9,177.8 491.9,181.8 V319.0 Z' fill='#107b68'/>
+<path d='M588.9,319.0 V182.4 Q588.9,178.4 592.9,178.4 H604.3 Q608.3,178.4 608.3,182.4 V319.0 Z' fill='#107b68'/>
+<path d='M705.4,319.0 V192.9 Q705.4,188.9 709.4,188.9 H720.8 Q724.8,188.9 724.8,192.9 V319.0 Z' fill='#107b68'/>
+<path d='M821.8,319.0 V175.4 Q821.8,171.4 825.8,171.4 H837.2 Q841.2,171.4 841.2,175.4 V319.0 Z' fill='#107b68'/>
+<rect x='284.5' y='58.0' width='11.0' height='11.0' fill='#895499' stroke='none' stroke-width='2'/>
+<text x='299.5' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Jain when defined</text>
+<path d='M144.6,319.0 V119.4 Q144.6,115.4 148.6,115.4 H160.0 Q164.0,115.4 164.0,119.4 V319.0 Z' fill='#895499'/>
+<path d='M261.0,319.0 V121.6 Q261.0,117.6 265.0,117.6 H276.5 Q280.5,117.6 280.5,121.6 V319.0 Z' fill='#895499'/>
+<path d='M377.5,319.0 V124.2 Q377.5,120.2 381.5,120.2 H392.9 Q396.9,120.2 396.9,124.2 V319.0 Z' fill='#895499'/>
+<path d='M493.9,319.0 V119.8 Q493.9,115.8 497.9,115.8 H509.3 Q513.3,115.8 513.3,119.8 V319.0 Z' fill='#895499'/>
+<path d='M610.3,319.0 V120.6 Q610.3,116.6 614.3,116.6 H625.7 Q629.7,116.6 629.7,120.6 V319.0 Z' fill='#895499'/>
+<path d='M726.8,319.0 V119.4 Q726.8,115.4 730.8,115.4 H742.2 Q746.2,115.4 746.2,119.4 V319.0 Z' fill='#895499'/>
+<path d='M843.2,319.0 V117.0 Q843.2,113.0 847.2,113.0 H858.6 Q862.6,113.0 862.6,117.0 V319.0 Z' fill='#895499'/>
+<text x='123.2' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/F</text>
+<text x='239.6' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/R3P</text>
+<text x='356.1' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC</text>
+<text x='472.5' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC-F</text>
+<text x='588.9' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC-Strict</text>
+<text x='705.4' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Central-LLM</text>
+<text x='821.8' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Priority</text>
+</svg>

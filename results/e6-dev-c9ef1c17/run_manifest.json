@@ -1,0 +1,622 @@
+{
+  "schema_version": 2,
+  "runtime": {
+    "provider": "mistral",
+    "llm": {
+      "model": "deepseek-v4-1-flash-1017",
+      "base_url": "https://api.mistral.ai/v1",
+      "temperature": 0.3,
+      "max_tokens": 2048,
+      "reasoning_effort": "none",
+      "timeout_s": 300.0,
+      "retries": 2,
+      "retry_backoff_s": 1.0,
+      "api_key_env": "MISTRAL_API_KEY",
+      "seed_field": "random_seed",
+      "tool_call_id_style": "alnum9",
+      "rate_limit_retries": 8,
+      "rate_limit_backoff_s": 2.0,
+      "request_metadata": true
+    },
+    "context_length": null,
+    "llm_base_seed": 0,
+    "started_utc": "2026-12-01T14:44:39+00:00",
+    "git_commit": "c9ef1c178aefee4d2024683938760cafca9a4098",
+    "git_dirty": false,
+    "prompt_version": "phases-6-vbc"
+  },
+  "source_sha256": {
+    "__init__.py": "632af8736e83a76c3e67558e527f0c853a8c5705d6b86d434eb86bdc7f3ced0c",
+    "agents/__init__.py": "e313aa2c8b18a319cf3a336ecdf0aaf2774fddde7f0a1dd94b2c127cf84f4222",
+    "agents/centralized.py": "bf9ba490bc77ea010901fd7eeaa36d397224994605bb50343331fadb6c1f58ea",
+    "agents/llm_client.py": "8ea054f8c798aae55d38dc47e88ba55d05f9526c8fa322fe8ed55df8b3742f75",
+    "agents/plan_text.py": "c6655e7c88e02a436b19daf185dc5d3b381c9789b657224daf68469aee8b6bff",
+    "agents/priority.py": "f1e455844e9b14317a73bc87b1b290c6680a1c20e8d0547e02110db1354ea26d",
+    "agents/prompts.py": "6cfb1157e563cda78f3e89590fe038e33fdf6352fdad38b031840d582f08e72c",
+    "agents/providers.py": "487539cb19eaecc19b9c404ab77e37e933f8abeab2287c36bc0d4ae591411d17",
+    "agents/runner.py": "5a86723a5e717d311d7f8107b3414ce180e4f2e8c07d56b186e5043d72f1296f",
+    "agents/tools.py": "cde070ea37f6bb2ccae990b19440c4d56c6d073d22168dce1e975506b9cf9c4c",
+    "environment/__init__.py": "b8b3139c5ccf6e4de9bca70d8c8ffda9e3027a84804611a1cafe06232536e787",
+    "environment/actions.py": "99f6aecaf05b822e5f45a120705dad29f1ead3c2b078b6b44fec72d9eaffb29e",
+    "environment/env.py": "e17d347d1ffbbc52c20fc175f20ca235f976862f1a67a2fc5107773b89ade748",
+    "environment/journal.py": "9af98d85ad2078289c28cf34919b424c8c01651913ab7eadddc5b05d1de2dbf4",
+    "environment/model.py": "cfa2b0e041ae915c32c672d90ee9663f67ac2b2d1452a37d2f3e64a2f8209359",
+    "environment/public_plan.py": "7137f6f8072717cd50cb66678a9a4f7205b5989a8e0bb900b1f3e04875e54522",
+    "environment/request_templates.py": "583f5cd3e618bf1d48ccecb1dcc9bfe2d303ab11bbd613cff132019277fd62e3",
+    "evaluation/__init__.py": "e1d551ce183739ad15b0b86666c07ae9d57d6dfe096c6d59b40868d119d71a9b",
+    "evaluation/annotation_analysis.py": "f87a8488095e2a85aa95244102f1aa29d1dee8add9c67c3ef1875456311dab33",
+    "evaluation/annotation_data.py": "eba1a8293c870418e01d5fc34f08c3cd4f4b3c0bca3d661281508d09022e9bce",
+    "evaluation/annotation_review.py": "e173134d224ebd19704aa170b28b6305d0ed08ebd94ddda9c1234709d623a258",
+    "evaluation/annotation_sample.py": "03f1a5c3a7784c1432481bf645762c7c8449892492633d6faef03ba116759c53",
+    "evaluation/annotation_workflow.py": "20aa288aba9cfc9327ce983658ea39413eed6b8d97ae54e0b36ea0ec0062969b",
+    "evaluation/audit.py": "42bc8d7e0be030af864316bc74fe57c751de19ec5f48acd8372d2c77fa619ea9",
+    "evaluation/bootstrap.py": "a3fe6464e91f456faf287241b4a0c885a6eb35cbe1e49542c7af09eef58b68fa",
+    "evaluation/central_audit.py": "f1dc0aa2371bd75a8152ef9566cffd4625208d6f9c11651aff212f85b61f631e",
+    "evaluation/e5_analysis.py": "7897e8ee77d89175dd13097925fea75f0d5bbc6f0971b22349840dd082ba8a0f",
+    "evaluation/e6_analysis.py": "11df5f8854c3a43f87a67c1b3b894b8320812bb5aa8ad1870ba692a2bda727e2",
+    "evaluation/e6_metrics.py": "acfbb915ca8266fe8dbb3b3b4c4964051c2862d1c86a1c27af3aaa2895291bdb",
+    "evaluation/e6_plots.py": "ae525975abd04507bde13ac13dee9716b1f18e6863b354f291a758d4d8dd5988",
+    "evaluation/fairness.py": "fcfac986fc1db9cc2c469b6ed27ee41f084fa68e1c111c7b395f3b1cbbfc29ae",
+    "evaluation/fairness_analysis.py": "5f657dc54d12e7b34423d247aad53e051c23a1508dd64010c04d9babdfdf353d",
+    "evaluation/metrics.py": "662daf9a03159331f99350f62037fa616471620d3877d11cdbbb8cc41241c4b1",
+    "evaluation/plots.py": "a50eca7a8ea72d480ea2db4b5fd120a051cfda0afe792a122621be509499828a",
+    "evaluation/root_report.py": "cb8dcf59609928972e238a5c6f19ca569083384b7dd334afd39fc1518ddac64e",
+    "evaluation/test_analysis.py": "49d0eba68ccc3e65adeefb188979601dc232531685c09810c0224c174dd72f22",
+    "experiments/__init__.py": "1bdd1927531ee932d99d70d50af67018af80a5e1a6d06f1cb496bb265319c1df",
+    "experiments/e6_dataset.py": "f7f5838a077e616b7ffdf2696450ec86f64486ee526eba9477be3b96c8e7164c",
+    "experiments/generator.py": "b30745392609f449dbee20ebc01de0a4cd142902841570939dbc65a92ef24089",
+    "experiments/matrix.py": "673caf1cb9b2ca7f99af7ff7d763c72e18cfec6c200559ee23b361b9e08451e1",
+    "experiments/replay_check.py": "a16d1171b6a9d3582f2a696a09ce57a3aa7b8718419b9029170ecc7e099c26a8",
+    "experiments/storage.py": "d43f71412ee0c4998bccc0536eadf3225404c876c87fa25676e4db21e1291827",
+    "simulation/__init__.py": "a5df3d1b4a453f4dbe1b811364b223df134f51e1fabbe32c407f074f69886733",
+    "simulation/events.py": "99fad7a0bb76faf05a599af6d83acb87375e2fdb6bed68600be48963e83fa7dd",
+    "simulation/planning.py": "aadcf338ff6efe620df45a9e7ddd1995ec7e664b271a7da7c8382bd47d7ba2a9",
+    "simulation/scheduler.py": "4e73f52ac58be142e6b84dc36b9d42064f14fdacc4710fbf54dc90b34c058f20"
+  },
+  "prompt_version": "phases-6-vbc",
+  "context_length": null,
+  "workers": 1,
+  "episodes": {
+    "E6__dev_s2_02__A-VBC-Strict__r0": {
+      "spec": {
+        "series": "E6",
+        "profile": "dev/dev_s2_02.json",
+        "variant": "A/VBC-Strict",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": 0,
+      "scenario_sha256": "4deb8a1f3bf7aa5d461118dd2c18843fc13d764c4b6c36b65007844be02b865a",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "S",
+          "structured": true,
+          "verify": true,
+          "guard": true,
+          "rounds": 1,
+          "strict": true
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1431658033
+      },
+      "metadata": {
+        "scenario_id": "dev_s2_02",
+        "mode": "A/VBC-Strict",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1431658033,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "A/VBC-Strict",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "error_review": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 2
+              },
+              "short": {
+                "cost": 4,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "error_review": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 12,
+                "duration": 2
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "vbc-strict-1"
+      },
+      "system_sha256": {
+        "A": "a4d9eb1e9f2439e7daa90962def2ef486f7d0b4fdfe769f55627bfd2120bb0d1",
+        "B": "48e51da2fdaaa70d62a7f39a96c465d3fcb696f5a254bc665b559b968798eb88"
+      },
+      "user_sha256": {
+        "A": "b6a5d72c5839911790489c5563e25169daa14651e43a61a4d03c4ed851e4c37a",
+        "B": "367ea407572d607959d80d6c269f60990bd73489b43a95ff21d5327294b7fef9"
+      },
+      "tools_sha256": {
+        "preparation": "1f2ddf7f96b01cb8ed769b2079609cd2c83715ed2521f6f3d5e7bfb3894764e5",
+        "message_round": "e308255b78783221b477f9a21ec65419edcc5b331b067bc449c6d94b17b75278",
+        "propose": "7c880947e5582c69a8cb95f552cf398fb728303c0a838ec5100861d4212b6d00",
+        "confirm": "9d7c2b632c68f94d1efd9b80f8e28961f5be25a15dba63f38ab197c7de7c7ed5",
+        "execution_wait": "1f2ddf7f96b01cb8ed769b2079609cd2c83715ed2521f6f3d5e7bfb3894764e5",
+        "execution": "a0b2aae0cac2ca4155b314750f93867a39834edd09b34d01b36090912cc5438c",
+        "confirm_blocked": "1e5c187fcaeb3dcd18be9ab70108f7c3c1b5b7407d3cc282a3bbbc2026db681a"
+      },
+      "prompt_version": "phases-vbc-strict-1"
+    },
+    "E6__dev_s2_02__Central-LLM__r0": {
+      "spec": {
+        "series": "E6",
+        "profile": "dev/dev_s2_02.json",
+        "variant": "Central-LLM",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": 0,
+      "scenario_sha256": "4deb8a1f3bf7aa5d461118dd2c18843fc13d764c4b6c36b65007844be02b865a",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Central-LLM",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1431658033
+      },
+      "metadata": {
+        "scenario_id": "dev_s2_02",
+        "mode": "Central-LLM",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1431658033,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Central-LLM",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "error_review": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 2
+              },
+              "short": {
+                "cost": 4,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "error_review": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 12,
+                "duration": 2
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "40d17504f71597dc396a87eb0a980af0bb1d4e06feba92e76de61fdf02e32961",
+      "prompt_version": "central-llm-1",
+      "system_sha256": {
+        "planner": "56a54dbf7360368ac337019be7fef878a3c3a83e70e4772685a32f80cf07ac8b"
+      },
+      "tools_sha256": {
+        "planning": "70f1a6089cf8e42002be21d77bf651fc43084475b4b80e018b00576f0e79d88a"
+      }
+    },
+    "E6__dev_s3_02__A-VBC-Strict__r3": {
+      "spec": {
+        "series": "E6",
+        "profile": "dev/dev_s3_02.json",
+        "variant": "A/VBC-Strict",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": 3,
+      "scenario_sha256": "60faa72f06b37718f98bb976258adbdee7f46a2eea3077f82616fa77b3044305",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "S",
+          "structured": true,
+          "verify": true,
+          "guard": true,
+          "rounds": 1,
+          "strict": true
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2088207167
+      },
+      "metadata": {
+        "scenario_id": "dev_s3_02",
+        "mode": "A/VBC-Strict",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2088207167,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "A/VBC-Strict",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ],
+          "error_review": [
+            "qa_report"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 2
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          },
+          "error_review": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "vbc-strict-1"
+      },
+      "system_sha256": {
+        "A": "a4d9eb1e9f2439e7daa90962def2ef486f7d0b4fdfe769f55627bfd2120bb0d1",
+        "B": "48e51da2fdaaa70d62a7f39a96c465d3fcb696f5a254bc665b559b968798eb88"
+      },
+      "user_sha256": {
+        "A": "d106028cebe668fc4b73f256521f2b0fc25d2ed8bf7c35a6ffb8dfbf2aa44d19",
+        "B": "8e72f2c1a381252e946f13dbe8797537ac368d5fc25f99f660bf8c77ee79a43f"
+      },
+      "tools_sha256": {
+        "preparation": "1f2ddf7f96b01cb8ed769b2079609cd2c83715ed2521f6f3d5e7bfb3894764e5",
+        "message_round": "e308255b78783221b477f9a21ec65419edcc5b331b067bc449c6d94b17b75278",
+        "propose": "7c880947e5582c69a8cb95f552cf398fb728303c0a838ec5100861d4212b6d00",
+        "confirm": "9d7c2b632c68f94d1efd9b80f8e28961f5be25a15dba63f38ab197c7de7c7ed5",
+        "execution_wait": "1f2ddf7f96b01cb8ed769b2079609cd2c83715ed2521f6f3d5e7bfb3894764e5",
+        "execution": "a0b2aae0cac2ca4155b314750f93867a39834edd09b34d01b36090912cc5438c",
+        "confirm_blocked": "1e5c187fcaeb3dcd18be9ab70108f7c3c1b5b7407d3cc282a3bbbc2026db681a"
+      },
+      "prompt_version": "phases-vbc-strict-1"
+    },
+    "E6__dev_s3_02__Central-LLM__r3": {
+      "spec": {
+        "series": "E6",
+        "profile": "dev/dev_s3_02.json",
+        "variant": "Central-LLM",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": 3,
+      "scenario_sha256": "60faa72f06b37718f98bb976258adbdee7f46a2eea3077f82616fa77b3044305",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Central-LLM",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2088207167
+      },
+      "metadata": {
+        "scenario_id": "dev_s3_02",
+        "mode": "Central-LLM",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2088207167,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Central-LLM",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ],
+          "error_review": [
+            "qa_report"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 2
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          },
+          "error_review": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "452c1ae23e5d37c940edb44ba00f54231cd1542009611ffdf5d872762efd38ec",
+      "prompt_version": "central-llm-1",
+      "system_sha256": {
+        "planner": "56a54dbf7360368ac337019be7fef878a3c3a83e70e4772685a32f80cf07ac8b"
+      },
+      "tools_sha256": {
+        "planning": "70f1a6089cf8e42002be21d77bf651fc43084475b4b80e018b00576f0e79d88a"
+      }
+    }
+  },
+  "scenario_manifest_sha256": "270b2e0d592c9b0aec6796734361930d25aa193e4feb391151cb9f24afc0ac39"
+}

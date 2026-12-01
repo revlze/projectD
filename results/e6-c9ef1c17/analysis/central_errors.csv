@@ -1,0 +1,9 @@
+error,count
+duplicate_job,0
+horizon_unreachable,0
+invalid_tool_call,2
+missing_dependency,0
+over_budget,22
+unknown_job,0
+unknown_option,0
+wrong_owner,0
