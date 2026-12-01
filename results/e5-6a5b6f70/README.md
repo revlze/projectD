@@ -2,7 +2,7 @@
 
 112 episodes of `A/VBC-F` on `deepseek-v4-1-flash-1017` on the 28 `test` profiles x 4 repeats. Code `6a5b6f70` on `master`, clean tree, prompt `phases-6-vbc`, protocol `vbc-5-f`. Same settings as the frozen test run (`results/test-32abf0e`): Mistral API, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, 30 parallel episodes. Run on 2026-11-27 from 05:29 to 05:32 UTC on the same VPS.
 
-**Status.** The variant was designed after the test results were seen. It explores outcomes with a free negotiation window in VBC. The existing variants were not rerun. Comparisons use E2 on the same `(profile, repeat)` keys and are exploratory.
+**Status.** After the main test run, we added A/VBC-F to cover a combination missing from the original matrix: structured planning with free communication. E5 reuses the E2 test profiles and the same `(profile, repeat)` keys, with no reruns of the existing variants. These exploratory comparisons sit outside the original H4 test.
 
 **Variant.** A/VBC-F is A/VBC (A execution, V and G on, proposals at t=6, first plan version and feedback at t=7, revision at t=33, confirmation at t=37) with the single message round at t=13 replaced by a free-negotiation window, t=8..32. In the window agents get ordinary turns as in F (send_message, read_messages, wait_until, status tools). Outside it, `send_message` returns `messaging_closed`. Delivered messages are shown in the observation, as in VBC rounds, whereas in F the agent has to call `read_messages`. Texts: `docs/system_spec.md`, `docs/experiments.md`.
 
