@@ -2,7 +2,7 @@
 
 Research project on coordinating LLM agents that compete for a shared, limited resource. The goal is to study how coordination mechanisms (reservation, locking, negotiation, etc.) behave under concurrency, reproduce race conditions in a controlled simulator, and check the key safety properties with a formal TLA+ model.
 
-The research design and target contracts are in [docs/protocol.md](docs/protocol.md), [docs/system_spec.md](docs/system_spec.md), and [docs/experiments.md](docs/experiments.md). Existing E1 logs are diagnostic development results, not the final comparison.
+The research design and target contracts are in [docs/protocol.md](docs/protocol.md), [docs/system_spec.md](docs/system_spec.md), and [docs/experiments.md](docs/experiments.md). E0-E6 are complete. E1 records the development checks.
 
 ## Structure
 
@@ -18,8 +18,12 @@ project-d/
 ├── formal/tla/         TLA+ specifications of the abstract model
 ├── tests/              checks and historical unit-test fixtures
 ├── data/
-│   └── scenarios/      10 dev + 28 test profiles and their SHA-256 manifest
-├── results/e1/         preserved diagnostic dev logs (code fc44bab in master)
+│   ├── scenarios/      10 dev + 28 test profiles and their SHA-256 manifest
+│   └── scenarios_e6/   10 independent test profiles and their SHA-256 manifest
+├── results/
+│   ├── e1/              preserved diagnostic dev logs (code fc44bab in master)
+│   ├── e6-c9ef1c17/     E6 run, replay and analysis
+│   └── fairness-e1-e5/  fairness metrics recalculated from saved journals
 └── outputs/            run outputs (ignored by git)
 ```
 
@@ -41,12 +45,14 @@ Validate the tracked scenarios without LLM calls or rewriting data:
 
 ```bash
 uv run python -m project_d.experiments.generator --check data/scenarios
+uv run python -m project_d.experiments.e6_dataset --check data/scenarios_e6
 uv run python -m project_d.experiments.matrix E1 --dry-run
 uv run python -m project_d.experiments.matrix E5-dev --dry-run
 uv run python -m project_d.experiments.matrix E5 --allow-test --dry-run
+uv run python -m project_d.experiments.matrix E6 --dry-run
 ```
 
-Dry runs describe the research matrix: E1=680, E2=1344, E3=240, E4-H1=144, E4-delay=96, E5-dev=40 and E5=112 new episodes. The runner implements 18 variants (12 atomic and 6 non-atomic): ten baselines, seven original structured variants and the exploratory `A/VBC-F`. Select the development baseline subset with:
+Dry runs describe the research matrix: E1=680, E2=1344, E3=240, E4-H1=144, E4-delay=96, E5-dev=40, E5=112 and E6=280 (240 LLM, 40 offline). The runner implements 21 variants: the 18 distributed variants of E1-E5, `A/VBC-Strict` and two centralized methods, `Central-LLM` and `Priority`. Select the development baseline subset with:
 
 ```bash
 uv run python -m project_d.experiments.matrix E1 --baseline-only --dry-run
@@ -66,12 +72,14 @@ The research entrypoint is `project_d.experiments.matrix`. Test series require `
 | [`results/test-32abf0e/annotation`](results/test-32abf0e/annotation) | 213 unique negotiation episodes for LLM-assisted annotation with human verification. The original E2 sample has 108 episodes, the E5 extension has 12, and the targeted conflict sample has 108, including 15 shared episodes. |
 | `results/e5-dev-6a5b6f70` | E5-dev, 40 diagnostic episodes of A/VBC-F on `dev` |
 | `results/e5-6a5b6f70` | E5, post-hoc exploratory: A/VBC-F on `test`, 112 episodes, compared with E2 on the same keys |
+| [`results/e6-c9ef1c17`](results/e6-c9ef1c17/README.md) | E6 on 10 independent profiles, 280 episodes (240 LLM, 40 offline), replay and analysis |
+| [`results/fairness-e1-e5`](results/fairness-e1-e5) | Individual utility, fairness and plan feasibility recalculated for E1-E5 |
 
-Every series directory has a README with the exact run command, configuration and outcome.
+Each run is documented with its configuration and outcome. The fairness tables are derived from the archived E1-E5 runs.
 
 [Formal validation](formal/tla/validation.md) is complete. TLC checked two pilot models and nine configurations of the extended U/A/G model, including `U/VBC`. The checks produced four expected counterexamples and seven successful exhaustive searches. Twelve Python control traces include replays of the key transitions of all three extended counterexamples. The verification covers enforcement while G is active, the conditions for releasing G, the fact that it stays released, and budget safety during fallback under A. These results apply to the checked finite abstraction and selected Python traces.
 
-The external AgentBeats submission is complete (see below). Negotiation annotation, human verification and reconciliation are complete. The remaining milestones are the final research report, course submission and individual defense.
+The external AgentBeats submission is complete (see below). Negotiation annotation, human verification and reconciliation are complete. The remaining milestones are the research reports, course submission and individual defense.
 
 ## External evaluation (AgentBeats)
 
@@ -116,7 +124,16 @@ Hosted weights cannot be pinned, so a rerun reproduces the procedure, not the ex
 
 ## Supplementary experiment E6
 
-E6 uses its own frozen sample and adds strict budget confirmation, a joint LLM planner and a deterministic priority allocator. The protocol and reproduction commands are in [docs/e6.md](docs/e6.md). The [fairness tables](results/fairness-e1-e5/fairness_methods.csv) were recalculated from existing E1-E5 journals.
+E6 uses its own frozen sample. See the [E6 protocol](docs/e6.md) and [saved results](results/e6-c9ef1c17/README.md).
+
+Replay and analysis of the saved run use the original LF bytes. On Windows, use a checkout with `core.autocrlf=false` set before checkout so the files match their receipts. Write regenerated tables to `outputs/`.
+
+```bash
+uv run python -m project_d.experiments.replay_check results/e6-c9ef1c17/deepseek-v4-1-flash-1017
+uv run python -m project_d.evaluation.e6_analysis results/e6-c9ef1c17/deepseek-v4-1-flash-1017 \
+  --out outputs/e6-analysis
+uv run python -m project_d.evaluation.fairness_analysis --include-e1 --out outputs/fairness-e1-e5
+```
 
 ## Qualitative negotiation analysis
 

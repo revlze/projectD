@@ -18,7 +18,7 @@ Assessment request (sent by the AgentBeats gateway):
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `variants` | `["U/F", "U/VBC", "A/F", "A/VBC"]` | protocols, any name accepted by `Variant.parse` |
+| `variants` | `["U/F", "U/VBC", "A/F", "A/VBC"]` | distributed E1-E5 protocols accepted by `Variant.parse`. E6-only methods are excluded |
 | `split` | `"test"` | `dev` or `test` profiles |
 | `profiles` | all of the split | profile stems, e.g. `["test_s1_01"]` |
 | `repeats` | `[0]` | indices into `REPEATS` (order and role swap) |

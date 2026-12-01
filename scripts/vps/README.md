@@ -22,8 +22,8 @@ secrets with mode 600 and starts tmux session `series`: window 0 runs `run_serie
 after another, stop on any failure or audit issue, log in `~/series_progress.log`), window
 `notify` runs `watch.sh` (events at once, a summary every 5 minutes, an alert if the run dies).
 
-For the supplementary E6 run, check out the agreed clean commit on the E6 branch. Use the same
-runner and keep its stored worker count when resuming:
+For an E6 run, check out the agreed commit in a clean working tree. The saved run used
+`c9ef1c17`. Keep the original worker count when resuming:
 
 ```bash
 MODEL=deepseek-v4-1-flash-1017 WORKERS=30 EXTRA_ARGS=--allow-test scripts/vps/deploy.sh ne_vps E6
