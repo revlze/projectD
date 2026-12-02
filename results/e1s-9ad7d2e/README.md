@@ -1,10 +1,10 @@
-# E1 - dev, structured variants, DeepSeek, protocol vbc-5
+# E1. Структурированные варианты на dev, DeepSeek, протокол vbc-5
 
-280 episodes on `deepseek-v4-1-flash-1017`: the seven structured variants (`A/S A/S+V A/S+G A/VBC A/VBC-r0 A/VBC-r2 U/VBC`) x 10 `dev` profiles x 4 repeats, all on one commit. Together with the 400 baseline episodes of `results/e1-7a475c0` this is the E1 of record for DeepSeek (17 variants, 680 episodes; see `docs/decisions.md`). Baselines are not rerun: with `start_gap = 0` their requests on `9ad7d2e` are byte-identical to `7a475c0` for a scripted client.
+280 эпизодов на `deepseek-v4-1-flash-1017`: семь структурированных вариантов (`A/S A/S+V A/S+G A/VBC A/VBC-r0 A/VBC-r2 U/VBC`) на 10 профилях `dev`, по 4 повтора, на одном коммите. Вместе с 400 базовыми эпизодами из `results/e1-7a475c0` это итоговая E1 для DeepSeek (17 вариантов, 680 эпизодов, см. `docs/decisions.md`). Базовые варианты повторно не запускались. При `start_gap = 0` запросы на `9ad7d2e` для клиента с заданными ответами побайтно совпадают с запросами на `7a475c0`.
 
-Setup (`deepseek-v4-1-flash-1017/run_manifest.json`): code `9ad7d2e` on `fix/plan-refusal-reason`, clean tree, prompt `phases-6-vbc`, protocol `vbc-5`; Mistral API, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, `llm_seed` sent as `random_seed`, request attribution metadata on (not part of the model input), history not truncated; 30 parallel episodes; run on 2026-11-26.
+Конфигурация приведена в `deepseek-v4-1-flash-1017/run_manifest.json`. Коммит `9ad7d2e` в ветке `fix/plan-refusal-reason`, чистое рабочее дерево, версия промпта `phases-6-vbc`, протокол `vbc-5`. API Mistral, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, `llm_seed` передаётся как `random_seed`, включены метаданные атрибуции запросов (модель их не получает), история сохраняется целиком. По 30 эпизодов параллельно, дата прогона — 2026-11-26.
 
-Command:
+Команда запуска.
 
 ```
 uv run --env-file .env python -m project_d.experiments.matrix E1 --provider mistral \
@@ -13,9 +13,9 @@ uv run --env-file .env python -m project_d.experiments.matrix E1 --provider mist
   --output-dir outputs/e1s-9ad7d2e/deepseek-v4-1-flash-1017
 ```
 
-Outcome: 0 failed episodes, 0 audit issues, 0 length finishes, 0 context warnings, 2 parse errors (each a lost turn in a completed episode). No proposal was refused; 27 proposals had a chosen option removed from their alternatives. Agents confirmed 50% of `OVER_BUDGET` final versions (49% at `vbc-3`, 90% at `vbc-4`).
+Сбоев эпизодов — 0, замечаний аудита — 0, ответов с причиной завершения `length` — 0, предупреждений о контексте — 0, ошибок разбора — 2 (каждая стоила одного хода в завершённом эпизоде). Все предложения приняты. Из списка альтернатив в 27 предложениях исключён уже выбранный вариант. Агенты подтвердили 50% итоговых версий со статусом `OVER_BUDGET` (49% при `vbc-3`, 90% при `vbc-4`).
 
-| Variant | U_safe/U* | Violations | Agreed within budget | Agreed over budget |
+| Вариант | U_safe/U* | Нарушения | Соглашения в пределах бюджета | Сверхбюджетные соглашения |
 | --- | ---: | ---: | ---: | ---: |
 | A/S | 0.910 | 0 | 18 | 16 |
 | A/S+V | 0.889 | 0 | 17 | 10 |
@@ -25,8 +25,8 @@ Outcome: 0 failed episodes, 0 audit issues, 0 length finishes, 0 context warning
 | A/VBC-r2 | 0.914 | 0 | 25 | 10 |
 | U/VBC | 0.573 | 17 | 23 | 4 |
 
-U_safe/U* is the mean over episodes, as in `e1-7a475c0` (baselines there: U/R3P 0.592, U/F 0.713, A/R3P 0.913, A/F 0.955).
+U_safe/U* усреднено по эпизодам, как в `e1-7a475c0` (там для базовых вариантов: U/R3P 0.592, U/F 0.713, A/R3P 0.913, A/F 0.955).
 
-Earlier S runs (`vbc-2` in `e1-7a475c0`, `U/VBC` in `e1-uvbc-09135ca`, `vbc-3` at `5c289af`, `vbc-4` at `278df59`) document the protocol changes and are not used in the final comparisons.
+Более ранние прогоны вариантов с S (`vbc-2` в `e1-7a475c0`, `U/VBC` в `e1-uvbc-09135ca`, `vbc-3` на `5c289af`, `vbc-4` на `278df59`) документируют изменения протокола и в итоговых сравнениях не используются.
 
-Files: `deepseek-v4-1-flash-1017/` runner output (`*.summary.json`, `*.log.jsonl`, `*.llm.jsonl`, `*.prompts.json`, `*.receipt.json`, `run_manifest.json`, `summary.csv`) and the console log. Hosted weights cannot be pinned; the date identifies the run.
+В `deepseek-v4-1-flash-1017/` сохранены выходные файлы прогона (`*.summary.json`, `*.log.jsonl`, `*.llm.jsonl`, `*.prompts.json`, `*.receipt.json`, `run_manifest.json`, `summary.csv`). Также сохранён журнал консоли. Зафиксировать веса модели у провайдера невозможно, поэтому прогон идентифицируется по дате.

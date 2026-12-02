@@ -1,10 +1,10 @@
-# Test - E2, E3, E4-H1, E4-delay, DeepSeek, frozen configuration
+# Тестовая серия E2, E3, E4-H1 и E4-delay. DeepSeek, зафиксированная конфигурация
 
-1824 episodes on `deepseek-v4-1-flash-1017` on the frozen `test` split, one commit, one configuration: E2 1344, E3 240, E4-H1 144, E4-delay 96 (`docs/experiments.md`, section 3). E1 of record: `results/e1-7a475c0` (baselines) and `results/e1s-9ad7d2e` (structured variants, `vbc-5`).
+1824 эпизода на `deepseek-v4-1-flash-1017` на зафиксированной выборке `test`, один коммит и одна конфигурация: E2 — 1344, E3 — 240, E4-H1 — 144, E4-delay — 96 (раздел 3 в `docs/experiments.md`). Итоговая E1 — `results/e1-7a475c0` (базовые варианты) и `results/e1s-9ad7d2e` (структурированные варианты, `vbc-5`).
 
-Setup (`*/deepseek-v4-1-flash-1017/run_manifest.json`): code `32abf0e` on `master`, clean tree, prompt `phases-6-vbc`, protocol `vbc-5` for structured variants; Mistral API, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, `llm_seed` sent as `random_seed`, request attribution metadata on (not part of the model input), history not truncated; 30 parallel episodes. Run on 2026-11-26 from 10:03 to 10:37 UTC on a VPS (1 vCPU, 1 GB RAM, system Python 3.12.3 with `PYTHONPATH=src`; the code has no dependencies). E1 ran locally on Python 3.14; requests are built by the same standard-library code. `progress.log` is the series log of the run script; the series ran one after another and each started only after the previous one ended with 0 failures and 0 audit issues.
+Конфигурация приведена в `*/deepseek-v4-1-flash-1017/run_manifest.json`. Коммит `32abf0e` в ветке `master`, чистое рабочее дерево, версия промпта `phases-6-vbc`, протокол `vbc-5` для структурированных вариантов. API Mistral, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, `llm_seed` передаётся как `random_seed`, включены метаданные атрибуции запросов (модель их не получает), история сохраняется целиком. По 30 эпизодов параллельно. Прогон выполнен 2026-11-26 с 10:03 до 10:37 UTC на VPS (1 vCPU, 1 ГБ ОЗУ, системный Python 3.12.3 с `PYTHONPATH=src`, без сторонних зависимостей). E1 выполнялась локально на Python 3.14. Запросы формирует один и тот же код на стандартной библиотеке. В `progress.log` хранится общий журнал запуска серий. Они выполнялись по очереди, и каждая запускалась только после завершения предыдущей с 0 сбоями и 0 замечаний аудита.
 
-Command per series (`<S>` = E2, E3, E4-H1, E4-delay):
+Команда для каждой серии (`<S>` = E2, E3, E4-H1, E4-delay).
 
 ```
 python3 -m project_d.experiments.matrix <S> --allow-test --provider mistral \
@@ -12,13 +12,13 @@ python3 -m project_d.experiments.matrix <S> --allow-test --provider mistral \
   --output-dir outputs/<s>-32abf0e/deepseek-v4-1-flash-1017
 ```
 
-Outcome: 0 failed episodes, 0 audit issues, 0 context warnings in every series; 13 parse errors (E2 12, E3 1) and 5 length finishes (E2 4, E3 1), each a lost turn in a completed episode. All 1824 episodes were re-verified locally through their receipts (journal audit, shown history, manifest), and all 9132 files match the VPS copy byte for byte.
+В каждой серии сбоев эпизодов — 0, замечаний аудита — 0, предупреждений о контексте — 0. Зафиксировано 13 ошибок разбора (E2 — 12, E3 — 1) и 5 ответов с причиной завершения `length` (E2 — 4, E3 — 1). Каждый такой случай стоил одного хода в завершённом эпизоде. Все 1824 эпизода повторно проверены локально по записям о завершении (аудит журнала, показанная модели история, манифест). Все 9132 файла побайтно совпадают с копией на VPS.
 
-## E2 (28 profiles x 4 repeats per variant)
+## E2 (28 профилей, по 4 повтора на вариант)
 
-U_safe/U* is the mean over episodes.
+U_safe/U* усреднено по эпизодам.
 
-| Protocol | U: U_safe/U* | U: violations | A: U_safe/U* | A: violations |
+| Протокол | U: U_safe/U* | U: нарушения | A: U_safe/U* | A: нарушения |
 | --- | ---: | ---: | ---: | ---: |
 | N | 0.222 | 87 | 0.875 | 0 |
 | F | 0.754 | 27 | 0.961 | 0 |
@@ -27,11 +27,11 @@ U_safe/U* is the mean over episodes.
 | R3P | 0.734 | 29 | 0.932 | 0 |
 | VBC | 0.524 | 53 | 0.916 | 0 |
 
-Agreements in VBC: U/VBC 45 within budget, 28 over budget; A/VBC 46 within, 30 over.
+Соглашения в VBC: у U/VBC 45 в пределах бюджета и 28 сверх бюджета, у A/VBC 46 в пределах бюджета и 30 сверх бюджета.
 
-## E3 (12 profiles of `e3_subset` x 4 repeats)
+## E3 (12 профилей `e3_subset`, по 4 повтора)
 
-| Variant | U_safe/U* | Agreed within budget | Agreed over budget |
+| Вариант | U_safe/U* | Соглашения в пределах бюджета | Сверхбюджетные соглашения |
 | --- | ---: | ---: | ---: |
 | A/S | 0.888 | 12 | 26 |
 | A/S+V | 0.905 | 15 | 5 |
@@ -39,13 +39,13 @@ Agreements in VBC: U/VBC 45 within budget, 28 over budget; A/VBC 46 within, 30 o
 | A/VBC-r0 | 0.875 | 8 | 12 |
 | A/VBC-r2 | 0.916 | 26 | 17 |
 
-`A/VBC` (one round) for the V x G and round comparisons is taken from E2 on the same keys.
+Для факторного сравнения V × G и сравнения числа раундов берётся `A/VBC` (один раунд) из E2 по тем же ключам.
 
-## E4-H1 (`test_s1_01`, `test_s1_02` x 4 repeats, 8 episodes per cell)
+## E4-H1 (`test_s1_01`, `test_s1_02`, по 4 повтора, 8 эпизодов на ячейку)
 
-Episodes with a budget violation:
+Число эпизодов с нарушением бюджета.
 
-| Variant | commit_delay | gap 0 | gap 2 | gap 4 |
+| Вариант | commit_delay | start_gap 0 | start_gap 2 | start_gap 4 |
 | --- | ---: | ---: | ---: | ---: |
 | U/N | 0 | 0 | 0 | 0 |
 | U/N | 1 | 8 | 0 | 0 |
@@ -54,15 +54,15 @@ Episodes with a budget violation:
 | U/R3P | 1 | 7 | 0 | 0 |
 | U/R3P | 3 | 8 | 7 | 0 |
 
-## E4-delay (six S4 profiles x 4 repeats, 24 episodes per cell)
+## E4-delay (шесть профилей S4, по 4 повтора, 24 эпизода на ячейку)
 
-| Variant | message_delay 4 | message_delay 8 |
+| Вариант | message_delay 4 | message_delay 8 |
 | --- | ---: | ---: |
 | A/R3P | 0.964 | 0.967 |
 | A/VBC | 0.966 | 0.963 |
 
-Delay 1 is taken from E2 on the same keys.
+Для задержки 1 берутся эпизоды из E2 по тем же ключам.
 
-These are descriptive numbers; hypothesis tests (paired bootstrap by profile) are done in the analysis, not here.
+Здесь приведены описательные числа. Проверка гипотез с парным бутстрэпом по профилям приведена в аналитическом отчёте.
 
-Files: per series, `deepseek-v4-1-flash-1017/` runner output (`*.summary.json`, `*.log.jsonl`, `*.llm.jsonl`, `*.prompts.json`, `*.receipt.json`, `run_manifest.json`, `summary.csv`) and the console log. Hosted weights cannot be pinned; the date identifies the run.
+Для каждой серии в `deepseek-v4-1-flash-1017/` сохранены выходные файлы (`*.summary.json`, `*.log.jsonl`, `*.llm.jsonl`, `*.prompts.json`, `*.receipt.json`, `run_manifest.json`, `summary.csv`). Также сохранён журнал консоли. Зафиксировать веса модели у провайдера невозможно, поэтому прогон идентифицируется по дате.

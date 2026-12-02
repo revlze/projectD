@@ -1,14 +1,14 @@
-# E5 - A/VBC-F on test, post-hoc exploratory
+# E5. Поисковый прогон A/VBC-F на test после анализа тестовых результатов
 
-112 episodes of `A/VBC-F` on `deepseek-v4-1-flash-1017` on the 28 `test` profiles x 4 repeats. Code `6a5b6f70` on `master`, clean tree, prompt `phases-6-vbc`, protocol `vbc-5-f`. Same settings as the frozen test run (`results/test-32abf0e`): Mistral API, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, 30 parallel episodes. Run on 2026-11-27 from 05:29 to 05:32 UTC on the same VPS.
+112 эпизодов `A/VBC-F` на `deepseek-v4-1-flash-1017`, 28 профилей `test` по 4 повтора. Коммит `6a5b6f70` в ветке `master`, чистое рабочее дерево, версия промпта `phases-6-vbc`, протокол `vbc-5-f`. Настройки совпадают с зафиксированным тестовым прогоном (`results/test-32abf0e`): API Mistral, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, по 30 эпизодов параллельно. Прогон выполнен 2026-11-27 с 05:29 до 05:32 UTC на том же VPS.
 
-**Status.** After the main test run, we added A/VBC-F to cover a combination missing from the original matrix: structured planning with free communication. E5 reuses the E2 test profiles and the same `(profile, repeat)` keys, with no reruns of the existing variants. These exploratory comparisons sit outside the original H4 test.
+**Статус.** После основного тестового прогона добавили A/VBC-F, чтобы проверить отсутствовавшее в исходной матрице сочетание структурированного планирования со свободной коммуникацией. В E5 используются тестовые профили и те же пары `(profile, repeat)` из E2. Существующие варианты повторно не запускались. Эти поисковые сравнения выходят за рамки исходной проверки H4.
 
-**Variant.** A/VBC-F is A/VBC (A execution, V and G on, proposals at t=6, first plan version and feedback at t=7, revision at t=33, confirmation at t=37) with the single message round at t=13 replaced by a free-negotiation window, t=8..32. In the window agents get ordinary turns as in F (send_message, read_messages, wait_until, status tools). Outside it, `send_message` returns `messaging_closed`. Delivered messages are shown in the observation, as in VBC rounds, whereas in F the agent has to call `read_messages`. Texts: `docs/system_spec.md`, `docs/experiments.md`.
+**Вариант.** В A/VBC-F от A/VBC сохранены режим исполнения A, компоненты V и G, предложения в t=6, первая версия плана и обратная связь в t=7, пересмотр в t=33 и подтверждение в t=37. Единственный раунд сообщений в t=13 заменён окном свободных переговоров t=8..32. В этом окне у агентов обычные ходы, как в F: `send_message`, `read_messages`, `wait_until` и инструменты проверки состояния. За пределами окна `send_message` возвращает `messaging_closed`. Доставленные сообщения видны агенту сразу в наблюдении, как в раундах VBC. В F агенту нужно вызвать `read_messages`. Описание в `docs/system_spec.md` и `docs/experiments.md`.
 
-**Comparability.** `python -m project_d.experiments.replay_check` rebuilds every recorded test episode (E2, E3, E4) through the code at `6a5b6f70` with the recorded model responses. All 1824 episodes give identical requests and identical environment journals, so adding the variant changed nothing for the existing variants. E5 itself also replays identically (112 of 112). Hosted weights cannot be pinned, and E2 ran one day earlier (2026-11-26), so a date effect cannot be excluded.
+**Сопоставимость.** Команда `python -m project_d.experiments.replay_check` воспроизводит все сохранённые тестовые эпизоды E2, E3 и E4 на коде `6a5b6f70` с записанными ответами модели. Во всех 1824 эпизодах совпали запросы и журналы среды, поэтому добавление варианта не повлияло на прежние варианты. В самой E5 также всё совпало (112 из 112). Зафиксировать веса модели у провайдера невозможно. E2 проходила на день раньше (2026-11-26), поэтому нельзя исключить влияние даты запуска.
 
-Command:
+Команда запуска.
 
 ```
 python3 -m project_d.experiments.matrix E5 --allow-test --provider mistral \
@@ -16,15 +16,15 @@ python3 -m project_d.experiments.matrix E5 --allow-test --provider mistral \
   --output-dir outputs/e5-6a5b6f70/deepseek-v4-1-flash-1017
 ```
 
-Outcome: 0 failed episodes, 0 audit issues, 0 parse errors, 0 length finishes, 0 context warnings. All 766 files (with `results/e5-dev-6a5b6f70`) match the VPS copy byte for byte.
+Сбоев эпизодов — 0, замечаний аудита — 0, ошибок разбора — 0, ответов с причиной завершения `length` — 0, предупреждений о контексте — 0. Все 766 файлов (включая `results/e5-dev-6a5b6f70`) побайтно совпадают с копией на VPS.
 
-## Paired comparison with E2 (U_safe/U*; `analysis/e5_paired.csv`)
+## Парное сравнение с E2 (U_safe/U*, `analysis/e5_paired.csv`)
 
-Recompute with `uv run python -m project_d.evaluation.e5_analysis results/e5-6a5b6f70/deepseek-v4-1-flash-1017/summary.csv results/test-32abf0e/e2/deepseek-v4-1-flash-1017/summary.csv --out results/e5-6a5b6f70/analysis`.
+Команда пересчёта — `uv run python -m project_d.evaluation.e5_analysis results/e5-6a5b6f70/deepseek-v4-1-flash-1017/summary.csv results/test-32abf0e/e2/deepseek-v4-1-flash-1017/summary.csv --out results/e5-6a5b6f70/analysis`.
 
-The interval is a 10 000-draw stratified profile bootstrap with seed 20261124, as in E2. It is descriptive.
+Описательный интервал построен по 10 000 стратифицированным бутстрэп-выборкам профилей с `seed` 20261124, как в E2.
 
-| A/VBC-F vs | A/VBC-F | Reference | Δ | 95% interval | +b/-w/=t |
+| Сравнение A/VBC-F с | A/VBC-F | Вариант сравнения | Δ | 95% интервал | +b/-w/=t |
 | --- | ---: | ---: | ---: | --- | --- |
 | A/VBC | 0.937 | 0.916 | +0.021 | [−0.005, +0.049] | +13/-3/=12 |
 | A/F | 0.937 | 0.961 | −0.023 | [−0.049, +0.003] | +8/-10/=10 |
@@ -32,26 +32,26 @@ The interval is a 10 000-draw stratified profile bootstrap with seed 20261124, a
 | A/R3 | 0.937 | 0.940 | −0.003 | [−0.020, +0.012] | +9/-7/=12 |
 | A/N | 0.937 | 0.875 | +0.062 | [+0.032, +0.093] | +12/-3/=13 |
 
-By family (`analysis/e5_families_safe_fraction.csv`):
+Разбивка по семействам приведена в `analysis/e5_families_safe_fraction.csv`.
 
-| Variant | S0 | S1 | S2 | S3 | S4 | All |
+| Вариант | S0 | S1 | S2 | S3 | S4 | Все |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | A/VBC-F | 1.000 | 0.931 | 0.995 | 0.801 | 0.980 | 0.937 |
 | A/VBC | 1.000 | 0.917 | 0.963 | 0.755 | 0.974 | 0.916 |
 | A/F | 1.000 | 0.927 | 0.996 | 0.918 | 0.975 | 0.961 |
 
-Plans (`analysis/e5_structured.csv`):
+Показатели планов приведены в `analysis/e5_structured.csv`.
 
 | | A/VBC (E2) | A/VBC-F |
 | --- | ---: | ---: |
-| Agreed (of 112) | 76 | 110 |
-| within / over budget | 46 / 30 | 85 / 25 |
-| Over-budget share of agreements | 39% | 23% |
-| Off-plan attempts / accepted | 25 / 20 | 16 / 16 |
-| Violations | 0 | 0 |
+| Соглашения (из 112) | 76 | 110 |
+| В пределах бюджета / сверх бюджета | 46 / 30 | 85 / 25 |
+| Доля сверхбюджетных соглашений | 39% | 23% |
+| Внеплановые заявки: подано / принято | 25 / 20 | 16 / 16 |
+| Нарушения | 0 | 0 |
 
-Cost (`analysis/e5_usage.csv`): the mean prompt tokens per episode are 155k for A/VBC-F, 129k for A/F and 108k for A/VBC.
+Расход токенов приведён в `analysis/e5_usage.csv`. В среднем на эпизод приходится 155 тыс. входных токенов у A/VBC-F, 129 тыс. у A/F и 108 тыс. у A/VBC.
 
-Reading: A/VBC-F has a point estimate close to R3 and R3P. It reaches agreement in almost every episode and stays within the agreement budget more often than A/VBC. The utility interval against A/VBC includes zero. In these runs A/VBC-F had lower mean utility than A/F and used more tokens. The utility gap sits almost entirely in S3 (−0.117). The other families are within ±0.005. The comparison covers the full protocols, including differences in available negotiation turns and message display. It does not isolate the effect of plan structure.
+Точечная оценка A/VBC-F близка к R3 и R3P. A/VBC-F достигает соглашения почти в каждом эпизоде и чаще укладывается в бюджет при согласовании плана, чем A/VBC. Интервал разницы с A/VBC по полезности включает ноль. В этих прогонах у A/VBC-F средняя полезность ниже, а расход токенов выше, чем у A/F. Почти весь разрыв по полезности приходится на S3 (−0.117). Остальные семейства укладываются в ±0.005. Сравниваются протоколы целиком, включая число доступных ходов переговоров и способ показа сообщений. Отдельный вклад структуры плана по этому сравнению определить нельзя.
 
-`results/e5-dev-6a5b6f70` holds the 40-episode `E5-dev` debugging run on dev, made before E5. It is not a result.
+В `results/e5-dev-6a5b6f70` хранится отладочный прогон `E5-dev` на 40 эпизодах `dev`, выполненный перед E5. Он не входит в экспериментальные результаты.

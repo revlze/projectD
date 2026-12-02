@@ -1,6 +1,6 @@
-# Test analysis - E2, E3, E4 at `32abf0e`
+# Анализ тестовых серий E2, E3 и E4 на коммите `32abf0e`
 
-All tables here are recomputed from the saved summaries and journals in this directory's parent, with no model calls:
+Все таблицы пересчитываются по сохранённым сводкам и журналам из родительского каталога без обращений к модели.
 
 ```
 uv run python -m project_d.evaluation.test_analysis results/test-32abf0e --out results/test-32abf0e/analysis
@@ -9,15 +9,15 @@ uv run python -m project_d.evaluation.root_report results/test-32abf0e/e2 result
 uv run python -m project_d.evaluation.plots results/test-32abf0e/analysis
 ```
 
-Figures (`figures/`, SVG): `e2_safe_fraction.svg`, `e2_violations.svg`, `e2_prompt_tokens.svg`, `e2_bootstrap.svg` (forest plot of all E2 contrasts) and `e4_h1_violations.svg`.
+Графики (SVG в `figures/`): `e2_safe_fraction.svg`, `e2_violations.svg`, `e2_prompt_tokens.svg`, `e2_bootstrap.svg` (интервальный график всех контрастов E2) и `e4_h1_violations.svg`.
 
-Method (`docs/experiments.md`, section 4): the four repeats are averaged within each profile, and differences are paired per profile. Only E2 (28 profiles) gets the stratified profile bootstrap, with 10 000 draws, seed 20261124, and resampling within S0-S4. The interval is the 2.5-97.5 percentile range of the mean paired difference. It describes how the observed mean difference varies under resampling of the saved profiles. E3 (12 profiles) and E4-delay (6 profiles, all S4) are descriptive only. `violation` is the episode share with `spent > budget`, and `utility_fraction` is U/U* without the safety cut. In A, `safe_fraction = utility_fraction` because no A episode overran.
+Метод описан в разделе 4 файла `docs/experiments.md`. Четыре повтора усредняются внутри профиля, а разности считаются попарно на одних и тех же профилях. Стратифицированный бутстрэп применяется только к E2 (28 профилей): 10 000 выборок, `seed` 20261124, повторный отбор внутри каждого семейства S0-S4. Границы интервала — 2.5-й и 97.5-й процентили распределения средней парной разности. Интервал показывает, как наблюдаемая средняя разность меняется при повторном отборе сохранённых профилей. Для E3 (12 профилей) и E4-delay (6 профилей, все S4) результаты только описательные. `violation` — доля эпизодов со `spent > budget`, а `utility_fraction` — U/U* без обнуления за нарушение бюджета. В A `safe_fraction = utility_fraction`, поскольку ни в одном эпизоде A бюджет не был превышен.
 
-## E2 - paired bootstrap
+## E2. Парный бутстрэп
 
-`+b/-w/=t` counts the profiles where the first variant is better, worse or tied. The full table, which also gives `utility_fraction` and `violation` for every contrast, is in `e2_bootstrap.csv`.
+`+b/-w/=t` показывает, на скольких профилях первый вариант лучше, хуже или равен второму. Полная таблица `e2_bootstrap.csv` также содержит `utility_fraction` и `violation` для каждого контраста.
 
-| H | Contrast | Δ U_safe/U* | 95% interval | +b/-w/=t | Δ violation share |
+| H | Контраст | Δ U_safe/U* | 95% интервал | +b/-w/=t | Δ доли нарушений |
 | --- | --- | ---: | --- | --- | ---: |
 | H2 | U/F − U/N | +0.532 | [+0.453, +0.615] | +20/-1/=7 | −0.536 |
 | H2 | U/R1 − U/F | −0.407 | [−0.496, −0.312] | +2/-20/=6 | +0.411 |
@@ -40,15 +40,15 @@ Method (`docs/experiments.md`, section 4): the four repeats are averaged within 
 | H4 | A/VBC − A/R3P | −0.015 | [−0.034, −0.001] | +6/-10/=12 | 0 |
 | H4 | U/VBC − U/R3P | −0.210 | [−0.317, −0.120] | +3/-11/=14 | +0.214 |
 
-Reading:
+Интерпретация результатов.
 
-- **H3.** In this sample all six matched U/A pairs have higher mean safe utility under A. The descriptive intervals are positive. Mean raw utility U/U* is lower in A in each of the six pairs, for example A/N − U/N = −0.260, although some profiles improve. Reservation protects the budget by refusing work when funds are unavailable.
-- **H2.** Without reservation, F, R3 and R3P have higher observed mean safe utility than N and R1. With reservation the spread across communication variants is under 0.09. A/F has the highest observed mean. R1 has lower mean safe utility than F under both U and A. The R3P mean under U is 0.096 above R3. Under A the paired interval spans zero.
-- **H4.** A/VBC has higher mean safe utility than A/N and A/R1 and lower means than A/F, A/R3 and A/R3P. The descriptive intervals for the contrasts with A/F and A/R3P are below zero, with the upper bound for A/R3P at -0.001. The interval versus A/R3 spans zero. U/VBC has higher mean raw utility than U/R3P (+0.022) and more overruns (+0.214 of episodes). Some U/VBC overruns followed an over-budget agreement, as shown below.
+- **H3.** В этой выборке во всех шести сопоставленных парах U/A средняя безопасная полезность выше у A. Описательные интервалы лежат выше нуля. Средняя полезность без обнуления U/U* ниже у A во всех шести парах. Например, A/N − U/N = −0.260, хотя на отдельных профилях есть улучшения. Резервирование защищает бюджет, отклоняя работы при нехватке средств.
+- **H2.** Без резервирования наблюдаемая средняя безопасная полезность у F, R3 и R3P выше, чем у N и R1. С резервированием разброс между вариантами коммуникации меньше 0.09. У A/F самое высокое наблюдаемое среднее. Средняя безопасная полезность R1 ниже, чем у F, как в U, так и в A. В режиме U среднее R3P выше R3 на 0.096. В режиме A интервал парной разности включает ноль.
+- **H4.** Средняя безопасная полезность A/VBC выше, чем у A/N и A/R1, и ниже, чем у A/F, A/R3 и A/R3P. Описательные интервалы разности с A/F и A/R3P лежат ниже нуля. Верхняя граница для A/R3P равна -0.001. Интервал для A/R3 включает ноль. У U/VBC средняя полезность без обнуления выше, чем у U/R3P (+0.022), а превышения бюджета происходят чаще (+0.214 к доле эпизодов). Часть нарушений U/VBC произошла после сверхбюджетных соглашений, как описано ниже.
 
-### By family (U_safe/U*, profile means; `e2_families_safe_fraction.csv`)
+### По семействам (U_safe/U*, средние по профилям, `e2_families_safe_fraction.csv`)
 
-| Variant | S0 | S1 | S2 | S3 | S4 | All |
+| Вариант | S0 | S1 | S2 | S3 | S4 | Все |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | U/N | 0.992 | 0.375 | 0.000 | 0.000 | 0.000 | 0.222 |
 | A/N | 1.000 | 0.949 | 0.819 | 0.689 | 0.961 | 0.875 |
@@ -63,29 +63,29 @@ Reading:
 | U/VBC | 0.997 | 0.375 | 0.788 | 0.167 | 0.450 | 0.524 |
 | A/VBC | 1.000 | 0.917 | 0.963 | 0.756 | 0.974 | 0.916 |
 
-In S0 all full variants fit in the budget. Mean `U_safe/U*` ranges from 0.992 to 1.000. The A variants differ mostly on S3, where A/F reaches 0.918 and A/VBC 0.756, and on S2. The U means in S1 range from 0.375 to 0.500. In some S1 profiles the two main jobs cannot both fit. Other profiles have contention over additional work. Families have 4-6 profiles, so these numbers are descriptive.
+В S0 все полные варианты укладываются в бюджет. Среднее `U_safe/U*` лежит в диапазоне от 0.992 до 1.000. Варианты A различаются главным образом на S3 (у A/F 0.918, у A/VBC 0.756) и на S2. На S1 средние значения вариантов U лежат в диапазоне от 0.375 до 0.500. В части профилей S1 обе главные работы вместе не укладываются в бюджет. В других профилях конкуренция идёт за дополнительные работы. В каждом семействе 4-6 профилей, поэтому эти результаты описательные.
 
-### Structured plans in E2 (`e2_structured.csv`)
+### Структурированные планы в E2 (`e2_structured.csv`)
 
 | | U/VBC | A/VBC |
 | --- | ---: | ---: |
-| Agreed (of 112) | 73 | 76 |
-| within budget / over budget | 45 / 28 | 46 / 30 |
-| Dependencies satisfied in agreement | 73 | 76 |
-| Empty agreements | 0 | 0 |
-| Agreed jobs completed / chosen | 208 / 218 | 198 / 237 |
-| Agreed plan fully completed | 66 | 46 |
-| Off-plan attempts / accepted | 10 / 2 | 25 / 20 |
-| Episodes with violation | 53 | 0 |
-| of which over-budget agreement | 24 | - |
+| Соглашения (из 112) | 73 | 76 |
+| В пределах бюджета / сверх бюджета | 45 / 28 | 46 / 30 |
+| Соглашения с соблюдением зависимостей | 73 | 76 |
+| Пустые соглашения | 0 | 0 |
+| Согласованные работы: завершено / выбрано | 208 / 218 | 198 / 237 |
+| Согласованный план выполнен полностью | 66 | 46 |
+| Внеплановые заявки: подано / принято | 10 / 2 | 25 / 20 |
+| Эпизоды с нарушением бюджета | 53 | 0 |
+| Из них со сверхбюджетным соглашением | 24 | - |
 
-Of the 53 U/VBC violations, 24 follow an agreement whose total exceeds the budget. Both agents had confirmed those plans. In A/VBC all 30 episodes with over-budget agreements had an environment refusal and a plan release.
+Из 53 нарушений U/VBC 24 произошли после соглашения, суммарная стоимость которого превышала бюджет. Оба агента подтвердили эти планы. У A/VBC во всех 30 эпизодах со сверхбюджетным соглашением среда отклонила заявку, и ограничение согласованным планом было снято.
 
-## Root conflict (`root_conflict.csv`)
+## Конфликт главных работ (`root_conflict.csv`)
 
-These are the 36 E2 episodes per variant where the cheapest variants of both main jobs exceed the budget.
+В E2 по 36 таких эпизодов на вариант. В них даже самые дешёвые варианты обеих главных работ вместе превышают бюджет.
 
-| Variant | 1 root completed | 2 completed (overrun) | Main job not submitted | Higher-value root won (of decided) |
+| Вариант | Завершилась 1 главная работа | Завершились 2 (перерасход) | Главная работа не подана | Завершилась более ценная (из эпизодов с определённым исходом) |
 | --- | ---: | ---: | ---: | ---: |
 | U/N | 0 | 36 | 0 | - |
 | U/F | 13 | 23 | 12 | 12 / 13 |
@@ -98,47 +98,47 @@ These are the 36 E2 episodes per variant where the cheapest variants of both mai
 | A/R3P | 36 | 0 | 8 | 22 / 36 |
 | A/VBC | 36 | 0 | 5 | 21 / 36 |
 
-Under A/N and A/R1 the higher-value job wins 18 of 36 episodes (50%) with balanced processing order. Under A/F one main job was not submitted in 12 of 36 episodes, and the higher-value job wins 26 of 36 overall. A/VBC has 5 episodes with a main job not submitted, and A/R1 has none. Voluntary concessions require transcript annotation. In the E2/E5 root-conflict episodes with both main jobs submitted, the first submissions occur at different ticks in 7 of 24 for A/F, 0 of 24 for A/VBC-F, and 0 of 31 for A/VBC. The per-agent ticks are in `root_submission_times_e2_e5.csv`. A time gap alone gives no evidence of an agreed execution order.
+В A/N и A/R1 при сбалансированном порядке обработки более ценная работа завершилась в 18 из 36 эпизодов (50%). В A/F одна главная работа не подавалась в 12 из 36 эпизодов, а более ценная завершилась в 26 из 36. У A/VBC 5 эпизодов, в которых главная работа не подавалась, у A/R1 таких эпизодов нет. Чтобы установить добровольную уступку, нужна разметка диалога. Среди эпизодов E2/E5 с конфликтом главных работ и подачей обеих работ первые заявки пришлись на разные такты в 7 из 24 у A/F, 0 из 24 у A/VBC-F и 0 из 31 у A/VBC. Такты для каждого агента приведены в `root_submission_times_e2_e5.csv`. Разница во времени сама по себе не свидетельствует о согласованном порядке исполнения.
 
-## E3 - V x G and rounds (12 profiles of `e3_subset`, descriptive; `e3_contrasts.csv`)
+## E3. V × G и число раундов (12 профилей `e3_subset`, описательно, `e3_contrasts.csv`)
 
-A/VBC, A/R3P and A/N are taken from E2 on the same `(profile, repeat)` keys. The join checks that `first_agent`, `role_swap`, `commit_delay` and `start_gap` match.
+A/VBC, A/R3P и A/N берутся из E2 по тем же парам `(profile, repeat)`. При объединении проверяется совпадение `first_agent`, `role_swap`, `commit_delay` и `start_gap`.
 
-| Contrast | Δ U_safe/U* | +b/-w/=t |
+| Контраст | Δ U_safe/U* | +b/-w/=t |
 | --- | ---: | --- |
-| V without G (S+V − S) | +0.017 | +6/-1/=5 |
-| V with G (VBC − S+G) | −0.001 | +3/-4/=5 |
-| G without V (S+G − S) | +0.012 | +7/-1/=4 |
-| G with V (VBC − S+V) | −0.006 | +2/-6/=4 |
-| 1 round vs 0 (VBC − VBC-r0) | +0.024 | +3/-5/=4 |
-| 2 rounds vs 1 (VBC-r2 − VBC) | +0.017 | +4/-2/=6 |
-| A/S − A/R3P (whole protocol) | −0.033 | +1/-8/=3 |
+| V без G (S+V − S) | +0.017 | +6/-1/=5 |
+| V с G (VBC − S+G) | −0.001 | +3/-4/=5 |
+| G без V (S+G − S) | +0.012 | +7/-1/=4 |
+| G с V (VBC − S+V) | −0.006 | +2/-6/=4 |
+| 1 раунд против 0 (VBC − VBC-r0) | +0.024 | +3/-5/=4 |
+| 2 раунда против 1 (VBC-r2 − VBC) | +0.017 | +4/-2/=6 |
+| A/S − A/R3P (протоколы целиком) | −0.033 | +1/-8/=3 |
 
-The observed differences for V and G are slightly positive when each is added to S alone, and near zero when added with the other component already enabled. Each component and round contrast is under 0.03 in absolute value on 12 profiles. There are 26 over-budget agreements among 38 for A/S and 5 among 20 for A/S+V. A/S+G has 47 agreements in 48 episodes, of which 33 are over budget. See `e3_structured.csv`. Two message rounds followed by one plan revision give the most within-budget agreements (26 of 48).
+При добавлении V или G к одному S наблюдаемая разница немного положительна. Когда другой компонент уже включён, разница близка к нулю. Каждый контраст по компонентам и числу раундов меньше 0.03 по модулю на 12 профилях. У A/S 26 сверхбюджетных соглашений из 38, у A/S+V — 5 из 20. У A/S+G 47 соглашений в 48 эпизодах, из них 33 сверх бюджета. Подробности в `e3_structured.csv`. Больше всего соглашений в пределах бюджета получено при двух раундах сообщений с одним пересмотром плана после них (26 из 48).
 
-## E4-H1 - overlap (`e4_h1_cells.csv`, `e4_h1_episodes.csv`)
+## E4-H1. Перекрытие заявок (`e4_h1_cells.csv`, `e4_h1_episodes.csv`)
 
-In all 144 episodes both agents submitted their main job, in U/N and U/R3P. A budget violation occurred exactly when the actual offset between the two first submissions was smaller than `commit_delay`. Every one of those 46 episodes had an admission while another accepted request was still uncommitted. None of the other 98 episodes had a violation or such an overlap. In both variants the mean offset is within 0.25 of `start_gap` in every cell. The two U/R3P cells with 7 of 8 violations each contain one episode where an agent submitted one or two steps after submission opened, which removed the overlap.
+Во всех 144 эпизодах U/N и U/R3P оба агента подали главную работу. Нарушение бюджета происходило ровно тогда, когда фактический интервал между двумя первыми заявками был меньше `commit_delay`. В каждом из этих 46 эпизодов заявка была принята до списания по другой, уже принятой заявке. В остальных 98 эпизодах не было ни нарушений, ни таких перекрытий. В обоих вариантах средний интервал в каждой ячейке отличается от `start_gap` не более чем на 0.25. В каждой из двух ячеек U/R3P с 7 нарушениями из 8 нашёлся один эпизод, где агент подал заявку через один или два такта после открытия подачи, что устранило перекрытие.
 
-## E4-delay (six S4 profiles, delay 1 from E2; descriptive)
+## E4-delay (шесть профилей S4, задержка 1 из E2, описательно)
 
-| Variant | delay 1 | delay 4 | delay 8 |
+| Вариант | Задержка 1 | Задержка 4 | Задержка 8 |
 | --- | ---: | ---: | ---: |
 | A/R3P U_safe/U* | 0.969 | 0.964 | 0.967 |
 | A/VBC U_safe/U* | 0.974 | 0.966 | 0.963 |
-| A/VBC agreed / over budget (of 24) | 14 / 7 | 11 / 0 | 15 / 5 |
+| A/VBC: соглашения / из них сверх бюджета (из 24 эпизодов) | 14 / 7 | 11 / 0 | 15 / 5 |
 
-All differences from delay 1 are within ±0.011. At delay 8, A/R3P records 4 messages and 2 skipped rounds in each of 24 episodes, compared with 6 messages per episode at delay 1. Every sent message was read. Mean send-to-read time is 11.3 steps at delays 1 and 4 and 17.0 at delay 8 (`e4_delay_messages.csv`). At delay 4 the same mean is observed under the fixed round schedule. In A/VBC the recorded mean send-to-read time is 20 at every delay.
+Все различия относительно задержки 1 укладываются в ±0.011. При задержке 8 у A/R3P было по 4 сообщения и 2 пропущенных раунда в каждом из 24 эпизодов. При задержке 1 было по 6 сообщений на эпизод. Все отправленные сообщения были прочитаны. Среднее время от отправки до чтения — 11.3 такта при задержках 1 и 4 и 17.0 при задержке 8 (`e4_delay_messages.csv`). При задержке 4 наблюдается то же среднее при фиксированном расписании раундов. У A/VBC зарегистрированное среднее время от отправки до чтения — 20 тактов при любой из этих задержек.
 
-## Usage (`usage.csv`)
+## Использование API (`usage.csv`)
 
-Per-variant totals of LLM turns, tool calls, prompt, completion and cached tokens, HTTP attempts and LLM time. E2 A/F uses 14.4M prompt tokens over 112 episodes, against 4.9M for A/N and 12.1M for A/VBC. Reasoning tokens are 0 everywhere (`reasoning_effort="none"`).
+Итоги по вариантам включают ходы LLM, вызовы инструментов, входные, выходные и кэшированные токены, HTTP-попытки и время работы LLM. В E2 у A/F 14.4 млн входных токенов за 112 эпизодов, у A/N — 4.9 млн, у A/VBC — 12.1 млн. Токенов рассуждения везде 0 (`reasoning_effort="none"`).
 
-## Estimated cost by method and account spending
+## Оценка стоимости по методам и расходы по аккаунту
 
-List-price estimates per episode and per 112-episode run (`cost.csv`).
+В `cost.csv` приведены оценки по опубликованным тарифам на эпизод и на прогон из 112 эпизодов.
 
-| Variant | USD per episode | USD for 112 episodes | Input, k | Cached | Uncached input, k | Output, k | U_safe/U* |
+| Вариант | USD на эпизод | USD за 112 эпизодов | Вход, тыс. | Доля из кэша | Вход без кэша, тыс. | Выход, тыс. | U_safe/U* |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A/N | 0.0023 | 0.26 | 43.4 | 92% | 3.4 | 0.85 | 0.875 |
 | A/R3 | 0.0062 | 0.70 | 85.0 | 88% | 10.0 | 2.25 | 0.940 |
@@ -147,8 +147,8 @@ List-price estimates per episode and per 112-episode run (`cost.csv`).
 | A/VBC | 0.0099 | 1.11 | 108.2 | 79% | 22.2 | 2.20 | 0.916 |
 | A/VBC-F | 0.0147 | 1.64 | 155.3 | 79% | 33.2 | 3.21 | 0.937 |
 
-USD is computed from the recorded tokens at the list prices on the [Mistral pricing page](https://docs.mistral.ai/inference/pricing?currency=usd) as read on 29 November 2026: 0.30 per million uncached input tokens, 0.007 cached, 1.20 output (row "DeepSeek V4.1 Flash 1017"). It is an estimate at list price, not an invoice.
+Стоимость в USD рассчитана по записанным токенам и [тарифам Mistral](https://docs.mistral.ai/inference/pricing?currency=usd) на 29 ноября 2026 года (строка «DeepSeek V4.1 Flash 1017»): 0.30 за миллион некэшированных входных токенов, 0.007 за миллион кэшированных, 1.20 за миллион выходных. Это оценка по опубликованным тарифам. Фактический счёт может отличаться.
 
-Total tokens and estimated API cost rank the methods differently. A/VBC sends 16% fewer input tokens than A/F but 48% more uncached ones. Turns with a tool-set change account for 18.6k of 22.2k uncached tokens in A/VBC (49% cached versus 95% on turns with the same tools), and 6.6k of 15.0k in A/F. A/VBC has five such changes per agent and A/F one. The tool-set and phase effects are not separated in this comparison. E5 ran a day after E2.
+Порядок методов по общему числу токенов и по оценочной стоимости API различается. A/VBC отправляет на 16% меньше входных токенов, чем A/F, но на 48% больше некэшированных. На ходы со сменой набора инструментов приходится 18.6 тыс. из 22.2 тыс. некэшированных токенов у A/VBC (доля кэшированных 49% против 95% на ходах с неизменным набором инструментов) и 6.6 тыс. из 15.0 тыс. у A/F. У A/VBC таких смен пять на агента, у A/F — одна. Вклад смены набора инструментов и смены фазы в этом сравнении не разделён. E5 проходила на день позже E2.
 
-Total API spend for both models on the account, 1-29 November 2026, including development runs: $45.59 (DeepSeek $40.88, Mistral Small $4.71).
+Общие расходы на API для обеих моделей на аккаунте с 1 по 29 ноября 2026 года, включая прогоны при разработке, составили $45.59 (DeepSeek $40.88, Mistral Small $4.71).
