@@ -1,8 +1,8 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='900' height='362' viewBox='0 0 900 362' role='img'>
-<title>Utility by method</title>
+<title>Полезность по методам</title>
 <rect width='900' height='362' fill='#ffffff'/>
-<text x='16.0' y='25.0' font-size='16' text-anchor='start' fill='#1f1f1f' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Utility by method</text>
-<text x='16.0' y='44.0' font-size='11' text-anchor='start' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Mean fractions of the profile optimum</text>
+<text x='16.0' y='25.0' font-size='16' text-anchor='start' fill='#1f1f1f' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Полезность по методам</text>
+<text x='16.0' y='44.0' font-size='11' text-anchor='start' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Средние доли от оптимума для каждого профиля</text>
 <line x1='65.0' y1='319.0' x2='880.0' y2='319.0' stroke='#e3e3e3' stroke-width='1'/>
 <text x='57.0' y='323.0' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.00</text>
 <line x1='65.0' y1='260.8' x2='880.0' y2='260.8' stroke='#e3e3e3' stroke-width='1'/>

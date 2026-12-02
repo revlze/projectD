@@ -1,10 +1,10 @@
-# E6 - strict VBC, central planning and text priorities
+# E6. VBC с бюджетным подтверждением, централизованное планирование и текстовые приоритеты
 
-280 episodes: seven methods on the ten profiles of `data/scenarios_e6` x 4 repeats (`docs/e6.md`). 240 episodes use `deepseek-v4-1-flash-1017` through the Mistral API, the 40 `Priority` episodes are offline. Code `c9ef1c17` on `master`, clean tree, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, 30 parallel episodes. Run on 2026-12-01 from 14:48 to 14:55 UTC on the VPS (1 vCPU, 1 GB RAM, Python 3.12.3). The profiles differ from E2 and E5, so E6 is compared within itself only.
+280 эпизодов — семь методов на десяти профилях из `data/scenarios_e6`, по 4 повтора (`docs/e6.md`). В 240 эпизодах используется `deepseek-v4-1-flash-1017` через API Mistral. 40 эпизодов `Priority` выполнены без обращений к API. Коммит `c9ef1c17` в ветке `master`, чистое рабочее дерево, `temperature=0.3`, `max_tokens=2048`, `reasoning_effort="none"`, 30 эпизодов параллельно. Прогон выполнен 2026-12-01 с 14:48 до 14:55 UTC на VPS (1 vCPU, 1 ГБ ОЗУ, Python 3.12.3). Профили отличаются от E2 и E5, поэтому методы сравниваются только внутри E6.
 
-Prompt versions in the [run manifest](deepseek-v4-1-flash-1017/run_manifest.json) are `phases-6-vbc` for the four existing distributed variants, `phases-vbc-strict-1` for A/VBC-Strict and `central-llm-1` for Central-LLM. `priority-1` is the offline method version, with no LLM prompt.
+В [манифесте прогона](deepseek-v4-1-flash-1017/run_manifest.json) указаны версии промптов: `phases-6-vbc` для четырёх существующих распределённых вариантов, `phases-vbc-strict-1` для A/VBC-Strict и `central-llm-1` для Central-LLM. `priority-1` — версия метода, работающего без LLM.
 
-Command (`scripts/vps/run_series.sh`, log in `progress.log`):
+Команда запуска из `scripts/vps/run_series.sh` (журнал в `progress.log`).
 
 ```
 python3 -m project_d.experiments.matrix E6 --allow-test --provider mistral \
@@ -12,13 +12,13 @@ python3 -m project_d.experiments.matrix E6 --allow-test --provider mistral \
   --output-dir outputs/e6-c9ef1c17/deepseek-v4-1-flash-1017
 ```
 
-Outcome: 280/280 episodes, 0 failed, 0 audit issues, all 5425 recorded HTTP responses with status 200, no retries and no `attempts/`. 3 parse errors, all with finish reason `length`. A/F `test_s3_04` r1 had one failed distributed decision. Central-LLM `test_s2_04` r1 and `test_s4_04` r0 each had a failed planning attempt. All three episodes remain in the analysis. All 1403 files match the VPS copy byte for byte. Replay: 280 episodes, 0 request mismatches, 0 journal mismatches. The four [dev preflight episodes](../e6-dev-c9ef1c17) completed without failures or audit issues and are counted separately.
+Завершились 280/280 эпизодов. Сбоев — 0, замечаний аудита — 0. Все 5425 записанных HTTP-ответов имеют статус 200. Повторных попыток и каталога `attempts/` нет. Зафиксированы 3 ошибки разбора, все с причиной завершения `length`. У A/F в `test_s3_04` r1 не удалось обработать одно решение в распределённом режиме. У Central-LLM в `test_s2_04` r1 и `test_s4_04` r0 не удалась одна попытка планирования в каждом эпизоде. Все три эпизода учтены в анализе. Все 1403 файла побайтно совпадают с копией на VPS. При воспроизведении 280 эпизодов обнаружено 0 расхождений в запросах и 0 в журналах. Четыре [эпизода предварительной проверки на dev](../e6-dev-c9ef1c17) завершились без сбоев и замечаний аудита и учитываются отдельно.
 
-Analysis (`analysis/`): `PYTHONPATH=src python -m project_d.evaluation.e6_analysis results/e6-c9ef1c17/deepseek-v4-1-flash-1017 --out results/e6-c9ef1c17/analysis`.
+Команда анализа (выходные файлы в `analysis/`) — `PYTHONPATH=src python -m project_d.evaluation.e6_analysis results/e6-c9ef1c17/deepseek-v4-1-flash-1017 --out results/e6-c9ef1c17/analysis`.
 
-## Methods (mean over 40 episodes; `methods.csv`, `fairness_methods.csv`)
+## Методы (в среднем по 40 эпизодам, `methods.csv` и `fairness_methods.csv`)
 
-| Method | U_safe/U* | q mean (safe) | q min (safe) | q gap | Both main jobs | Agreed | Agreed within budget | est. USD, total |
+| Метод | U_safe/U* | Среднее q (безопасное) | Минимум q (безопасный) | Разрыв q | Обе главные работы завершены | Соглашения | Соглашения в пределах бюджета | Оценка общей стоимости, USD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A/F | 0.964 | 0.786 | 0.615 | 0.342 | 0.700 | - | - | 0.336 |
 | A/R3P | 0.942 | 0.775 | 0.597 | 0.356 | 0.700 | - | - | 0.254 |
@@ -28,23 +28,23 @@ Analysis (`analysis/`): `PYTHONPATH=src python -m project_d.evaluation.e6_analys
 | Central-LLM | 0.888 | 0.715 | 0.558 | 0.313 | 0.625 | - | - | 0.033 |
 | Priority | 0.971 | 0.795 | 0.634 | 0.323 | 0.700 | - | - | 0 |
 
-No method violated the budget. Total estimated API cost of the run is $1.92 (usage of completed episodes; the provider's bill may differ).
+Нарушений бюджета не было ни у одного метода. Оценочная стоимость API за весь прогон — $1.92 по данным об использовании API в завершённых эпизодах. Счёт провайдера может отличаться.
 
-## Observations
+## Наблюдения
 
-- Strict confirmation reached agreement in 30/40 episodes, all within budget and all completed, against 28/40 agreements of `A/VBC`, of which 17 were within budget. The repair slot opened in 19/40 episodes and produced a plan within budget in 9 of them. Mean `U_safe/U*` was 0.026 higher than `A/VBC` [+0.001, +0.051], with the largest profile difference on `test_s3_01` (+0.164). The comparison combines budget-gated confirmation and the extra revision slot. Relative to `A/VBC-F`: -0.018 [-0.034, -0.003]; relative to `A/F`: -0.018 [-0.044, +0.008]. Its `q` gap is smaller than in `A/VBC` (-0.041 [-0.071, -0.011]).
-- A/VBC-F and A/F both round to 0.964 in this sample. The observed means alone cannot establish equivalence. Estimated API cost is higher for A/VBC-F ($0.530 versus $0.336).
-- Central-LLM ended with `planning_failed` in 4/40 episodes (zero utility each), with 22 over-budget proposals and 2 invalid tool calls across the run. In each failed episode the planner kept the same jobs across attempts. Cheaper variants still left the plan over budget. All four failures contribute to the mean of 0.888 and the gap to `A/F` (-0.075 [-0.141, -0.016]). The mean of 0.987 over the 36 planned episodes is a diagnostic. Central-LLM has the lowest estimated API cost among LLM methods, with 1.5 calls per episode.
-- Priority has the highest observed mean `U_safe/U*` (0.971) at zero API cost. Its advantage of 0.007 over `A/F` [-0.023, +0.037] is inconclusive.
+- В `A/VBC-Strict` соглашение достигнуто в 30/40 эпизодах. Все согласованные планы уложились в бюджет и были полностью выполнены. У `A/VBC` было 28/40 соглашений, из них 17 в пределах бюджета. Дополнительный пересмотр открывался в 19/40 эпизодах, в 9 из них он привёл к плану в пределах бюджета. Среднее `U_safe/U*` выше, чем у `A/VBC`, на 0.026 [+0.001, +0.051]. Наибольшая разность по профилям наблюдалась на `test_s3_01` (+0.164). Сравнение охватывает совместный вклад бюджетного подтверждения и дополнительного пересмотра. Разница с `A/VBC-F` составила -0.018 [-0.034, -0.003], с `A/F` — -0.018 [-0.044, +0.008]. Разрыв по `q` меньше, чем у `A/VBC` (-0.041 [-0.071, -0.011]).
+- В этой выборке средние A/VBC-F и A/F при округлении равны 0.964. По одним средним нельзя установить эквивалентность. Оценочная стоимость API у A/VBC-F выше ($0.530 против $0.336).
+- У Central-LLM 4/40 эпизодов завершились с `planning_failed` и нулевой полезностью. За весь прогон зафиксированы 22 сверхбюджетных предложения и 2 некорректных вызова инструмента. В каждом из четырёх эпизодов со сбоем планирования набор работ оставался прежним от попытки к попытке. Даже более дешёвые варианты оставляли план сверх бюджета. Все четыре сбоя повлияли на среднее 0.888 и разницу с `A/F` (-0.075 [-0.141, -0.016]). Среднее 0.987 по 36 эпизодам с успешно построенным планом — диагностический показатель. У Central-LLM самая низкая оценочная стоимость API среди методов с LLM и в среднем 1.5 вызова на эпизод.
+- У Priority самое высокое наблюдаемое среднее `U_safe/U*` (0.971) при нулевой стоимости API. Разница с `A/F` составляет 0.007 [-0.023, +0.037]. По этому интервалу преимущество остаётся неопределённым.
 
-The difference in mean safe `q` between first and second in processing order is +27.61 percentage points for A/VBC, +14.26 for A/VBC-Strict, +11.56 for A/VBC-F, +14.22 for A/F, +17.90 for A/R3P, -0.99 for Central-LLM and 0 for Priority. This contrast follows processing order. The original user roles have their own columns. A zero mean difference can coexist with uneven outcomes in individual episodes. The four zero outcomes for Central-LLM lower its mean absolute gap, and Jain is defined in 36 of 40 episodes. [Fairness table](analysis/fairness_methods.csv)
+Разница в среднем безопасном `q` между первым и вторым по порядку обработки составляет +27.61 процентного пункта для A/VBC, +14.26 для A/VBC-Strict, +11.56 для A/VBC-F, +14.22 для A/F, +17.90 для A/R3P, -0.99 для Central-LLM и 0 для Priority. Это сравнение по порядку обработки. Исходные роли пользователей представлены в отдельных столбцах. При нулевой средней разнице исходы отдельных эпизодов могут различаться. Четыре нулевых исхода Central-LLM уменьшают средний абсолютный разрыв. Индекс Джейна определён в 36 из 40 эпизодов. [Таблица показателей справедливости](analysis/fairness_methods.csv)
 
-Intervals are 10 000-draw bootstraps by profile within family strata. There are ten profiles, two per stratum. The profile is the unit, 40 episodes per method are not independent, and intervals from two profiles per stratum are likely too narrow. Read them as descriptions of this sample. There is no correction for multiple contrasts.
+Интервалы построены по 10 000 бутстрэп-выборкам профилей со стратификацией по семействам. Всего десять профилей, по два в каждой страте. Статистическая единица — профиль. 40 эпизодов на метод зависимы, а интервалы, оценённые по двум профилям в страте, вероятно, слишком узкие. Интервалы описывают эту выборку. Поправка на множественные сравнения не применялась.
 
-## Limitations found in review
+## Ограничения, выявленные при ревью
 
-An independent review checked the E6 source against the saved runs. It found no protocol defect affecting this run. The generator sets `cost == value` for additional job options (30 of 30 in E6, with the same rule in E1-E5). Methods receive the cost field, so it carries scoring information for these options while hidden `value` stays with the evaluator. Request wording, budget and option counts may provide family cues. How reliably they identify the family was not measured.
+При независимом ревью исходный код E6 сверили с сохранёнными прогонами. Дефектов протокола, повлиявших на этот прогон, не выявлено. Для вариантов дополнительных работ генератор задаёт `cost == value` (30 из 30 в E6, то же правило применяется в E1–E5). Методы получают поле цены, поэтому для этих вариантов оно несёт информацию о полезности. Скрытое поле `value` остаётся у оценщика. Формулировки запросов, бюджет и число вариантов могут указывать на семейство. Надёжность определения семейства по этим признакам не измерялась.
 
-Priority depends on the generator's fixed request templates. Both centralized controls combine access to both public catalogs with deterministic execution. Comparisons with the distributed variants cover both changes.
+Priority зависит от фиксированных шаблонов запросов генератора. Оба централизованных метода совмещают доступ к двум публичным каталогам с детерминированным исполнением. Сравнение с распределёнными вариантами охватывает оба изменения.
 
-The review also found gaps in resume, receipt and missing-usage handling that did not occur in this run: all 280 receipts are present, the replay compares every request payload hash (seed included), every response has integer usage, every tool argument is a string and every episode has a cost.
+Ревью также выявило пробелы в обработке возобновления прогона, записей подтверждения эпизодов и отсутствующих данных об использовании API. В этом прогоне эти проблемы не проявились. Все 280 файлов `*.receipt.json` на месте. При воспроизведении сравниваются хеши содержимого всех запросов, включая `seed`. Во всех ответах счётчики использования API целочисленные, аргументы каждого вызова инструмента записаны строкой, стоимость рассчитана для каждого эпизода.

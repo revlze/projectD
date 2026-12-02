@@ -1,8 +1,8 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='900' height='362' viewBox='0 0 900 362' role='img'>
-<title>Budget feasibility and repairs</title>
+<title>Соблюдение бюджета и пересмотр плана</title>
 <rect width='900' height='362' fill='#ffffff'/>
-<text x='16.0' y='25.0' font-size='16' text-anchor='start' fill='#1f1f1f' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Budget feasibility and repairs</text>
-<text x='16.0' y='44.0' font-size='11' text-anchor='start' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Episode shares, except successful repairs among opened repairs</text>
+<text x='16.0' y='25.0' font-size='16' text-anchor='start' fill='#1f1f1f' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>Соблюдение бюджета и пересмотр плана</text>
+<text x='16.0' y='44.0' font-size='11' text-anchor='start' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Доли эпизодов. Для успешного пересмотра знаменатель — число открытых пересмотров.</text>
 <line x1='65.0' y1='319.0' x2='880.0' y2='319.0' stroke='#e3e3e3' stroke-width='1'/>
 <text x='57.0' y='323.0' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.00</text>
 <line x1='65.0' y1='260.8' x2='880.0' y2='260.8' stroke='#e3e3e3' stroke-width='1'/>
@@ -14,20 +14,20 @@
 <line x1='65.0' y1='86.0' x2='880.0' y2='86.0' stroke='#e3e3e3' stroke-width='1'/>
 <text x='57.0' y='90.0' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>1.00</text>
 <rect x='65.0' y='58.0' width='11.0' height='11.0' fill='#257de0' stroke='none' stroke-width='2'/>
-<text x='80.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>v1 over budget</text>
+<text x='80.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>v1 сверх бюджета</text>
 <path d='M148.8,319.0 V136.6 Q148.8,132.6 152.8,132.6 H168.8 Q172.8,132.6 172.8,136.6 V319.0 Z' fill='#257de0'/>
 <path d='M420.5,319.0 V136.6 Q420.5,132.6 424.5,132.6 H440.5 Q444.5,132.6 444.5,136.6 V319.0 Z' fill='#257de0'/>
 <path d='M692.2,319.0 V136.6 Q692.2,132.6 696.2,132.6 H712.2 Q716.2,132.6 716.2,136.6 V319.0 Z' fill='#257de0'/>
-<rect x='188.0' y='58.0' width='11.0' height='11.0' fill='#f47230' stroke='none' stroke-width='2'/>
-<text x='203.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Confirmed within budget</text>
+<rect x='195.0' y='58.0' width='11.0' height='11.0' fill='#f47230' stroke='none' stroke-width='2'/>
+<text x='210.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Соглашение в пределах бюджета</text>
 <path d='M174.8,319.0 V224.0 Q174.8,220.0 178.8,220.0 H194.8 Q198.8,220.0 198.8,224.0 V319.0 Z' fill='#f47230'/>
 <path d='M446.5,319.0 V130.8 Q446.5,126.8 450.5,126.8 H466.5 Q470.5,126.8 470.5,130.8 V319.0 Z' fill='#f47230'/>
 <path d='M718.2,319.0 V148.2 Q718.2,144.2 722.2,144.2 H738.2 Q742.2,144.2 742.2,148.2 V319.0 Z' fill='#f47230'/>
-<rect x='369.5' y='58.0' width='11.0' height='11.0' fill='#107b68' stroke='none' stroke-width='2'/>
-<text x='384.5' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Repair opened</text>
+<rect x='407.0' y='58.0' width='11.0' height='11.0' fill='#107b68' stroke='none' stroke-width='2'/>
+<text x='422.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Пересмотр открыт</text>
 <path d='M744.2,319.0 V212.3 Q744.2,208.3 748.2,208.3 H764.2 Q768.2,208.3 768.2,212.3 V319.0 Z' fill='#107b68'/>
-<rect x='486.0' y='58.0' width='11.0' height='11.0' fill='#895499' stroke='none' stroke-width='2'/>
-<text x='501.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Repair fixed budget</text>
+<rect x='542.0' y='58.0' width='11.0' height='11.0' fill='#895499' stroke='none' stroke-width='2'/>
+<text x='557.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>План в бюджете после пересмотра</text>
 <path d='M770.2,319.0 V212.6 Q770.2,208.6 774.2,208.6 H790.2 Q794.2,208.6 794.2,212.6 V319.0 Z' fill='#895499'/>
 <text x='200.8' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC</text>
 <text x='472.5' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC-F</text>
