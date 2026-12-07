@@ -1,4 +1,4 @@
-"""Experiment matrix E0-E6 (docs/experiments.md, section 3) and its resumable runner."""
+"""Experiment matrix E0-E8 (docs/experiments.md, section 3) and its resumable runner."""
 
 from __future__ import annotations
 
@@ -38,9 +38,9 @@ from project_d.agents.llm_client import (
 )
 from project_d.agents.prompts import (
     PROMPT_VERSION,
-    STRICT_PROMPT_VERSION,
     build_protocol_prompt,
     prompt_sha256,
+    variant_prompt_version,
 )
 from project_d.agents.providers import PROVIDERS, is_local, provider_config
 from project_d.agents.runner import LLMEpisode, TurnRecord, run_llm_episode, write_episode
@@ -49,6 +49,7 @@ from project_d.environment.actions import SubmitJob
 from project_d.environment.env import Environment
 from project_d.environment.journal import EpisodeMetadata, LogEntry
 from project_d.environment.model import (
+    FACTORIAL_VARIANTS,
     AgentSpec,
     Comm,
     Job,
@@ -62,6 +63,7 @@ from project_d.evaluation.audit import audit_episode
 from project_d.evaluation.e6_metrics import e6_metrics
 from project_d.evaluation.metrics import agreement_metrics, episode_metrics, root_conflict
 from project_d.experiments.e6_dataset import E6_ROOT, validate_e6
+from project_d.experiments.e8_dataset import E8_ROOT, validate_e8
 from project_d.experiments.generator import validate_dataset
 from project_d.experiments.storage import RunStore, file_sha256, fingerprint
 from project_d.simulation.scheduler import ScriptedPolicy, run_episode
@@ -106,7 +108,10 @@ E6_VARIANTS = (
     Comm.PRIORITY.value,
 )
 E6_MODEL = "deepseek-v4-1-flash-1017"
-SERIES = ("E1", "E2", "E3", "E4-H1", "E4-delay", "E5", "E5-dev", "E6")
+E7_VARIANTS = (*FACTORIAL_VARIANTS, "A/VBC-Strict")
+E8_VARIANTS = (*(variant for variant in E6_VARIANTS if variant != "A/R3P"), Comm.HYBRID.value)
+SUPPLEMENTARY = {"E6": E6_VARIANTS, "E7": E7_VARIANTS, "E8": E8_VARIANTS}
+SERIES = ("E1", "E2", "E3", "E4-H1", "E4-delay", "E5", "E5-dev", *SUPPLEMENTARY)
 
 
 @dataclass(frozen=True)
@@ -120,10 +125,11 @@ class EpisodeSpec:
     message_delay: int | None = None
 
     def __post_init__(self) -> None:
-        if self.series != "E6" and self.variant in E6_VARIANTS[4:]:
-            raise ValueError(f"{self.variant} is exclusive to E6")
-        if self.series == "E6" and self.variant not in E6_VARIANTS:
-            raise ValueError(f"{self.variant} is outside the E6 matrix")
+        if self.series in SUPPLEMENTARY:
+            if self.variant not in SUPPLEMENTARY[self.series]:
+                raise ValueError(f"{self.variant} is outside the {self.series} matrix")
+        elif self.variant in (*E6_VARIANTS[4:], *FACTORIAL_VARIANTS, Comm.HYBRID):
+            raise ValueError(f"{self.variant} is exclusive to E6-E8")
 
     @property
     def split(self) -> str:
@@ -172,8 +178,9 @@ def verify_profiles(data_root: Path, manifest: dict[str, Any], profiles: Iterabl
 
 
 def build_matrix(series: str, manifest: dict[str, Any]) -> list[EpisodeSpec]:
-    if (series == "E6") != (manifest.get("series") == "E6"):
-        raise ValueError("E6 requires its own frozen sample and vice versa")
+    dataset_series = {"E6": "E6", "E7": "E6", "E8": "E8"}.get(series)
+    if manifest.get("series") != dataset_series:
+        raise ValueError(f"{series} requires its frozen sample")
     files = manifest["files"]
     split = {
         name: [p for p in sorted(files) if p.startswith(f"{name}/")] for name in ("dev", "test")
@@ -187,8 +194,8 @@ def build_matrix(series: str, manifest: dict[str, Any]) -> list[EpisodeSpec]:
         ]
 
     match series:
-        case "E6":
-            return grid(split["test"], E6_VARIANTS)
+        case "E6" | "E7" | "E8":
+            return grid(split["test"], SUPPLEMENTARY[series])
         case "E1":
             return grid(split["dev"], E1_VARIANTS)
         case "E2":
@@ -365,8 +372,20 @@ def _summarize_records(
         }
         for agent in resolved.agents
     }
-    if spec.series == "E6" and row["failure"] is None:
+    if spec.series in SUPPLEMENTARY and row["failure"] is None:
         row.update(e6_metrics(scenario, metadata, log, turns, metrics))
+        if spec.series in ("E7", "E8"):
+            row["environment_actions"] = len(audit.tool_statuses)
+            row["missing_usage_calls"] = sum(
+                any(turn.usage.get(key) is None for key in ("prompt_tokens", "completion_tokens"))
+                for turn in turns
+            )
+            row["over_budget_confirmations"] = sum(
+                entry.event_type == "confirm_plan"
+                and entry.result == "ok"
+                and row["final_plan_status"] == "OVER_BUDGET"
+                for entry in log
+            )
     return row
 
 
@@ -478,6 +497,17 @@ def run_manifest(
     }
 
 
+def supplementary_manifest(series: str, root: Path) -> dict[str, Any]:
+    return validate_e8(root) if series == "E8" else validate_e6(root)
+
+
+def _config_record(config: RunConfig) -> dict[str, Any]:
+    record = asdict(config)
+    if record["mode"]["factorial"] is None:
+        del record["mode"]["factorial"]
+    return record
+
+
 def run_specs(
     specs: list[EpisodeSpec],
     data_root: Path,
@@ -494,16 +524,21 @@ def run_specs(
         raise ValueError("Episode selection must be nonempty and have unique keys")
     if workers < 1:
         raise ValueError("Worker count must be positive")
-    e6 = {spec.series for spec in specs} == {"E6"}
-    if not e6 and any(spec.series == "E6" for spec in specs):
-        raise ValueError("E6 cannot share a run with earlier series")
+    series = {spec.series for spec in specs}
+    supplementary = series.intersection(SUPPLEMENTARY)
+    if supplementary and len(series) != 1:
+        raise ValueError("Supplementary series cannot share a run directory")
+    name = next(iter(supplementary), None)
+    held_out = name is not None and any(spec.split == "test" for spec in specs)
     if client_for_seed is None and any(spec.variant != Comm.PRIORITY for spec in specs):
         raise ValueError("the selection includes methods that require an LLM client")
-    manifest = (
-        validate_e6(data_root)
-        if e6 and any(s.split == "test" for s in specs)
-        else load_manifest(data_root)
-    )
+    manifest = supplementary_manifest(name, data_root) if held_out else load_manifest(data_root)
+    if held_out and name in ("E7", "E8"):
+        expected = build_matrix(name, manifest)
+        if name == "E8" and client_for_seed is None:
+            expected = [spec for spec in expected if spec.variant == Comm.PRIORITY]
+        if set(specs) != set(expected):
+            raise ValueError(f"{name} requires the entire frozen matrix")
     verify_profiles(data_root, manifest, (spec.profile for spec in specs))
     source_root = Path(__file__).resolve().parents[1]
     source_hashes = {
@@ -523,7 +558,7 @@ def run_specs(
                 "spec": asdict(spec),
                 "llm_seed": None if priority else base_seed + spec.repeat,
                 "scenario_sha256": file_sha256(data_root / spec.profile),
-                "config": asdict(config),
+                "config": _config_record(config),
                 "metadata": asdict(Environment(scenario, config).metadata),
                 "input_sha256": prompt_sha256(public_text(public)),
                 "prompt_version": PRIORITY_VERSION if priority else CENTRAL_PROMPT_VERSION,
@@ -538,7 +573,7 @@ def run_specs(
             "spec": asdict(spec),
             "llm_seed": base_seed + spec.repeat,
             "scenario_sha256": file_sha256(data_root / spec.profile),
-            "config": asdict(config),
+            "config": _config_record(config),
             "metadata": asdict(Environment(scenario, config).metadata),
             "system_sha256": {
                 agent.agent_id: prompt_sha256(
@@ -566,8 +601,8 @@ def run_specs(
                 )
             },
         }
-        if config.variant.strict:
-            identities[spec.name]["prompt_version"] = STRICT_PROMPT_VERSION
+        if config.variant.matched_grid:
+            identities[spec.name]["prompt_version"] = variant_prompt_version(config.variant)
             identities[spec.name]["tools_sha256"]["confirm_blocked"] = fingerprint(
                 tool_schemas(config.variant, "confirm_blocked")
             )
@@ -694,7 +729,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--provider", choices=tuple(PROVIDERS))
     parser.add_argument("--model")
     parser.add_argument(
-        "--priority-only", action="store_true", help="Run only the 40 offline E6 episodes"
+        "--priority-only", action="store_true", help="Run only the offline E6 or E8 episodes"
     )
     parser.add_argument("--base-url", help="Overrides the provider's endpoint")
     parser.add_argument(
@@ -726,7 +761,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Required for the frozen test split, after prompts and configuration are fixed",
     )
     args = parser.parse_args(argv)
-    default_output = "e6-priority" if args.priority_only else args.series.lower()
+    default_output = args.series.lower() + ("-priority" if args.priority_only else "")
     output_dir = args.output_dir or Path("outputs") / default_output
 
     if args.series == "E0":
@@ -734,11 +769,16 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"runs": len(rows), "violations": sum(r["violated"] for r in rows)}))
         return 1 if any(r["audit_issues"] for r in rows) else 0
 
-    e6 = args.series == "E6"
-    if args.priority_only and not e6:
-        parser.error("--priority-only is exclusive to E6")
-    data_root = args.data_root or (E6_ROOT if e6 else DATA_ROOT)
-    manifest = validate_e6(data_root) if e6 else load_manifest(data_root)
+    supplementary = args.series in SUPPLEMENTARY
+    if args.priority_only and args.series not in ("E6", "E8"):
+        parser.error("--priority-only is exclusive to E6 and E8")
+    default_root = E8_ROOT if args.series == "E8" else E6_ROOT if supplementary else DATA_ROOT
+    data_root = args.data_root or default_root
+    manifest = (
+        supplementary_manifest(args.series, data_root)
+        if supplementary
+        else load_manifest(data_root)
+    )
     specs = build_matrix(args.series, manifest)
     if args.priority_only:
         specs = [spec for spec in specs if spec.variant == Comm.PRIORITY]
@@ -760,7 +800,7 @@ def main(argv: list[str] | None = None) -> int:
     specs = [s for s in specs if s.repeat < args.repeats]
     if args.dry_run:
         counts = {"series": args.series, "episodes": len(specs)}
-        if e6:
+        if supplementary:
             counts["offline_episodes"] = sum(spec.variant == Comm.PRIORITY for spec in specs)
             counts["llm_episodes"] = len(specs) - counts["offline_episodes"]
         print(json.dumps(counts))
@@ -780,10 +820,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     verify_profiles(data_root, manifest, (spec.profile for spec in specs))
 
-    provider = args.provider or ("mistral" if e6 else "ollama")
-    model = args.model or (E6_MODEL if e6 else DEFAULT_MODEL)
+    provider = args.provider or ("mistral" if supplementary else "ollama")
+    model = args.model or (E6_MODEL if supplementary else DEFAULT_MODEL)
     if (
-        e6
+        supplementary
         and not args.priority_only
         and (
             provider != "mistral"
@@ -794,7 +834,7 @@ def main(argv: list[str] | None = None) -> int:
             or args.llm_seed != 0
         )
     ):
-        parser.error("E6 requires the frozen Mistral model and decoding configuration")
+        parser.error(f"{args.series} requires the frozen Mistral model and decoding configuration")
     effort = None if args.reasoning_effort == "omit" else args.reasoning_effort
     base = LLMConfig(model=model, temperature=args.temperature, reasoning_effort=effort)
     llm = provider_config(provider, base, base_url=args.base_url)
