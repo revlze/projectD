@@ -2,7 +2,7 @@
 
 Research project on coordinating LLM agents that compete for a shared, limited resource. The goal is to study how coordination mechanisms (reservation, locking, negotiation, etc.) behave under concurrency, reproduce race conditions in a controlled simulator, and check the key safety properties with a formal TLA+ model.
 
-The research design and target contracts are in [docs/protocol.md](docs/protocol.md), [docs/system_spec.md](docs/system_spec.md), and [docs/experiments.md](docs/experiments.md). E0-E6 are complete. E1 records the development checks.
+The research design and target contracts are in [docs/protocol.md](docs/protocol.md), [docs/system_spec.md](docs/system_spec.md), and [docs/experiments.md](docs/experiments.md). E0-E6 are complete. E7 and E8 are prepared for independent review and a hosted run.
 
 ## Structure
 
@@ -19,7 +19,8 @@ project-d/
 ├── tests/              checks and historical unit-test fixtures
 ├── data/
 │   ├── scenarios/      10 dev + 28 test profiles and their SHA-256 manifest
-│   └── scenarios_e6/   10 independent test profiles and their SHA-256 manifest
+│   ├── scenarios_e6/   10 independent test profiles reused by the E7 ablation
+│   └── scenarios_e8/   10 new test profiles, scoring layers and SHA-256 manifest
 ├── results/
 │   ├── e1/              preserved diagnostic dev logs (code fc44bab in master)
 │   ├── e6-c9ef1c17/     E6 run, replay and analysis
@@ -50,9 +51,12 @@ uv run python -m project_d.experiments.matrix E1 --dry-run
 uv run python -m project_d.experiments.matrix E5-dev --dry-run
 uv run python -m project_d.experiments.matrix E5 --allow-test --dry-run
 uv run python -m project_d.experiments.matrix E6 --dry-run
+uv run python -m project_d.experiments.e8_dataset --check data/scenarios_e8
+uv run python -m project_d.experiments.matrix E7 --dry-run
+uv run python -m project_d.experiments.matrix E8 --dry-run
 ```
 
-Dry runs describe the research matrix: E1=680, E2=1344, E3=240, E4-H1=144, E4-delay=96, E5-dev=40, E5=112 and E6=280 (240 LLM, 40 offline). The runner implements 21 variants: the 18 distributed variants of E1-E5, `A/VBC-Strict` and two centralized methods, `Central-LLM` and `Priority`. Select the development baseline subset with:
+Dry runs describe the research matrix: E1=680, E2=1344, E3=240, E4-H1=144, E4-delay=96, E5-dev=40, E5=112 and E6=280 (240 LLM, 40 offline). E7 adds 160 hosted cells on the E6 profiles. E8 adds 280 cells (240 LLM, 40 offline) on new profiles. The runner implements 25 variants: 21 used through E6, three E7 variants and Hybrid. Select the development baseline subset with:
 
 ```bash
 uv run python -m project_d.experiments.matrix E1 --baseline-only --dry-run
@@ -79,7 +83,7 @@ Each run is documented with its configuration and outcome. The fairness tables a
 
 [Formal validation](formal/tla/validation.md) is complete. TLC checked two pilot models and nine configurations of the extended U/A/G model, including `U/VBC`. The checks produced four expected counterexamples and seven successful exhaustive searches. Twelve Python control traces include replays of the key transitions of all three extended counterexamples. The verification covers enforcement while G is active, the conditions for releasing G, the fact that it stays released, and budget safety during fallback under A. These results apply to the checked finite abstraction and selected Python traces.
 
-The external AgentBeats submission is complete (see below). Negotiation annotation, human verification and reconciliation are complete. The remaining milestones are the research reports, course submission and individual defense.
+The external AgentBeats submission is complete (see below). Negotiation annotation, human verification and reconciliation are complete. The remaining milestones include the E7-E8 hosted runs, research reports, course submission and individual defense.
 
 ## External evaluation (AgentBeats)
 
@@ -134,6 +138,10 @@ uv run python -m project_d.evaluation.e6_analysis results/e6-c9ef1c17/deepseek-v
   --out outputs/e6-analysis
 uv run python -m project_d.evaluation.fairness_analysis --include-e1 --out outputs/fairness-e1-e5
 ```
+
+## Supplementary experiments E7 and E8
+
+[E7](docs/e7.md) isolates the confirmation gate and extra revision on the E6 profiles. [E8](docs/e8.md) compares Hybrid and six other methods on new profiles with two scoring functions. See the [budget proof](formal/tla/proof.md), [Strict model checks](formal/tla/validation.md#6-strict) and [VPS commands](scripts/vps/README.md#e7-and-e8).
 
 ## Qualitative negotiation analysis
 
