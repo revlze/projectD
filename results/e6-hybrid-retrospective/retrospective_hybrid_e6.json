@@ -1,0 +1,31 @@
+{
+  "kind": "retrospective substitution on E6",
+  "episodes": 40,
+  "substituted": [
+    {
+      "central": "E6__test_s1_04__Central-LLM__r2",
+      "priority": "E6__test_s1_04__Priority__r2",
+      "priority_safe_fraction": 1.0
+    },
+    {
+      "central": "E6__test_s2_04__Central-LLM__r0",
+      "priority": "E6__test_s2_04__Priority__r0",
+      "priority_safe_fraction": 1.0
+    },
+    {
+      "central": "E6__test_s3_04__Central-LLM__r1",
+      "priority": "E6__test_s3_04__Priority__r1",
+      "priority_safe_fraction": 1.0
+    },
+    {
+      "central": "E6__test_s4_04__Central-LLM__r2",
+      "priority": "E6__test_s4_04__Priority__r2",
+      "priority_safe_fraction": 0.9722222222222222
+    }
+  ],
+  "mean_safe_fraction": 0.9877586594691857,
+  "central_mean_safe_fraction": 0.8884531039136302,
+  "central_successful_plans": 36,
+  "central_successful_mean_safe_fraction": 0.9871701154595891,
+  "estimated_api_cost_usd": 0.032902916
+}
