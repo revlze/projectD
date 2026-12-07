@@ -20,7 +20,7 @@ from project_d.agents.centralized import (
     public_text,
 )
 from project_d.agents.plan_text import render_plan
-from project_d.agents.prompts import prompt_sha256
+from project_d.agents.prompts import confirmation_blocked, prompt_sha256
 from project_d.agents.runner import TurnRecord
 from project_d.environment.journal import EpisodeMetadata, LogEntry
 from project_d.environment.model import PROPOSE_TIMES, STRICT_REPAIR_TIME, Comm, Variant
@@ -78,17 +78,26 @@ class SavedEpisode:
 
 
 def _calls(message: dict[str, Any]) -> list[tuple[str, str]]:
-    return [
-        (call["function"]["name"], call["function"]["arguments"])
-        for call in message.get("tool_calls") or []
-    ]
+    # Match the distributed runner's wire-safe assistant history, including rejected responses.
+    raw = message.get("tool_calls")
+    calls = []
+    for call in raw if isinstance(raw, list) else ():
+        function = call.get("function") if isinstance(call, dict) else None
+        function = function if isinstance(function, dict) else {}
+        arguments = function.get("arguments")
+        calls.append(
+            (
+                str(function.get("name", "invalid")),
+                arguments if isinstance(arguments, str) else json.dumps(arguments or {}),
+            )
+        )
+    return calls
 
 
 def _expected_removed(turn: TurnRecord) -> list[dict[str, str]] | None:
     """Alternatives an accepted proposal must drop, rebuilt from the model's own call."""
     calls = _calls(turn.message)
-    # Only the first call is executed; extra calls are dropped or make the action invalid.
-    if not calls or calls[0][0] != "propose_plan" or turn.tool_result["status"] != "ok":
+    if turn.tool_result["status"] != "ok" or not calls or calls[0][0] != "propose_plan":
         return None
     arguments = json.loads(calls[0][1])
     chosen = {(item["job_id"], item["option_id"]) for item in arguments.get("items", [])}
@@ -346,7 +355,7 @@ class RunStore:
             if time in variant.round_times:
                 phase = "message_round"
             elif variant.structured and (
-                time in PROPOSE_TIMES or (variant.strict and time == STRICT_REPAIR_TIME)
+                time in PROPOSE_TIMES or (variant.allows_repair and time == STRICT_REPAIR_TIME)
             ):
                 phase = "propose"
             elif variant.structured and time == variant.confirm_time:
@@ -367,16 +376,14 @@ class RunStore:
             if not request["messages"][-1]["content"].startswith(prefix):
                 raise ValueError(f"{name}: request observation differs from the decision")
             tool_phase = phase
-            if (
-                variant.strict
-                and phase == "confirm"
-                and feedback[-1].detail["status"] != "WITHIN_BUDGET"
+            if phase == "confirm" and confirmation_blocked(
+                variant, feedback[-1].detail["status"] if feedback else None
             ):
                 tool_phase = "confirm_blocked"
             if fingerprint(request["tools"]) != expected["tools_sha256"][tool_phase]:
                 raise ValueError(f"{name}: request tools differ from the manifest")
         _check_shown_results(name, turns)
-        if variant.strict:
+        if variant.matched_grid:
             _check_strict_plan_views(name, log, turns)
         return SavedEpisode(metadata, log, turns, prompts["version"], summary)
 
@@ -396,7 +403,7 @@ class RunStore:
         )
         try:
             self.load(name)
-        except ValueError:
+        except (ValueError, KeyError, TypeError, AttributeError):
             (self.root / f"{name}.receipt.json").unlink()
             raise
 

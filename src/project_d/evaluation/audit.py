@@ -47,7 +47,7 @@ class AuditReport:
 
 
 # Protocol versions in which propose_plan drops chosen options from the alternatives.
-NORMALIZING_VERSIONS = ("vbc-4", "vbc-5", "vbc-5-f", "vbc-strict-1")
+NORMALIZING_VERSIONS = ("vbc-4", "vbc-5", "vbc-5-f", "vbc-strict-1", "vbc-factorial-1")
 
 
 def _catalog_option(metadata: EpisodeMetadata, entry: LogEntry) -> dict[str, int] | None:
@@ -446,7 +446,7 @@ class _PlanAudit:
     @property
     def repair_required(self) -> bool:
         return (
-            self.variant.strict
+            self.variant.allows_repair
             and 2 in self.versions
             and set(self.versions[2]) == self.agents
             and self._over_budget(2)
@@ -564,7 +564,7 @@ class _PlanAudit:
             or version != final
             or final != len(self.expected_snapshots)
             or set(self.versions[final]) != self.agents
-            or (self.variant.strict and self._over_budget(final))
+            or (self.variant.budget_gated and self._over_budget(final))
         ):
             self.issues.append(f"{where}: invalid confirmation")
             return

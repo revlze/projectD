@@ -204,9 +204,10 @@ def run_centralized_episode(
 ) -> LLMEpisode:
     if not config.variant.centralized:
         raise ValueError("centralized runner requires a centralized variant")
-    llm = config.variant.comm is Comm.CENTRAL_LLM
+    llm = config.variant.comm is not Comm.PRIORITY
+    hybrid = config.variant.comm is Comm.HYBRID
     if llm != (client is not None):
-        raise ValueError("only the centralized LLM variant requires a client")
+        raise ValueError("centralized LLM planning requires a client and Priority runs offline")
     public = PublicPlanningInput.from_scenario(scenario, config)
     prompts = {
         "version": CENTRAL_PROMPT_VERSION if llm else PRIORITY_VERSION,
@@ -223,6 +224,11 @@ def run_centralized_episode(
     except LLMTransportError as exc:
         return LLMEpisode(None, turns, str(exc), prompts, "transport")
     planning_seconds = perf_counter() - started
+    fallback_seconds = None
+    if hybrid and selected is None:
+        fallback_started = perf_counter()
+        selected = allocate(public)
+        fallback_seconds = perf_counter() - fallback_started
 
     status = "planning_failed" if selected is None else "planned"
     check = check_portfolio(public, selected or ())
@@ -249,6 +255,12 @@ def run_centralized_episode(
             }
         )
     )
+    if hybrid:
+        record |= {
+            "plan_source": "priority" if fallback_seconds is not None else "llm",
+            "fallback_reason": "planning_failed" if fallback_seconds is not None else None,
+            "fallback_seconds": fallback_seconds,
+        }
     try:
         result = run_episode(scenario, config, policies, planning=(status, record))
     except EpisodeInterrupted as exc:

@@ -24,6 +24,7 @@ VBC_ROUND_TIMES = (13, 20)
 FREE_NEGOTIATION_START = 8
 FREE_NEGOTIATION_END = 32
 CONFIRM_TIME = 37
+FACTORIAL_VARIANTS = ("A/VBC-Control", "A/VBC-Gated", "A/VBC-Repair")
 STRICT_REPAIR_TIME = 36
 STRICT_SNAPSHOT_TIME = 37
 STRICT_CONFIRM_TIME = 38
@@ -41,6 +42,7 @@ class Comm(StrEnum):
     R3P = "R3P"
     S = "S"
     CENTRAL_LLM = "Central-LLM"
+    HYBRID = "Hybrid"
     PRIORITY = "Priority"
 
 
@@ -76,6 +78,7 @@ class Variant:
     guard: bool = False
     rounds: int | None = 0
     strict: bool = False
+    factorial: str | None = None
 
     def __post_init__(self) -> None:
         if self.centralized and self.execution != "A":
@@ -91,15 +94,21 @@ class Variant:
                 f"no structured protocol {self.execution} with V={self.verify}, "
                 f"G={self.guard}, r={self.rounds}"
             )
-        if self.strict and (not self.structured or self._structured_key != _STRUCTURED["A/VBC"]):
-            raise ScenarioError("strict confirmation requires A/VBC")
+        if (self.strict or self.factorial) and (
+            not self.structured or self._structured_key != _STRUCTURED["A/VBC"]
+        ):
+            raise ScenarioError("matched confirmation requires A/VBC")
+        if self.factorial is not None and (self.strict or self.factorial not in FACTORIAL_VARIANTS):
+            raise ScenarioError("invalid VBC factorial variant")
         if not self.structured and self.rounds:
             raise ScenarioError("only structured protocols take a round count")
 
     @classmethod
     def parse(cls, name: str) -> Variant:
-        if name in (Comm.CENTRAL_LLM, Comm.PRIORITY):
+        if name in (Comm.CENTRAL_LLM, Comm.PRIORITY, Comm.HYBRID):
             return cls("A", Comm(name))
+        if name in FACTORIAL_VARIANTS:
+            return replace(cls.parse("A/VBC"), factorial=name)
         if name == "A/VBC-Strict":
             return replace(cls.parse("A/VBC"), strict=True)
         if name in _STRUCTURED:
@@ -118,6 +127,8 @@ class Variant:
     def value(self) -> str:
         if self.centralized:
             return self.comm.value
+        if self.factorial:
+            return self.factorial
         if self.strict:
             return "A/VBC-Strict"
         if self.structured:
@@ -127,7 +138,7 @@ class Variant:
 
     @property
     def centralized(self) -> bool:
-        return self.comm in (Comm.CENTRAL_LLM, Comm.PRIORITY)
+        return self.comm in (Comm.CENTRAL_LLM, Comm.PRIORITY, Comm.HYBRID)
 
     @property
     def reserves(self) -> bool:
@@ -144,7 +155,7 @@ class Variant:
     def messaging(self) -> bool:
         if self.structured:
             return self.free_negotiation or bool(self.rounds)
-        return self.comm not in (Comm.N, Comm.CENTRAL_LLM, Comm.PRIORITY)
+        return self.comm is not Comm.N and not self.centralized
 
     @property
     def round_times(self) -> tuple[int, ...]:
@@ -157,14 +168,26 @@ class Variant:
         return ()
 
     @property
+    def matched_grid(self) -> bool:
+        return self.strict or self.factorial is not None
+
+    @property
+    def budget_gated(self) -> bool:
+        return self.strict or self.factorial == "A/VBC-Gated"
+
+    @property
+    def allows_repair(self) -> bool:
+        return self.strict or self.factorial == "A/VBC-Repair"
+
+    @property
     def confirm_time(self) -> int:
-        return STRICT_CONFIRM_TIME if self.strict else CONFIRM_TIME
+        return STRICT_CONFIRM_TIME if self.matched_grid else CONFIRM_TIME
 
     @property
     def slot_times(self) -> tuple[int, ...]:
         """Mandatory decision slots before opening; between them the environment waits."""
         if self.structured:
-            repair = (STRICT_REPAIR_TIME,) if self.strict else ()
+            repair = (STRICT_REPAIR_TIME,) if self.matched_grid else ()
             return tuple(sorted((*PROPOSE_TIMES, *self.round_times, *repair, self.confirm_time)))
         return self.round_times
 

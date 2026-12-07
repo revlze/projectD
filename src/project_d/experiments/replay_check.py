@@ -21,6 +21,7 @@ from project_d.agents.runner import LLMEpisode, TurnRecord, run_llm_episode
 from project_d.environment.journal import journal_lines
 from project_d.environment.model import Comm, RunConfig, Variant, load_scenario
 from project_d.experiments.e6_dataset import E6_ROOT
+from project_d.experiments.e8_dataset import E8_ROOT
 from project_d.experiments.matrix import DATA_ROOT
 from project_d.experiments.storage import file_sha256, verified_historical_bytes
 
@@ -137,6 +138,10 @@ def _journal_difference(
             if field:
                 stored["detail"].pop(field, None)
                 regenerated["detail"].pop(field, None)
+                if episode.result.metadata.variant == Comm.HYBRID and field == "planning_seconds":
+                    for row in (stored, regenerated):
+                        if row["detail"].get("fallback_seconds") is not None:
+                            row["detail"]["fallback_seconds"] = 0
                 if json.dumps(stored, ensure_ascii=False) == json.dumps(
                     regenerated, ensure_ascii=False
                 ):
@@ -202,14 +207,17 @@ def main(argv: list[str] | None = None) -> int:
             llm_settings = manifest["runtime"].get("llm", {})
             commit = manifest["runtime"].get("git_commit") or ""
             legacy = commit.startswith(LEGACY_ATTRIBUTION_COMMITS)
-            data_root = args.data_root or (
-                E6_ROOT
-                if any(
-                    item["spec"]["series"] == "E6" and item["spec"]["profile"].startswith("test/")
-                    for item in identities.values()
-                )
-                else DATA_ROOT
+            test_series = {
+                item["spec"]["series"]
+                for item in identities.values()
+                if item["spec"]["profile"].startswith("test/")
+            }
+            default_root = (
+                E8_ROOT
+                if "E8" in test_series
+                else (E6_ROOT if test_series.intersection({"E6", "E7"}) else DATA_ROOT)
             )
+            data_root = args.data_root or default_root
             names = set(identities)
             for suffix in (".log.jsonl", ".llm.jsonl"):
                 names.update(path.name.removesuffix(suffix) for path in root.glob(f"*{suffix}"))

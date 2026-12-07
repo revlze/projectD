@@ -97,7 +97,7 @@ class AssessmentConfig:
                 parsed = Variant.parse(variant)
             except (ScenarioError, TypeError) as exc:
                 raise ConfigError(str(exc)) from exc
-            if parsed.strict or parsed.centralized:
+            if parsed.matched_grid or parsed.centralized:
                 raise ConfigError(f"unknown AgentBeats variant {variant!r}")
         if len(set(self.variants)) != len(self.variants):
             raise ConfigError("variants must be unique")

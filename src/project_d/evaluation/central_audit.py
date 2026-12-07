@@ -82,9 +82,13 @@ def audit_central_plan(
         return ["expected exactly one centralized planning record before execution"]
     row = rows[0]
     detail = row.detail
+    hybrid = variant.comm is Comm.HYBRID
+    fields = {"input", "attempts", "selected", "planning_seconds"}
+    if hybrid:
+        fields |= {"plan_source", "fallback_reason", "fallback_seconds"}
     if (
         row.result not in {"planned", "planning_failed"}
-        or set(detail) != {"input", "attempts", "selected", "planning_seconds"}
+        or set(detail) != fields
         or not _valid_seconds(detail["planning_seconds"])
         or any(
             field is not None
@@ -98,6 +102,18 @@ def audit_central_plan(
         selected = parse_selection(detail["selected"])
         if (failed and detail["selected"] is not None) or (not failed and selected is None):
             return ["planning status differs from the selected portfolio"]
+        fallback = hybrid and detail["plan_source"] == "priority"
+        if hybrid and (
+            failed
+            or detail["plan_source"] not in ("priority", "llm")
+            or detail["fallback_reason"] != ("planning_failed" if fallback else None)
+            or (
+                not _valid_seconds(detail["fallback_seconds"])
+                if fallback
+                else detail["fallback_seconds"] is not None
+            )
+        ):
+            return ["incorrect Hybrid fallback evidence"]
         attempts = detail["attempts"]
         if not isinstance(attempts, list):
             return ["invalid planning attempt inventory"]
@@ -105,7 +121,10 @@ def audit_central_plan(
             if attempts or failed or selected != allocate(public):
                 return ["priority allocation differs from its deterministic portfolio"]
         else:
-            if not 1 <= len(attempts) <= MAX_ATTEMPTS or (failed and len(attempts) != MAX_ATTEMPTS):
+            exhausted = failed or fallback
+            if not 1 <= len(attempts) <= MAX_ATTEMPTS or (
+                exhausted and len(attempts) != MAX_ATTEMPTS
+            ):
                 return ["incorrect centralized planning attempt count"]
             for index, attempt in enumerate(attempts):
                 if set(attempt) != {"items", "errors", "parse_error"}:
@@ -122,9 +141,11 @@ def audit_central_plan(
                     check_portfolio(public, items).errors
                 ):
                     return ["centralized planning errors differ from catalog validation"]
-                if not attempt["errors"] and (failed or index != len(attempts) - 1):
+                if not attempt["errors"] and (exhausted or index != len(attempts) - 1):
                     return ["centralized planning continued after an acceptable portfolio"]
-            if not failed and (
+            if fallback and selected != allocate(public):
+                return ["Hybrid fallback differs from its deterministic Priority portfolio"]
+            if not exhausted and (
                 attempts[-1]["errors"] or attempts[-1]["items"] != detail["selected"]
             ):
                 return ["selected portfolio differs from the accepted attempt"]

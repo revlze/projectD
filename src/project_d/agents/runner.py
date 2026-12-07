@@ -13,12 +13,11 @@ from project_d.agents.llm_client import ChatClient, LLMTransportError
 from project_d.agents.plan_text import render_plan
 from project_d.agents.prompts import (
     FREE_NEGOTIATION_NOTE,
-    PROMPT_VERSION,
-    STRICT_PROMPT_VERSION,
     build_protocol_prompt,
+    confirmation_blocked,
     prompt_sha256,
     protocol_note,
-    strict_can_confirm,
+    variant_prompt_version,
 )
 from project_d.agents.tools import parse_tool_call, render_result, tool_schemas
 from project_d.environment.actions import Action, InvalidCall
@@ -110,7 +109,8 @@ class LLMPolicy:
             observation.plan_view,
             self.other_agent,
             plan_text,
-            strict=self.mode.strict,
+            strict=self.mode.budget_gated,
+            matched_grid=self.mode.matched_grid,
             logical_time=observation.logical_time,
         )
         if phase == "free_negotiation" and observation.phase_started:
@@ -150,11 +150,8 @@ class LLMPolicy:
             }
         )
         tool_phase = phase
-        if (
-            self.mode.strict
-            and phase == "confirm"
-            and not strict_can_confirm(observation.plan_view)
-        ):
+        feedback = (observation.plan_view or {}).get("plan_feedback", {})
+        if phase == "confirm" and confirmation_blocked(self.mode, feedback.get("status")):
             tool_phase = "confirm_blocked"
         tools = tool_schemas(self.mode, tool_phase)
         request = deepcopy({"messages": self.messages, "tools": tools})
@@ -296,7 +293,7 @@ def run_llm_episode(
             for turn in turns
         ]
     prompts = {
-        "version": STRICT_PROMPT_VERSION if config.variant.strict else PROMPT_VERSION,
+        "version": variant_prompt_version(config.variant),
         "system_sha256": {
             agent: prompt_sha256(policy.system_prompt) for agent, policy in policies.items()
         },

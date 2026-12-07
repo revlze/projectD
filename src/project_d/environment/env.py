@@ -208,7 +208,7 @@ class Environment:
     @property
     def wake_times(self) -> tuple[int, ...]:
         wakes = self.variant.wake_times
-        if self.variant.strict and not self._repair_required:
+        if self.variant.matched_grid and not self._repair_required:
             return tuple(time for time in wakes if time != STRICT_REPAIR_TIME)
         return wakes
 
@@ -240,6 +240,8 @@ class Environment:
             protocol_version = "vbc-5-f"
         if self.variant.strict:
             protocol_version = "vbc-strict-1"
+        if self.variant.factorial:
+            protocol_version = "vbc-factorial-1"
         if self.variant.centralized:
             protocol_version = "central-plan-1"
         return EpisodeMetadata(
@@ -788,7 +790,7 @@ class Environment:
             return self._refuse(agent_id, "confirm_plan", ToolStatus.WRONG_PHASE)
         final = max(self._versions, default=None)
         expected = len(SNAPSHOT_TIMES) + bool(self._repair_required)
-        if self.variant.strict:
+        if self.variant.budget_gated:
             reason = None
             if plan_version != final or final != expected:
                 reason = "wrong_plan_version"
@@ -840,8 +842,10 @@ class Environment:
         feedback = self._compute_feedback(version)
         self._feedback[version] = feedback
         self._record("plan_feedback", ToolStatus.OK.value, detail=feedback)
-        if self.variant.strict and version == 2:
-            self._repair_required = feedback["status"] == "OVER_BUDGET"
+        if self.variant.matched_grid and version == 2:
+            self._repair_required = (
+                self.variant.allows_repair and feedback["status"] == "OVER_BUDGET"
+            )
             if self._repair_required:
                 self._queue.push(STRICT_SNAPSHOT_TIME, EventKind.PLAN_SNAPSHOT)
                 self._queue.push(STRICT_SNAPSHOT_TIME, EventKind.PLAN_FEEDBACK)

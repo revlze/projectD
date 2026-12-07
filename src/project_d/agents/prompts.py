@@ -21,6 +21,7 @@ from project_d.environment.model import (
 
 PROMPT_VERSION = "phases-6-vbc"
 STRICT_PROMPT_VERSION = "phases-vbc-strict-1"
+FACTORIAL_PROMPT_VERSION = "phases-vbc-factorial-1"
 
 STRICT_INSTRUCTION = (
     "Подтверждать можно только полную последнюю версию в пределах бюджета. "
@@ -29,6 +30,29 @@ STRICT_INSTRUCTION = (
     "Подтверди допустимую версию только если согласен её выполнять. Если соглашения нет, "
     "действуют обычные правила атомарного исполнения без ограничения по плану."
 )
+
+
+def variant_prompt_version(variant: Variant) -> str:
+    if variant.factorial:
+        return FACTORIAL_PROMPT_VERSION
+    return STRICT_PROMPT_VERSION if variant.strict else PROMPT_VERSION
+
+
+def _factorial_instruction(variant: Variant) -> str:
+    instruction = STRICT_INSTRUCTION
+    if not variant.budget_gated:
+        instruction = instruction.replace(
+            "Подтверждать можно только полную последнюю версию в пределах бюджета.",
+            "Можно подтвердить полную последнюю версию, в том числе сверх бюджета.",
+        ).replace("Подтверди допустимую версию", "Подтверди последнюю версию")
+    if not variant.allows_repair:
+        instruction = instruction.replace(
+            "Если полная версия 2 превышает бюджет, среда открывает один дополнительный пересмотр "
+            "и публикует версию 3.",
+            "После версии 2 дополнительного пересмотра нет.",
+        )
+    return instruction
+
 
 FREE_NEGOTIATION_NOTE = (
     f"Открыто окно свободных переговоров до t={FREE_NEGOTIATION_END} включительно. "
@@ -136,6 +160,8 @@ def build_protocol_prompt(
         lines.append(PLAN_INSTRUCTION)
         if variant.strict:
             lines.append(STRICT_INSTRUCTION)
+        elif variant.factorial:
+            lines.append(_factorial_instruction(variant))
         if variant.guard:
             lines.append(GUARD_RULE)
     elif variant.comm is Comm.F:
@@ -161,6 +187,7 @@ def protocol_note(
     plan_text: str | None = None,
     *,
     strict: bool = False,
+    matched_grid: bool = False,
     logical_time: int | None = None,
 ) -> str:
     """Per-turn context for slot protocols. It never states how many rounds remain.
@@ -183,7 +210,7 @@ def protocol_note(
             "Фаза предложения. Передай через propose_plan выбранные свои работы и варианты; "
             "альтернативы и пояснение по желанию. Без предложения твой план будет отсутствовать."
         )
-    elif phase == "propose" and strict:
+    elif phase == "propose" and (strict or matched_grid):
         version = plan_view["plan_version"]
         if logical_time == STRICT_REPAIR_TIME:
             parts.append(
@@ -230,6 +257,12 @@ def protocol_note(
 
 def strict_can_confirm(plan_view: dict[str, Any] | None) -> bool:
     return bool(plan_view and plan_view["plan_feedback"]["status"] == "WITHIN_BUDGET")
+
+
+def confirmation_blocked(variant: Variant, status: str | None) -> bool:
+    return variant.matched_grid and (
+        status in (None, "INCOMPLETE") or (variant.budget_gated and status != "WITHIN_BUDGET")
+    )
 
 
 def prompt_sha256(text: str) -> str:

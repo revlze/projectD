@@ -1,4 +1,4 @@
-"""E6-only metrics derived from audited journals and recorded model usage."""
+"""Supplementary metrics derived from audited journals and recorded model usage."""
 
 from __future__ import annotations
 
@@ -54,7 +54,15 @@ def e6_metrics(
     else:
         attempts = error_codes = []
     opens_at = min(metadata.submission_open_at.values())
+    hybrid_metrics = {}
+    if plan and metadata.variant == "Hybrid":
+        hybrid_metrics = {
+            "plan_source": plan.detail["plan_source"],
+            "fallback_reason": plan.detail["fallback_reason"],
+            "fallback_wall_seconds": plan.detail["fallback_seconds"],
+        }
     return {
+        **hybrid_metrics,
         "raw_fraction": metrics.raw_utility / metrics.optimal_utility
         if metrics.optimal_utility
         else None,
