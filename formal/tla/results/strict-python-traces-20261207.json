@@ -1,0 +1,1005 @@
+{
+  "schedule_cases": 72,
+  "traces": [
+    {
+      "case": "ordinary",
+      "budget": 12,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 12,
+            "requested_total": 10,
+            "overage": 0,
+            "agent_totals": {
+              "A": 4,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 12,
+            "requested_total": 10,
+            "overage": 0,
+            "agent_totals": {
+              "A": 4,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreed",
+          "detail": {
+            "plan_version": 2,
+            "confirmations": {
+              "A": 2,
+              "B": 2
+            },
+            "enforced": true,
+            "fallback": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "case": "repaired",
+      "budget": 12,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 12,
+            "requested_total": 15,
+            "overage": 3,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "OVER_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 12,
+            "requested_total": 15,
+            "overage": 3,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "OVER_BUDGET"
+          }
+        },
+        {
+          "time": 37,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 3,
+            "budget": 12,
+            "requested_total": 10,
+            "overage": 0,
+            "agent_totals": {
+              "A": 4,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 3
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 3
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreed",
+          "detail": {
+            "plan_version": 3,
+            "confirmations": {
+              "A": 3,
+              "B": 3
+            },
+            "enforced": true,
+            "fallback": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "plan_mismatch",
+          "detail": {
+            "plan_version": 3,
+            "off_plan": true
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 3,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "case": "over_budget",
+      "budget": 12,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 12,
+            "requested_total": 15,
+            "overage": 3,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "OVER_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 12,
+            "requested_total": 15,
+            "overage": 3,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "OVER_BUDGET"
+          }
+        },
+        {
+          "time": 37,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 3,
+            "budget": 12,
+            "requested_total": 15,
+            "overage": 3,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "OVER_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "invalid_plan",
+          "detail": {
+            "plan_version": 3,
+            "reason": "over_budget"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "invalid_plan",
+          "detail": {
+            "plan_version": 3,
+            "reason": "over_budget"
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreement_failed",
+          "detail": {
+            "plan_version": null,
+            "confirmations": {},
+            "enforced": false,
+            "fallback": true
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "insufficient_budget",
+          "detail": {}
+        },
+        {
+          "time": 45,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "case": "stale_confirmation",
+      "budget": 12,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 12,
+            "requested_total": 15,
+            "overage": 3,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "OVER_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 12,
+            "requested_total": 15,
+            "overage": 3,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "OVER_BUDGET"
+          }
+        },
+        {
+          "time": 37,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 3,
+            "budget": 12,
+            "requested_total": 10,
+            "overage": 0,
+            "agent_totals": {
+              "A": 4,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "invalid_plan",
+          "detail": {
+            "plan_version": 2,
+            "reason": "wrong_plan_version"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 3
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreement_failed",
+          "detail": {
+            "plan_version": null,
+            "confirmations": {
+              "B": 3
+            },
+            "enforced": false,
+            "fallback": true
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "insufficient_budget",
+          "detail": {}
+        },
+        {
+          "time": 45,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "case": "missing_dependency",
+      "budget": 12,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 12,
+            "requested_total": 8,
+            "overage": 0,
+            "agent_totals": {
+              "A": 2,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [
+              {
+                "agent_id": "A",
+                "job_id": "report"
+              }
+            ],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 12,
+            "requested_total": 8,
+            "overage": 0,
+            "agent_totals": {
+              "A": 2,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [
+              {
+                "agent_id": "A",
+                "job_id": "report"
+              }
+            ],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreed",
+          "detail": {
+            "plan_version": 2,
+            "confirmations": {
+              "A": 2,
+              "B": 2
+            },
+            "enforced": true,
+            "fallback": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "prerequisite_not_completed",
+          "detail": {
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "case": "infeasible_schedule",
+      "budget": 16,
+      "horizon": 46,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 16,
+            "requested_total": 15,
+            "overage": 0,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 16,
+            "requested_total": 15,
+            "overage": 0,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreed",
+          "detail": {
+            "plan_version": 2,
+            "confirmations": {
+              "A": 2,
+              "B": 2
+            },
+            "enforced": true,
+            "fallback": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        },
+        {
+          "time": 45,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        },
+        {
+          "time": 45,
+          "event": "submit",
+          "status": "too_late",
+          "detail": {
+            "plan_version": 2,
+            "off_plan": false
+          }
+        }
+      ]
+    },
+    {
+      "case": "feasible_schedule",
+      "budget": 16,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 16,
+            "requested_total": 15,
+            "overage": 0,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 16,
+            "requested_total": 15,
+            "overage": 0,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreed",
+          "detail": {
+            "plan_version": 2,
+            "confirmations": {
+              "A": 2,
+              "B": 2
+            },
+            "enforced": true,
+            "fallback": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        },
+        {
+          "time": 45,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        },
+        {
+          "time": 45,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 47,
+            "plan_version": 2,
+            "off_plan": false
+          }
+        },
+        {
+          "time": 49,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "case": "one_sided",
+      "budget": 16,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 16,
+            "requested_total": 15,
+            "overage": 0,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 16,
+            "requested_total": 15,
+            "overage": 0,
+            "agent_totals": {
+              "A": 9,
+              "B": 6
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [],
+            "status": "WITHIN_BUDGET"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreement_failed",
+          "detail": {
+            "plan_version": null,
+            "confirmations": {
+              "B": 2
+            },
+            "enforced": false,
+            "fallback": true
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42
+          }
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        },
+        {
+          "time": 45,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "case": "incomplete",
+      "budget": 12,
+      "horizon": 49,
+      "events": [
+        {
+          "time": 7,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 1,
+            "budget": 12,
+            "requested_total": 4,
+            "overage": 0,
+            "agent_totals": {
+              "A": 4
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [
+              "B"
+            ],
+            "status": "INCOMPLETE"
+          }
+        },
+        {
+          "time": 35,
+          "event": "plan_feedback",
+          "status": "ok",
+          "detail": {
+            "plan_version": 2,
+            "budget": 12,
+            "requested_total": 4,
+            "overage": 0,
+            "agent_totals": {
+              "A": 4
+            },
+            "disclosed_savings": [],
+            "unmet_requires": [],
+            "missing_plans": [
+              "B"
+            ],
+            "status": "INCOMPLETE"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "invalid_plan",
+          "detail": {
+            "plan_version": 2,
+            "reason": "incomplete_plan"
+          }
+        },
+        {
+          "time": 38,
+          "event": "confirm_plan",
+          "status": "invalid_plan",
+          "detail": {
+            "plan_version": 2,
+            "reason": "incomplete_plan"
+          }
+        },
+        {
+          "time": 40,
+          "event": "agreement",
+          "status": "agreement_failed",
+          "detail": {
+            "plan_version": null,
+            "confirmations": {},
+            "enforced": false,
+            "fallback": true
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42
+          }
+        },
+        {
+          "time": 40,
+          "event": "submit",
+          "status": "accepted",
+          "detail": {
+            "commit_at": 42
+          }
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        },
+        {
+          "time": 44,
+          "event": "complete",
+          "status": "ok",
+          "detail": {}
+        }
+      ]
+    }
+  ]
+}
