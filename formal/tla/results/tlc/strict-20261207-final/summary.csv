@@ -1,0 +1,10 @@
+config,expected_violation,observed_violation,exit_code,distinct_states,depth,complete,passed
+StrictProtocol_Agreement,NoAgreement,NoAgreement,12,77,8,False,True
+StrictProtocol_FeasibleSchedule,,,0,1053,17,True,True
+StrictProtocol_IncompleteFallback,NoMissingFallback,NoMissingFallback,12,78,8,False,True
+StrictProtocol_InfeasibleSchedule,SchedulableAgreement,SchedulableAgreement,12,62,8,False,True
+StrictProtocol_MissingDependency,ClosedAgreement,ClosedAgreement,12,77,8,False,True
+StrictProtocol_OneSidedFallback,NoOneSidedFallback,NoOneSidedFallback,12,60,8,False,True
+StrictProtocol_OverBudgetFallback,NoOverBudgetFallback,NoOverBudgetFallback,12,70,9,False,True
+StrictProtocol_RepairAgreement,NoRepairedAgreement,NoRepairedAgreement,12,85,9,False,True
+StrictProtocol_Safe,,,0,1111,18,True,True

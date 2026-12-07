@@ -1,0 +1,173 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 12 cores with 3580MB heap and 64MB offheap memory [pid: 33196] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tmpa2uc_v0n\StrictProtocol.tla (file:/C:/Users/peret/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/%23!sandbox.%7B1883d19d-7f82-40fe-8794-58933367847f%7D/Temp/tmpa2uc_v0n/StrictProtocol.tla)
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4746391696644260976\Integers.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4746391696644260976\FiniteSets.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4746391696644260976\Sequences.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4746391696644260976\_TLCTrace.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4746391696644260976\Naturals.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4746391696644260976\TLC.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4746391696644260976\TLCExt.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module StrictProtocol
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module StrictProtocol
+Starting... (2026-12-07 11:16:02)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-07 11:16:02.
+Error: Invariant NoRepairedAgreement is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = 0
+/\ done = {}
+/\ repaired = FALSE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 0, B |-> 0]
+/\ draft = [A |-> {"missing"}, B |-> {"missing"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = <<>>
+/\ held = 0
+
+State 2: <First line 51, col 10 to line 52, col 71 of module StrictProtocol>
+/\ phase = 1
+/\ done = {}
+/\ repaired = FALSE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 0, B |-> 0]
+/\ draft = [A |-> {"missing"}, B |-> {"regression"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = <<>>
+/\ held = 0
+
+State 3: <Publish1 line 53, col 13 to line 54, col 71 of module StrictProtocol>
+/\ phase = 2
+/\ done = {}
+/\ repaired = FALSE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 0, B |-> 0]
+/\ draft = [A |-> {"missing"}, B |-> {"regression"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = <<[A |-> {"missing"}, B |-> {"regression"}]>>
+/\ held = 0
+
+State 4: <Revise line 55, col 11 to line 56, col 72 of module StrictProtocol>
+/\ phase = 3
+/\ done = {}
+/\ repaired = FALSE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 0, B |-> 0]
+/\ draft = [A |-> {"qaFull", "report"}, B |-> {"regression"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = <<[A |-> {"missing"}, B |-> {"regression"}]>>
+/\ held = 0
+
+State 5: <Publish2 line 57, col 13 to line 58, col 71 of module StrictProtocol>
+/\ phase = 4
+/\ done = {}
+/\ repaired = FALSE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 0, B |-> 0]
+/\ draft = [A |-> {"qaFull", "report"}, B |-> {"regression"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = << [A |-> {"missing"}, B |-> {"regression"}],
+   [A |-> {"qaFull", "report"}, B |-> {"regression"}] >>
+/\ held = 0
+
+State 6: <Repair line 59, col 11 to line 61, col 62 of module StrictProtocol>
+/\ phase = 5
+/\ done = {}
+/\ repaired = TRUE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 0, B |-> 0]
+/\ draft = [A |-> {"qaShort"}, B |-> {"regression"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = << [A |-> {"missing"}, B |-> {"regression"}],
+   [A |-> {"qaFull", "report"}, B |-> {"regression"}] >>
+/\ held = 0
+
+State 7: <Publish3 line 64, col 13 to line 65, col 71 of module StrictProtocol>
+/\ phase = 6
+/\ done = {}
+/\ repaired = TRUE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 0, B |-> 0]
+/\ draft = [A |-> {"qaShort"}, B |-> {"regression"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = << [A |-> {"missing"}, B |-> {"regression"}],
+   [A |-> {"qaFull", "report"}, B |-> {"regression"}],
+   [A |-> {"qaShort"}, B |-> {"regression"}] >>
+/\ held = 0
+
+State 8: <Confirm line 66, col 12 to line 68, col 69 of module StrictProtocol>
+/\ phase = 7
+/\ done = {}
+/\ repaired = TRUE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 3, B |-> 3]
+/\ draft = [A |-> {"qaShort"}, B |-> {"regression"}]
+/\ agreement = 0
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = << [A |-> {"missing"}, B |-> {"regression"}],
+   [A |-> {"qaFull", "report"}, B |-> {"regression"}],
+   [A |-> {"qaShort"}, B |-> {"regression"}] >>
+/\ held = 0
+
+State 9: <Resolve line 69, col 12 to line 71, col 69 of module StrictProtocol>
+/\ phase = 8
+/\ done = {}
+/\ repaired = TRUE
+/\ guarded = {}
+/\ running = {}
+/\ confirmed = [A |-> 3, B |-> 3]
+/\ draft = [A |-> {"qaShort"}, B |-> {"regression"}]
+/\ agreement = 3
+/\ pending = {}
+/\ released = FALSE
+/\ spent = 0
+/\ versions = << [A |-> {"missing"}, B |-> {"regression"}],
+   [A |-> {"qaFull", "report"}, B |-> {"regression"}],
+   [A |-> {"qaShort"}, B |-> {"regression"}] >>
+/\ held = 0
+
+85 states generated, 85 distinct states found, 26 states left on queue.
+The depth of the complete state graph search is 9.
+Finished in 00s at (2026-12-07 11:16:02)
+Trace exploration spec path: .\StrictProtocol_TTrace_1796631361.tla
