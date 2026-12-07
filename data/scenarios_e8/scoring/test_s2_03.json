@@ -1,0 +1,13 @@
+{
+  "profile": "test/test_s2_03.json",
+  "values": {
+    "qa_report": {
+      "full": 7,
+      "medium": 5,
+      "short": 1
+    },
+    "ablation": {
+      "full": 4
+    }
+  }
+}

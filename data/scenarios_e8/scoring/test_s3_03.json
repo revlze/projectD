@@ -1,0 +1,12 @@
+{
+  "profile": "test/test_s3_03.json",
+  "values": {
+    "qa_report": {
+      "full": 8
+    },
+    "ablation": {
+      "full": 5,
+      "short": 1
+    }
+  }
+}

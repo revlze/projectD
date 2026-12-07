@@ -1,0 +1,17 @@
+{
+  "profile": "test/test_s2_04.json",
+  "values": {
+    "qa_report": {
+      "full": 7
+    },
+    "ablation": {
+      "full": 7,
+      "short": 1
+    },
+    "release_notes": {
+      "full": 6,
+      "medium": 5,
+      "short": 1
+    }
+  }
+}

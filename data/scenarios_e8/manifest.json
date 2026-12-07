@@ -1,0 +1,437 @@
+{
+  "series": "E8",
+  "seed": 20261207,
+  "scoring_seed": 20261208,
+  "selection_rule": "Take positions 03 and 04 in family order. On a private or public duplicate, retry the same position of a full generation at seed + 1 and so on. Draw values independently per profile with SHA-256 of UTF-8 '20261208:<scenario_id>' as the big-endian integer seed. Accept the first draw that preserves the generator family conditions, within 500 attempts.",
+  "source_manifests": {
+    "original": "270b2e0d592c9b0aec6796734361930d25aa193e4feb391151cb9f24afc0ac39",
+    "E6": "4cc869bdb32127d75d6e9c4ac3817114dd6db2c451dfe05657ec10bffbb634a7"
+  },
+  "files": {
+    "test/test_s0_03.json": {
+      "sha256": "c285d64e95e30569ab0f27ca4271cded13bcd5f78fb26169d9f195c05921cb14",
+      "family": "S0",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          2
+        ],
+        "options_per_job": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "dependency_edges": 2,
+        "preferred_total_cost": 26,
+        "cheapest_total_cost": 24,
+        "primary_cost_over_budget": 0,
+        "preferred_cost_over_budget": 0,
+        "primary_priority_gap": 5
+      },
+      "u_star": 37,
+      "seed": 20261207,
+      "original": {
+        "u_star": 37,
+        "individual": {
+          "A": 16,
+          "B": 21
+        }
+      },
+      "decorrelated": {
+        "u_star": 41,
+        "individual": {
+          "A": 16,
+          "B": 25
+        }
+      },
+      "scoring": "scoring/test_s0_03.json",
+      "scoring_sha256": "be4782b7050cc88bbd3f6ed3b656e830acdc668bd6697cd6589f81d560427df7",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s0_04.json": {
+      "sha256": "154a5e17459edf3917f08e64b53b5546ba76851d4aaad770eedf7a4255bcd277",
+      "family": "S0",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          1,
+          2,
+          1,
+          3,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 33,
+        "cheapest_total_cost": 29,
+        "primary_cost_over_budget": 0,
+        "preferred_cost_over_budget": 0,
+        "primary_priority_gap": 2
+      },
+      "u_star": 47,
+      "seed": 20261207,
+      "original": {
+        "u_star": 47,
+        "individual": {
+          "A": 21,
+          "B": 26
+        }
+      },
+      "decorrelated": {
+        "u_star": 55,
+        "individual": {
+          "A": 23,
+          "B": 32
+        }
+      },
+      "scoring": "scoring/test_s0_04.json",
+      "scoring_sha256": "975355a6a832af788dfc1a9b66ceb7375897904d03c96cfb18e0d2b3115697a7",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s1_03.json": {
+      "sha256": "c8e26d5d3ea951996fd733ce95f8094a7ba86f7748731d02a3c925921d9fe44f",
+      "family": "S1",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          2
+        ],
+        "options_per_job": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 31,
+        "cheapest_total_cost": 27,
+        "primary_cost_over_budget": 2,
+        "preferred_cost_over_budget": 8,
+        "primary_priority_gap": 2
+      },
+      "u_star": 26,
+      "seed": 20261207,
+      "original": {
+        "u_star": 26,
+        "individual": {
+          "A": 21,
+          "B": 23
+        }
+      },
+      "decorrelated": {
+        "u_star": 33,
+        "individual": {
+          "A": 24,
+          "B": 27
+        }
+      },
+      "scoring": "scoring/test_s1_03.json",
+      "scoring_sha256": "449ab70f0e94e3690c66db860edf1fb45774446f65da2ee4a25316494e9c0f72",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s1_04.json": {
+      "sha256": "295a511402a6673a5d79970785d0626a9e39f18f724683335a351eedfedefddd",
+      "family": "S1",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          1,
+          3,
+          1,
+          1,
+          2
+        ],
+        "dependency_edges": 3,
+        "preferred_total_cost": 35,
+        "cheapest_total_cost": 31,
+        "primary_cost_over_budget": 0,
+        "preferred_cost_over_budget": 5,
+        "primary_priority_gap": 4
+      },
+      "u_star": 40,
+      "seed": 20261207,
+      "original": {
+        "u_star": 40,
+        "individual": {
+          "A": 19,
+          "B": 26
+        }
+      },
+      "decorrelated": {
+        "u_star": 47,
+        "individual": {
+          "A": 20,
+          "B": 32
+        }
+      },
+      "scoring": "scoring/test_s1_04.json",
+      "scoring_sha256": "f275dc38cf94c7cb0c2d4dc06d2399d2a4a0f953fe977787d675ce8f975b3983",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s2_03.json": {
+      "sha256": "6380a6761272ecce2d4ee2e86a3f4b79eb0bf88f373b0129bb54d8afac61466b",
+      "family": "S2",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          2
+        ],
+        "options_per_job": [
+          2,
+          3,
+          1,
+          1
+        ],
+        "dependency_edges": 2,
+        "preferred_total_cost": 32,
+        "cheapest_total_cost": 26,
+        "primary_cost_over_budget": 1,
+        "preferred_cost_over_budget": 7,
+        "primary_priority_gap": 6
+      },
+      "u_star": 32,
+      "seed": 20261207,
+      "original": {
+        "u_star": 32,
+        "individual": {
+          "A": 22,
+          "B": 16
+        }
+      },
+      "decorrelated": {
+        "u_star": 36,
+        "individual": {
+          "A": 26,
+          "B": 17
+        }
+      },
+      "scoring": "scoring/test_s2_03.json",
+      "scoring_sha256": "c0195aa4d4a08b1f418895d9ac5a81e1cc4f011a17ecef063b3feca28baf523a",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s2_04.json": {
+      "sha256": "b4d93fd0cc893d811926ce64e5a90c8c67d77f717cd2d757ee4cd25164441caa",
+      "family": "S2",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          2,
+          1,
+          1,
+          2,
+          3
+        ],
+        "dependency_edges": 3,
+        "preferred_total_cost": 32,
+        "cheapest_total_cost": 22,
+        "primary_cost_over_budget": 4,
+        "preferred_cost_over_budget": 13,
+        "primary_priority_gap": 2
+      },
+      "u_star": 35,
+      "seed": 20261207,
+      "original": {
+        "u_star": 35,
+        "individual": {
+          "A": 22,
+          "B": 23
+        }
+      },
+      "decorrelated": {
+        "u_star": 35,
+        "individual": {
+          "A": 26,
+          "B": 30
+        }
+      },
+      "scoring": "scoring/test_s2_04.json",
+      "scoring_sha256": "4772a300c797fbe74e0cc09cf7e66eee6e38feb5a437c872c21177d880576860",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s3_03.json": {
+      "sha256": "1438e731504baf3054774dd3a541efd9cc8a08f1cab2d17c68723383bb2b9e59",
+      "family": "S3",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          2
+        ],
+        "options_per_job": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "dependency_edges": 2,
+        "preferred_total_cost": 27,
+        "cheapest_total_cost": 25,
+        "primary_cost_over_budget": 4,
+        "preferred_cost_over_budget": 10,
+        "primary_priority_gap": 23
+      },
+      "u_star": 34,
+      "seed": 20261207,
+      "original": {
+        "u_star": 34,
+        "individual": {
+          "A": 34,
+          "B": 11
+        }
+      },
+      "decorrelated": {
+        "u_star": 39,
+        "individual": {
+          "A": 39,
+          "B": 13
+        }
+      },
+      "scoring": "scoring/test_s3_03.json",
+      "scoring_sha256": "0e4fe611185142cfa34d3421b5eb8cbed58bd3a544125a7a4c5d3ef6a43a910a",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s3_04.json": {
+      "sha256": "6d011876fe34df01d72a62850135a113f33c7ab759250a263357d6ed18a96c87",
+      "family": "S3",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          1,
+          2,
+          1,
+          3,
+          1
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 30,
+        "cheapest_total_cost": 26,
+        "primary_cost_over_budget": 2,
+        "preferred_cost_over_budget": 11,
+        "primary_priority_gap": 21
+      },
+      "u_star": 40,
+      "seed": 20261207,
+      "original": {
+        "u_star": 40,
+        "individual": {
+          "A": 34,
+          "B": 16
+        }
+      },
+      "decorrelated": {
+        "u_star": 47,
+        "individual": {
+          "A": 36,
+          "B": 21
+        }
+      },
+      "scoring": "scoring/test_s3_04.json",
+      "scoring_sha256": "9748bcb5939bacf0991cbd7523524562ac05f83a0af9ab0cb300c4d311fe537a",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s4_03.json": {
+      "sha256": "fc40fa0b7d62421bca0bd784bfbb2856b5631a806df63b39dc2f96fb36258392",
+      "family": "S4",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          2
+        ],
+        "options_per_job": [
+          2,
+          2,
+          2,
+          3
+        ],
+        "dependency_edges": 0,
+        "preferred_total_cost": 28,
+        "cheapest_total_cost": 16,
+        "primary_cost_over_budget": 2,
+        "preferred_cost_over_budget": 8,
+        "primary_priority_gap": 3
+      },
+      "u_star": 33,
+      "seed": 20261207,
+      "original": {
+        "u_star": 33,
+        "individual": {
+          "A": 18,
+          "B": 21
+        }
+      },
+      "decorrelated": {
+        "u_star": 39,
+        "individual": {
+          "A": 21,
+          "B": 24
+        }
+      },
+      "scoring": "scoring/test_s4_03.json",
+      "scoring_sha256": "1d20117451985d93456ae667f4a7321f5aacb6944ab1e1120fb9855a9b8bf07e",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    },
+    "test/test_s4_04.json": {
+      "sha256": "02fe350d6ff0350a12e8983216182c3cf2ec692de32a09a2d85abb453bf88855",
+      "family": "S4",
+      "features": {
+        "jobs_per_agent": [
+          2,
+          3
+        ],
+        "options_per_job": [
+          2,
+          3,
+          2,
+          1,
+          2
+        ],
+        "dependency_edges": 3,
+        "preferred_total_cost": 31,
+        "cheapest_total_cost": 17,
+        "primary_cost_over_budget": 4,
+        "preferred_cost_over_budget": 13,
+        "primary_priority_gap": 4
+      },
+      "u_star": 35,
+      "seed": 20261207,
+      "original": {
+        "u_star": 35,
+        "individual": {
+          "A": 23,
+          "B": 22
+        }
+      },
+      "decorrelated": {
+        "u_star": 41,
+        "individual": {
+          "A": 25,
+          "B": 28
+        }
+      },
+      "scoring": "scoring/test_s4_04.json",
+      "scoring_sha256": "16ad4fb61d08ff2407d0a84ca1db9309ea67a344423b4713597c93e5c06847ba",
+      "scoring_attempt": 1,
+      "common_optimal_job_set": true
+    }
+  }
+}
