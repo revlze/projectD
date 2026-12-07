@@ -2,7 +2,7 @@
 
 Research project on coordinating LLM agents that compete for a shared, limited resource. The goal is to study how coordination mechanisms (reservation, locking, negotiation, etc.) behave under concurrency, reproduce race conditions in a controlled simulator, and check the key safety properties with a formal TLA+ model.
 
-The research design and target contracts are in [docs/protocol.md](docs/protocol.md), [docs/system_spec.md](docs/system_spec.md), and [docs/experiments.md](docs/experiments.md). E0-E6 are complete. E7 and E8 are prepared for independent review and a hosted run.
+The research design and target contracts are in [docs/protocol.md](docs/protocol.md), [docs/system_spec.md](docs/system_spec.md), and [docs/experiments.md](docs/experiments.md). E0-E8 are complete; the experimental part is finished.
 
 ## Structure
 
@@ -24,6 +24,9 @@ project-d/
 ├── results/
 │   ├── e1/              preserved diagnostic dev logs (code fc44bab in master)
 │   ├── e6-c9ef1c17/     E6 run, replay and analysis
+│   ├── e7-364b416b/     E7 factorial ablation run, replay and analysis
+│   ├── e8-364b416b/     E8 Hybrid and scoring-sensitivity run, replay and analysis
+│   ├── e7-e8-dev-364b416b/ E7/E8 dev preflight
 │   └── fairness-e1-e5/  fairness metrics recalculated from saved journals
 └── outputs/            run outputs (ignored by git)
 ```
@@ -77,13 +80,16 @@ The research entrypoint is `project_d.experiments.matrix`. Test series require `
 | `results/e5-dev-6a5b6f70` | E5-dev, 40 diagnostic episodes of A/VBC-F on `dev` |
 | `results/e5-6a5b6f70` | E5, post-hoc exploratory: A/VBC-F on `test`, 112 episodes, compared with E2 on the same keys |
 | [`results/e6-c9ef1c17`](results/e6-c9ef1c17/README.md) | E6 on 10 independent profiles, 280 episodes (240 LLM, 40 offline), replay and analysis |
+| [`results/e7-364b416b`](results/e7-364b416b/README.md) | E7 factorial ablation of the confirmation gate and extra revision on the E6 profiles, 160 episodes, replay and analysis |
+| [`results/e8-364b416b`](results/e8-364b416b/README.md) | E8 on 10 new profiles, 280 episodes (240 LLM, 40 offline) scored with two utility functions, replay and analysis |
+| [`results/e7-e8-dev-364b416b`](results/e7-e8-dev-364b416b/README.md) | E7/E8 preflight, 8 dev episodes |
 | [`results/fairness-e1-e5`](results/fairness-e1-e5) | Individual utility, fairness and plan feasibility recalculated for E1-E5 |
 
 Each run is documented with its configuration and outcome. The fairness tables are derived from the archived E1-E5 runs.
 
 [Formal validation](formal/tla/validation.md) is complete. TLC checked two pilot models and nine configurations of the extended U/A/G model, including `U/VBC`. The checks produced four expected counterexamples and seven successful exhaustive searches. Twelve Python control traces include replays of the key transitions of all three extended counterexamples. The verification covers enforcement while G is active, the conditions for releasing G, the fact that it stays released, and budget safety during fallback under A. These results apply to the checked finite abstraction and selected Python traces.
 
-The external AgentBeats submission is complete (see below). Negotiation annotation, human verification and reconciliation are complete. The remaining milestones include the E7-E8 hosted runs, research reports, course submission and individual defense.
+The external AgentBeats submission is complete (see below). Negotiation annotation, human verification and reconciliation are complete. The E7 and E8 runs are complete. The remaining milestones include research reports, course submission and individual defense.
 
 ## External evaluation (AgentBeats)
 
@@ -141,7 +147,7 @@ uv run python -m project_d.evaluation.fairness_analysis --include-e1 --out outpu
 
 ## Supplementary experiments E7 and E8
 
-[E7](docs/e7.md) isolates the confirmation gate and extra revision on the E6 profiles. [E8](docs/e8.md) compares Hybrid and six other methods on new profiles with two scoring functions. See the [budget proof](formal/tla/proof.md), [Strict model checks](formal/tla/validation.md#6-strict) and [VPS commands](scripts/vps/README.md#e7-and-e8).
+[E7](docs/e7.md) isolates the confirmation gate and extra revision on the E6 profiles. [E8](docs/e8.md) compares Hybrid and six other methods on new profiles with two scoring functions. Saved results: [E7](results/e7-364b416b/README.md), [E8](results/e8-364b416b/README.md). See the [budget proof](formal/tla/proof.md), [Strict model checks](formal/tla/validation.md#6-strict) and [VPS commands](scripts/vps/README.md#e7-and-e8).
 
 ## Qualitative negotiation analysis
 
