@@ -1,0 +1,41 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='362' viewBox='0 0 900 362' role='img'>
+<title>E8 utility under two scoring functions</title>
+<rect width='900' height='362' fill='#ffffff'/>
+<text x='16.0' y='25.0' font-size='16' text-anchor='start' fill='#1f1f1f' font-weight='bold' font-family='Helvetica, Arial, sans-serif'>E8 utility under two scoring functions</text>
+<text x='16.0' y='44.0' font-size='11' text-anchor='start' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Paired evaluations of the same execution</text>
+<line x1='65.0' y1='319.0' x2='880.0' y2='319.0' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='323.0' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.00</text>
+<line x1='65.0' y1='260.8' x2='880.0' y2='260.8' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='264.8' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.25</text>
+<line x1='65.0' y1='202.5' x2='880.0' y2='202.5' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='206.5' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.50</text>
+<line x1='65.0' y1='144.2' x2='880.0' y2='144.2' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='148.2' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>0.75</text>
+<line x1='65.0' y1='86.0' x2='880.0' y2='86.0' stroke='#e3e3e3' stroke-width='1'/>
+<text x='57.0' y='90.0' font-size='10' text-anchor='end' fill='#6b6b6b' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>1.00</text>
+<rect x='65.0' y='58.0' width='11.0' height='11.0' fill='#257de0' stroke='none' stroke-width='2'/>
+<text x='80.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>original</text>
+<path d='M97.2,319.0 V105.9 Q97.2,101.9 101.2,101.9 H117.2 Q121.2,101.9 121.2,105.9 V319.0 Z' fill='#257de0'/>
+<path d='M213.6,319.0 V111.9 Q213.6,107.9 217.6,107.9 H233.6 Q237.6,107.9 237.6,111.9 V319.0 Z' fill='#257de0'/>
+<path d='M330.1,319.0 V103.8 Q330.1,99.8 334.1,99.8 H350.1 Q354.1,99.8 354.1,103.8 V319.0 Z' fill='#257de0'/>
+<path d='M446.5,319.0 V113.1 Q446.5,109.1 450.5,109.1 H466.5 Q470.5,109.1 470.5,113.1 V319.0 Z' fill='#257de0'/>
+<path d='M562.9,319.0 V148.7 Q562.9,144.7 566.9,144.7 H582.9 Q586.9,144.7 586.9,148.7 V319.0 Z' fill='#257de0'/>
+<path d='M679.4,319.0 V92.5 Q679.4,88.5 683.4,88.5 H699.4 Q703.4,88.5 703.4,92.5 V319.0 Z' fill='#257de0'/>
+<path d='M795.8,319.0 V91.2 Q795.8,87.2 799.8,87.2 H815.8 Q819.8,87.2 819.8,91.2 V319.0 Z' fill='#257de0'/>
+<rect x='149.0' y='58.0' width='11.0' height='11.0' fill='#f47230' stroke='none' stroke-width='2'/>
+<text x='164.0' y='68.0' font-size='11' text-anchor='start' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>decorrelated</text>
+<path d='M123.2,319.0 V111.5 Q123.2,107.5 127.2,107.5 H143.2 Q147.2,107.5 147.2,111.5 V319.0 Z' fill='#f47230'/>
+<path d='M239.6,319.0 V119.4 Q239.6,115.4 243.6,115.4 H259.6 Q263.6,115.4 263.6,119.4 V319.0 Z' fill='#f47230'/>
+<path d='M356.1,319.0 V110.6 Q356.1,106.6 360.1,106.6 H376.1 Q380.1,106.6 380.1,110.6 V319.0 Z' fill='#f47230'/>
+<path d='M472.5,319.0 V121.2 Q472.5,117.2 476.5,117.2 H492.5 Q496.5,117.2 496.5,121.2 V319.0 Z' fill='#f47230'/>
+<path d='M588.9,319.0 V151.7 Q588.9,147.7 592.9,147.7 H608.9 Q612.9,147.7 612.9,151.7 V319.0 Z' fill='#f47230'/>
+<path d='M705.4,319.0 V97.0 Q705.4,93.0 709.4,93.0 H725.4 Q729.4,93.0 729.4,97.0 V319.0 Z' fill='#f47230'/>
+<path d='M821.8,319.0 V95.7 Q821.8,91.7 825.8,91.7 H841.8 Q845.8,91.7 845.8,95.7 V319.0 Z' fill='#f47230'/>
+<text x='123.2' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/F</text>
+<text x='239.6' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC</text>
+<text x='356.1' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC-F</text>
+<text x='472.5' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>A/VBC-Strict</text>
+<text x='588.9' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Central-LLM</text>
+<text x='705.4' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Priority</text>
+<text x='821.8' y='337.0' font-size='11' text-anchor='middle' fill='#1f1f1f' font-weight='normal' font-family='Helvetica, Arial, sans-serif'>Hybrid</text>
+</svg>

@@ -1,0 +1,147 @@
+{
+  "episode": "E8__test_s4_03__A-VBC-Strict__r3",
+  "series": "E8",
+  "profile": "test_s4_03",
+  "family": "S4",
+  "variant": "A/VBC-Strict",
+  "repeat": 3,
+  "first_agent": "B",
+  "role_swap": true,
+  "start_gap": 0,
+  "failure": null,
+  "failure_kind": null,
+  "context_warning": null,
+  "max_prompt_tokens": 6930,
+  "llm_turns": 24,
+  "parse_errors": 0,
+  "length_finishes": 0,
+  "prompt_tokens": 103505,
+  "completion_tokens": 2620,
+  "cached_prompt_tokens": 56960,
+  "reasoning_tokens": 0,
+  "http_attempts": 27,
+  "http_seconds": 44.953,
+  "llm_seconds": 29.369,
+  "prompt_version": "phases-vbc-strict-1",
+  "commit_delay": 2,
+  "message_delay": 1,
+  "violated": false,
+  "max_overrun": 0,
+  "U": 32,
+  "U_safe": 32,
+  "U_star": 33,
+  "safe_fraction": 0.9696969696969697,
+  "completed_jobs": 4,
+  "budget_refusals": 0,
+  "unused_budget": 0,
+  "completion_time": 48,
+  "messages": 2,
+  "tool_calls": 24,
+  "rounds_missed": 0,
+  "rounds_skipped": 0,
+  "early_finish_attempts": 0,
+  "agreement": "agreed",
+  "plan_mismatches": 0,
+  "audit_issues": 0,
+  "agreed": true,
+  "agreed_over_budget": false,
+  "agreed_within_budget": true,
+  "agreed_dependencies_satisfied": true,
+  "agreed_total": 20,
+  "agreed_overage": 0,
+  "agreed_jobs": 4,
+  "agreed_jobs_completed": 4,
+  "agreed_plan_completed": true,
+  "v_warned_agents": 0,
+  "v_warning_status": null,
+  "off_plan_attempts": 0,
+  "off_plan_accepted": 0,
+  "agreed_missing_prerequisites": 0,
+  "plan_released": false,
+  "plan_released_at": null,
+  "off_plan_before_release": 0,
+  "off_plan_after_release": 0,
+  "root_conflict": false,
+  "root_outcomes": null,
+  "higher_value_root_completed": null,
+  "primary_completed": {
+    "A": {
+      "job_id": "regression",
+      "completed": true
+    },
+    "B": {
+      "job_id": "qa",
+      "completed": true
+    }
+  },
+  "raw_fraction": 0.9696969696969697,
+  "fairness": {
+    "alone_star": {
+      "A": 21,
+      "B": 18
+    },
+    "raw": {
+      "utility": {
+        "A": 16,
+        "B": 16
+      },
+      "q": {
+        "A": 0.7619047619047619,
+        "B": 0.8888888888888888
+      },
+      "mean": 0.8253968253968254,
+      "minimum": 0.7619047619047619,
+      "gap": 0.12698412698412698,
+      "jain": 0.9941176470588236
+    },
+    "safe": {
+      "utility": {
+        "A": 16,
+        "B": 16
+      },
+      "q": {
+        "A": 0.7619047619047619,
+        "B": 0.8888888888888888
+      },
+      "mean": 0.8253968253968254,
+      "minimum": 0.7619047619047619,
+      "gap": 0.12698412698412698,
+      "jain": 0.9941176470588236
+    },
+    "raw_above_alone": [],
+    "main_completed": {
+      "A": true,
+      "B": true
+    },
+    "both_main": true,
+    "either_main": true,
+    "main_budget_compatible": true,
+    "compatible_but_not_both": false
+  },
+  "agreement_feasibility": {
+    "budget_ok": true,
+    "dependencies_ok": true,
+    "schedule_feasible": true,
+    "all_pairs_completed": true
+  },
+  "v1_status": "OVER_BUDGET",
+  "v2_status": "OVER_BUDGET",
+  "v3_status": "WITHIN_BUDGET",
+  "final_plan_status": "WITHIN_BUDGET",
+  "fallback": false,
+  "planning_result": null,
+  "planning_attempts": null,
+  "planning_repairs": null,
+  "planning_errors": [],
+  "selected_jobs": null,
+  "planning_wall_seconds": null,
+  "execution_wall_seconds": null,
+  "preparation_llm_seconds": 22.086160832928726,
+  "execution_llm_seconds": 7.28243337495951,
+  "model_tool_calls": 24,
+  "turns_without_cache_usage": 0,
+  "estimated_api_cost_usd": 0.017506219999999992,
+  "environment_actions": 24,
+  "missing_usage_calls": 0,
+  "over_budget_confirmations": 0
+}
