@@ -1,0 +1,127 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 12 cores with 3580MB heap and 64MB offheap memory [pid: 32644] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file ResourceProtocol.tla
+Parsing file Integers.tla
+Parsing file FiniteSets.tla
+Parsing file _TLCTrace.tla
+Parsing file Naturals.tla
+Parsing file Sequences.tla
+Parsing file TLC.tla
+Parsing file TLCExt.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ResourceProtocol
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module ResourceProtocol
+Starting... (2026-12-07 11:10:20)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-07 11:10:20.
+Error: Invariant BudgetSafety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "execute"
+/\ selected = [qa |-> "none", report |-> "none", regression |-> "none", ablation |-> "none"]
+/\ releaseAvailable = 0
+/\ releasePair = <<"none", "none">>
+/\ released = FALSE
+/\ version = 0
+/\ proposals = [ A |-> [present |-> FALSE, items |-> {}],
+  B |-> [present |-> FALSE, items |-> {}] ]
+/\ agreedVersion = 0
+/\ decided = {}
+/\ spent = 0
+/\ guardedAccepted = {}
+/\ confirmations = [A |-> 0, B |-> 0]
+/\ status = [qa |-> "idle", report |-> "idle", regression |-> "idle", ablation |-> "idle"]
+/\ held = 0
+
+State 2: <Accept("A",<<"qa", "full">>) line 126, col 24 to line 133, col 60 of module ResourceProtocol>
+/\ phase = "execute"
+/\ selected = [qa |-> "full", report |-> "none", regression |-> "none", ablation |-> "none"]
+/\ releaseAvailable = 0
+/\ releasePair = <<"none", "none">>
+/\ released = FALSE
+/\ version = 0
+/\ proposals = [ A |-> [present |-> FALSE, items |-> {}],
+  B |-> [present |-> FALSE, items |-> {}] ]
+/\ agreedVersion = 0
+/\ decided = {}
+/\ spent = 0
+/\ guardedAccepted = {}
+/\ confirmations = [A |-> 0, B |-> 0]
+/\ status = [ qa |-> "pending",
+  report |-> "idle",
+  regression |-> "idle",
+  ablation |-> "idle" ]
+/\ held = 0
+
+State 3: <Accept("B",<<"regression", "full">>) line 126, col 24 to line 133, col 60 of module ResourceProtocol>
+/\ phase = "execute"
+/\ selected = [qa |-> "full", report |-> "none", regression |-> "full", ablation |-> "none"]
+/\ releaseAvailable = 0
+/\ releasePair = <<"none", "none">>
+/\ released = FALSE
+/\ version = 0
+/\ proposals = [ A |-> [present |-> FALSE, items |-> {}],
+  B |-> [present |-> FALSE, items |-> {}] ]
+/\ agreedVersion = 0
+/\ decided = {}
+/\ spent = 0
+/\ guardedAccepted = {}
+/\ confirmations = [A |-> 0, B |-> 0]
+/\ status = [ qa |-> "pending",
+  report |-> "idle",
+  regression |-> "pending",
+  ablation |-> "idle" ]
+/\ held = 0
+
+State 4: <Commit(<<"qa", "full">>) line 135, col 17 to line 139, col 80 of module ResourceProtocol>
+/\ phase = "execute"
+/\ selected = [qa |-> "full", report |-> "none", regression |-> "full", ablation |-> "none"]
+/\ releaseAvailable = 0
+/\ releasePair = <<"none", "none">>
+/\ released = FALSE
+/\ version = 0
+/\ proposals = [ A |-> [present |-> FALSE, items |-> {}],
+  B |-> [present |-> FALSE, items |-> {}] ]
+/\ agreedVersion = 0
+/\ decided = {}
+/\ spent = 7
+/\ guardedAccepted = {}
+/\ confirmations = [A |-> 0, B |-> 0]
+/\ status = [ qa |-> "running",
+  report |-> "idle",
+  regression |-> "pending",
+  ablation |-> "idle" ]
+/\ held = 0
+
+State 5: <Commit(<<"regression", "full">>) line 135, col 17 to line 139, col 80 of module ResourceProtocol>
+/\ phase = "execute"
+/\ selected = [qa |-> "full", report |-> "none", regression |-> "full", ablation |-> "none"]
+/\ releaseAvailable = 0
+/\ releasePair = <<"none", "none">>
+/\ released = FALSE
+/\ version = 0
+/\ proposals = [ A |-> [present |-> FALSE, items |-> {}],
+  B |-> [present |-> FALSE, items |-> {}] ]
+/\ agreedVersion = 0
+/\ decided = {}
+/\ spent = 13
+/\ guardedAccepted = {}
+/\ confirmations = [A |-> 0, B |-> 0]
+/\ status = [ qa |-> "running",
+  report |-> "idle",
+  regression |-> "running",
+  ablation |-> "idle" ]
+/\ held = 0
+
+22 states generated, 18 distinct states found, 7 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 00s at (2026-12-07 11:10:20)
+Trace exploration spec path: .\ResourceProtocol_TTrace_1796631020.tla

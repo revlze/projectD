@@ -1,0 +1,55 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 12 cores with 3580MB heap and 64MB offheap memory [pid: 11084] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file UnsafeBudget.tla
+Parsing file Integers.tla
+Parsing file _TLCTrace.tla
+Parsing file Naturals.tla
+Parsing file TLC.tla
+Parsing file TLCExt.tla
+Parsing file Sequences.tla
+Parsing file FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module UnsafeBudget
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module UnsafeBudget
+Starting... (2026-12-07 11:10:12)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-07 11:10:12.
+Error: Invariant BudgetSafety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ seen = (a :> -1 @@ b :> -1)
+/\ spent = 0
+/\ phase = (a :> "ready" @@ b :> "ready")
+
+State 2: <Check(a) line 23, col 17 to line 26, col 34 of module UnsafeBudget>
+/\ seen = (a :> 12 @@ b :> -1)
+/\ spent = 0
+/\ phase = (a :> "checked" @@ b :> "ready")
+
+State 3: <Check(b) line 23, col 17 to line 26, col 34 of module UnsafeBudget>
+/\ seen = (a :> 12 @@ b :> 12)
+/\ spent = 0
+/\ phase = (a :> "checked" @@ b :> "checked")
+
+State 4: <Commit(a) line 28, col 18 to line 32, col 33 of module UnsafeBudget>
+/\ seen = (a :> 12 @@ b :> 12)
+/\ spent = 7
+/\ phase = (a :> "done" @@ b :> "checked")
+
+State 5: <Commit(b) line 28, col 18 to line 32, col 33 of module UnsafeBudget>
+/\ seen = (a :> 12 @@ b :> 12)
+/\ spent = 13
+/\ phase = (a :> "done" @@ b :> "done")
+
+12 states generated, 11 distinct states found, 3 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 01s at (2026-12-07 11:10:12)
+Trace exploration spec path: .\UnsafeBudget_TTrace_1796631011.tla

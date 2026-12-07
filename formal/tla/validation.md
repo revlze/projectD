@@ -119,7 +119,7 @@
 
 В пяти проверках достижимости отрицание искомой ветви используется как инвариант-свидетель. Эти проверки и два ожидаемых контрпримера остановились на первой трассе с кодом 12. Обходы Safe и FeasibleSchedule завершились с кодом 0. Короткий горизонт служит для проверки границы гарантии. Наличие расписания само по себе не устанавливает, что агенты его исполнят. Девять Python-трасс включают оба контрпримера, обычное соглашение, исправление, fallback и устаревшее подтверждение. В выполнимом примере scripted policies завершили согласованные работы.
 
-TLC 2026.12.06.053005 (rev ee917f6), Java 21, один worker, seed 1, fp 0. Все 11 прежних конфигураций повторно дали ожидаемые исходы. [Логи и таблица Strict](results/tlc/strict-20261207-final/summary.csv), [контрольные Python-трассы](results/strict-python-traces-20261207.json).
+TLC 2026.12.06.053005 (rev ee917f6), Java 21, один worker, seed 1, fp 0. Все 11 прежних конфигураций повторно дали ожидаемые исходы. [Повторная проверка U/A/G](results/tlc/historical-20261207/summary.csv), [логи и таблица Strict](results/tlc/strict-20261207-final/summary.csv), [контрольные Python-трассы](results/strict-python-traces-20261207.json).
 
 ```bash
 python formal/tla/checks/run_strict_tlc.py --jar "$TLA2TOOLS_JAR" --out outputs/tlc-historical --historical

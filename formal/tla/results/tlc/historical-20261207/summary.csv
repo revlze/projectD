@@ -1,0 +1,12 @@
+config,expected_violation,observed_violation,exit_code,distinct_states,depth,complete,passed
+SafeBudget,,,0,9,4,True,True
+UnsafeBudget,BudgetSafety,BudgetSafety,12,11,5,False,True
+ResourceProtocol_A_N,,,0,46,10,True,True
+ResourceProtocol_A_S,,,0,5370,19,True,True
+ResourceProtocol_A_VBC,,,0,4680,20,True,True
+ResourceProtocol_A_VBC_Enough,,,0,8313,22,True,True
+ResourceProtocol_U_Immediate,,,0,25,7,True,True
+ResourceProtocol_U_N,BudgetSafety,BudgetSafety,12,18,5,False,True
+ResourceProtocol_U_VBC,BudgetSafety,BudgetSafety,12,1918,14,False,True
+ResourceProtocol_U_VBC_Agreed,ActiveAgreementBudgetSafety,ActiveAgreementBudgetSafety,12,2054,14,False,True
+ResourceProtocol_U_VBC_GuardOnly,,,0,7807,23,True,True

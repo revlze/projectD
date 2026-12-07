@@ -23,6 +23,16 @@ NEGATIVE = {
 }
 
 
+def portable_log(log: str) -> str:
+    lines = []
+    for line in log.splitlines():
+        if line.startswith("Parsing file "):
+            path = line.removeprefix("Parsing file ").split(" (", 1)[0]
+            line = "Parsing file " + path.replace("\\", "/").rsplit("/", 1)[-1]
+        lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
 def run(jar: Path, output: Path, *, historical: bool = False) -> list[dict]:
     output.mkdir(parents=True, exist_ok=False)
     (output / "jar_sha256.txt").write_text(hashlib.sha256(jar.read_bytes()).hexdigest() + "\n")
@@ -80,7 +90,7 @@ def run(jar: Path, output: Path, *, historical: bool = False) -> list[dict]:
             finished = subprocess.run(
                 command, cwd=working, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False
             )
-            log = finished.stdout.decode("utf-8", errors="replace").replace(str(working), ".")
+            log = portable_log(finished.stdout.decode("utf-8", errors="replace"))
         (output / f"{name}.log").write_text(log, encoding="utf-8", newline="\n")
         states = re.search(r"([\d,]+) distinct states found, ([\d,]+) states left on queue", log)
         depth = re.search(r"depth of the complete state graph search is (\d+)", log)

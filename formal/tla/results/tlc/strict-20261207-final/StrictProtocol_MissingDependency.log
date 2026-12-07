@@ -1,13 +1,13 @@
 TLC2 Version 2026.12.06.053005 (rev: ee917f6)
 Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 12 cores with 3580MB heap and 64MB offheap memory [pid: 13040] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tmpo_l8yg6v\StrictProtocol.tla (file:/C:/Users/peret/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/%23!sandbox.%7B1883d19d-7f82-40fe-8794-58933367847f%7D/Temp/tmpo_l8yg6v/StrictProtocol.tla)
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4733459178169450137\Integers.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4733459178169450137\FiniteSets.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4733459178169450137\Sequences.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4733459178169450137\_TLCTrace.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4733459178169450137\Naturals.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4733459178169450137\TLC.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file C:\Users\peret\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1883d19d-7f82-40fe-8794-58933367847f}\Temp\tlc-4733459178169450137\TLCExt.tla (jar:file:/C:/Users/peret/.vscode/extensions/tlaplus.vscode-ide-2026.12.60540/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file StrictProtocol.tla
+Parsing file Integers.tla
+Parsing file FiniteSets.tla
+Parsing file Sequences.tla
+Parsing file _TLCTrace.tla
+Parsing file Naturals.tla
+Parsing file TLC.tla
+Parsing file TLCExt.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
