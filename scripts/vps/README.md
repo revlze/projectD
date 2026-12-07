@@ -34,6 +34,72 @@ keep the existing output directory and restart with the same commit, model and w
 run lock can be removed after checking that its owner process has stopped. See the
 [E6 protocol](../../docs/e6.md) for the output paths and analysis commands.
 
+## E7 and E8
+
+Use the reviewed clean commit on `feat/e7-e8`. These commands assume Bash from the repository root and the project environment on PATH. The preflight uses eight fixed cells on the original dev sample: Control, Gated, Repair and Hybrid on S2 and S3. Only the preflight command and the VPS deployments call the hosted API. Use the dev run to check the interface and logs.
+
+```bash
+export PYTHONPATH=src
+python -m project_d.experiments.e6_dataset --check data/scenarios_e6
+python -m project_d.experiments.e8_dataset --check data/scenarios_e8
+python -m project_d.experiments.matrix E7 --dry-run
+python -m project_d.experiments.matrix E8 --dry-run
+
+# Paid preflight. Load MISTRAL_API_KEY from the local .env.
+set -a
+. ./.env
+set +a
+python -m project_d.experiments.preflight --out outputs/e7-e8-preflight
+python -m project_d.experiments.preflight --verify-only --out outputs/e7-e8-preflight
+python -m project_d.experiments.replay_check outputs/e7-e8-preflight/{e7,e8}
+```
+
+Local tests cover repair and Hybrid fallback. Their absence in the eight provider responses does not block a technically clean preflight.
+
+Deploy one series at a time. Wait for a clean E7 and copy/check it before starting E8.
+
+```bash
+SESSION=e7 MODEL=deepseek-v4-1-flash-1017 WORKERS=30 EXTRA_ARGS=--allow-test \
+  bash scripts/vps/deploy.sh ne_vps E7
+ssh ne_vps 'tail -n 10 ~/series_progress.log'
+SESSION=e8 MODEL=deepseek-v4-1-flash-1017 WORKERS=30 EXTRA_ARGS=--allow-test \
+  bash scripts/vps/deploy.sh ne_vps E8
+```
+
+After a transport interruption, resume the interrupted series on the VPS at the same commit, with the same model, worker count and existing output directory. Set `SERIES=E7` or `SERIES=E8` accordingly. Check that the prior runner has stopped, including the owner of any stale lock. Resolve an audit failure or a receipt hash mismatch before restarting.
+
+```bash
+SERIES=E7
+ssh ne_vps "cd ~/project-d && git rev-parse HEAD && cat ~/.series.env"
+ssh ne_vps "tmux new-session -d -s resume-$(date +%s) \
+  'bash ~/project-d/scripts/vps/run_series.sh $SERIES; exec bash'"
+```
+
+After both series finish, use the same local reviewed checkout to download and verify their files. SHA-256 comparison verifies the transfer. Analysis checks the frozen manifests, all receipts, audits and recomputed summaries. Replay independently checks saved requests and execution journals.
+
+```bash
+set -euo pipefail
+export PYTHONPATH=src
+C=$(git rev-parse --short HEAD)
+MODEL=deepseek-v4-1-flash-1017
+mkdir -p outputs
+(
+  cd outputs
+  ssh ne_vps "cd ~/project-d/outputs && tar cf - e7-$C e8-$C" | tar xf -
+  ssh ne_vps "cd ~/project-d/outputs && find e7-$C e8-$C -type f -print0 | \
+    LC_ALL=C sort -z | xargs -0 sha256sum" | sha256sum --strict -c -
+)
+E7_RUN="outputs/e7-$C/$MODEL"
+E8_RUN="outputs/e8-$C/$MODEL"
+python -m project_d.experiments.replay_check "$E7_RUN" "$E8_RUN"
+python -m project_d.evaluation.e7_e8_analysis E7 "$E7_RUN" --out outputs/e7-analysis
+python -m project_d.evaluation.e7_e8_analysis E8 "$E8_RUN" --out outputs/e8-analysis
+```
+
+Using archived E6 expense for the matched methods gives about $1.54 for E7 and $1.70 for E8. E7 uses VBC as the per-cell proxy for Control/Gated and Strict for Repair/Strict. E8 uses Central-LLM as the hosted planning proxy for Hybrid and assigns Priority zero API cost. The estimated preflight is about $0.06. These are usage-based estimates. Repeated technical attempts, token usage and cache behavior can change the invoice.
+
+### Fetching other series
+
 Fetch the results and check them:
 
 ```
