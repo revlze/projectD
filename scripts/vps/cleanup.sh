@@ -6,7 +6,10 @@
 set -euo pipefail
 [ "$#" -ge 1 ] || { echo "usage: cleanup.sh HOST [--all]" >&2; exit 2; }
 HOST=$1; ALL=${2:-}
-ssh "$HOST" bash -s -- "$ALL" <<'EOF'
+# Send Bash-quoted arguments in the script so an empty flag reaches remote Bash.
+{
+  printf 'set -- %q\n' "$ALL"
+  cat <<'EOF'
 set -u
 pgrep -f "[p]roject_d.experiments.matrix" >/dev/null && { echo "a run is still active" >&2; exit 1; }
 rm -f ~/project-d/.env ~/.notify.env
@@ -15,3 +18,4 @@ if [ "$1" = "--all" ]; then
 fi
 ls -d ~/project-d ~/.notify.env ~/series_progress.log ~/.series.env 2>/dev/null || echo "nothing left"
 EOF
+} | ssh "$HOST" 'bash -s'

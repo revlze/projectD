@@ -49,14 +49,20 @@ SETTINGS=$(
   done
 )
 printf '%s\n' "$SETTINGS" | ssh "$HOST" 'cat > ~/.series.env'
-ssh "$HOST" bash -s -- "$SESSION" "$WATCH" "$@" <<'EOF'
+# Send Bash-quoted arguments in the script because SSH joins remote command arguments.
+{
+  printf 'set --'
+  printf ' %q' "$SESSION" "$WATCH" "$@"
+  printf '\n'
+  cat <<'EOF'
 set -euo pipefail
 SESSION=$1; WATCH=$2; shift 2
 tmux has-session -t "$SESSION" 2>/dev/null && { echo "tmux session $SESSION exists" >&2; exit 1; }
-tmux new-session -d -s "$SESSION" "bash ~/project-d/scripts/vps/run_series.sh $*; exec bash"
+tmux new-session -d -s "$SESSION" bash -c 'bash ~/project-d/scripts/vps/run_series.sh "$@"; exec bash' bash "$@"
 if [ -n "$WATCH" ]; then
   tmux new-window -d -t "$SESSION" -n notify "bash ~/project-d/scripts/vps/watch.sh; exec bash"
 fi
 tmux list-windows -t "$SESSION" -F "#{window_index}:#{window_name}"
 EOF
+} | ssh "$HOST" 'bash -s'
 echo "started: ssh $HOST, tmux attach -t $SESSION, log ~/series_progress.log"
