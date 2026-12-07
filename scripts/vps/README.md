@@ -36,7 +36,7 @@ run lock can be removed after checking that its owner process has stopped. See t
 
 ## E7 and E8
 
-Use the reviewed clean commit on `feat/e7-e8`. These commands assume Bash from the repository root and the project environment on PATH. The preflight uses eight fixed cells on the original dev sample: Control, Gated, Repair and Hybrid on S2 and S3. Only the preflight command and the VPS deployments call the hosted API. Use the dev run to check the interface and logs.
+The saved runs used `364b416b`. E7 ran on the VPS and E8 ran locally. For a repeat run, use an agreed clean commit. These commands assume Bash from the repository root and the project environment on PATH. The preflight uses eight fixed cells on the original dev sample: Control, Gated, Repair and Hybrid on S2 and S3. The preflight and VPS deployments call the hosted API. [E7 results](../../results/e7-364b416b/README.md) · [E8 results](../../results/e8-364b416b/README.md)
 
 ```bash
 export PYTHONPATH=src
