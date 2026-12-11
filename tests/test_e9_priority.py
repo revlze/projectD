@@ -22,7 +22,7 @@ from project_d.environment.public_plan import (
 from project_d.environment.request_templates import ROOT_PREFERENCE
 from project_d.evaluation.audit import audit_episode
 from project_d.evaluation.e7_e8_analysis import alternative_row, complete_run
-from project_d.evaluation.e9_analysis import ARCHIVES, CANDIDATE
+from project_d.evaluation.e9_analysis import ARCHIVES, CANDIDATE, CONTROL, _compare_pair
 from project_d.experiments.e6_dataset import E6_ROOT
 from project_d.experiments.e8_dataset import E8_ROOT, load_scoring
 from project_d.experiments.matrix import build_matrix, main, run_specs, supplementary_manifest
@@ -171,4 +171,16 @@ def test_alt_scoring_after_receipt_has_no_execution_side_effect(tmp_path):
     assert new["main_both"] == row["main_both"]
     assert "llm_calls" not in new and "estimated_api_cost_usd" not in new
     assert journal.read_bytes() == before
+    old_spec, _, old_saved, old_row, _ = next(
+        complete_run(ARCHIVES["E8"], "E8", E8_ROOT, variants=(CONTROL,), historical=True)
+    )
+    assert (old_spec.profile, old_spec.repeat) == (spec.profile, spec.repeat)
+    pair = _compare_pair(
+        (saved, {"original": row}),
+        (old_saved, {"original": old_row}),
+        "E8",
+        row["profile"],
+        spec.repeat,
+    )
+    assert pair["maxcost_spent"] >= pair["priority_spent"]
     assert run_specs(specs, E8_ROOT, tmp_path, None, run_identity={"provider": None}) == rows

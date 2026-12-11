@@ -66,7 +66,8 @@ def _records(run, series, data_root, *, variants=None, historical=False):
 def _compare_pair(candidate, control, dataset, profile, repeat) -> Row:
     selected, scores = candidate
     archived, baseline = control
-    if replace(selected.metadata, variant=CONTROL) != archived.metadata:
+    # Both journal labels identify the planner; timing and public inputs must still match.
+    if replace(selected.metadata, variant=CONTROL, mode=CONTROL) != archived.metadata:
         raise ValueError(f"{dataset}/{profile}/r{repeat}: comparison settings differ")
     new, old = selected.log[0].detail, archived.log[0].detail
     if new["input"] != old["input"]:
