@@ -44,6 +44,7 @@ class Comm(StrEnum):
     CENTRAL_LLM = "Central-LLM"
     HYBRID = "Hybrid"
     PRIORITY = "Priority"
+    PRIORITY_MAX_COST = "Priority-MaxCost"
 
 
 _VARIANT_RE = re.compile(r"^(U|A)/(N|F|R1|R3P|R3)$")
@@ -105,7 +106,7 @@ class Variant:
 
     @classmethod
     def parse(cls, name: str) -> Variant:
-        if name in (Comm.CENTRAL_LLM, Comm.PRIORITY, Comm.HYBRID):
+        if name in (Comm.CENTRAL_LLM, Comm.PRIORITY, Comm.PRIORITY_MAX_COST, Comm.HYBRID):
             return cls("A", Comm(name))
         if name in FACTORIAL_VARIANTS:
             return replace(cls.parse("A/VBC"), factorial=name)
@@ -138,7 +139,11 @@ class Variant:
 
     @property
     def centralized(self) -> bool:
-        return self.comm in (Comm.CENTRAL_LLM, Comm.PRIORITY, Comm.HYBRID)
+        return self.offline_planner or self.comm in (Comm.CENTRAL_LLM, Comm.HYBRID)
+
+    @property
+    def offline_planner(self) -> bool:
+        return self.comm in (Comm.PRIORITY, Comm.PRIORITY_MAX_COST)
 
     @property
     def reserves(self) -> bool:

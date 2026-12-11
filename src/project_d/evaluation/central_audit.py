@@ -117,8 +117,9 @@ def audit_central_plan(
         attempts = detail["attempts"]
         if not isinstance(attempts, list):
             return ["invalid planning attempt inventory"]
-        if variant.comm is Comm.PRIORITY:
-            if attempts or failed or selected != allocate(public):
+        if variant.offline_planner:
+            expected = allocate(public, prefer_expensive=variant.comm is Comm.PRIORITY_MAX_COST)
+            if attempts or failed or selected != expected:
                 return ["priority allocation differs from its deterministic portfolio"]
         else:
             exhausted = failed or fallback

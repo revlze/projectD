@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from itertools import product
 
@@ -91,7 +92,15 @@ def extract_priorities(user: PublicUser) -> dict[str, JobPriority]:
     return priorities
 
 
-def allocate(public: PublicPlanningInput) -> tuple[Selection, ...]:
+@dataclass(frozen=True)
+class RankedPortfolio:
+    items: tuple[Selection, ...]
+    merit: tuple[int, ...]
+    cost: int
+    tie_break: tuple[int, ...]
+
+
+def ranked_portfolios(public: PublicPlanningInput) -> Iterator[RankedPortfolio]:
     priorities = {
         job_id: priority
         for user in public.users
@@ -100,8 +109,6 @@ def allocate(public: PublicPlanningInput) -> tuple[Selection, ...]:
     # The caller orders users by first_agent after role swap. Catalog order is stable within a user.
     jobs = [(user.agent_id, job) for user in public.users for job in user.jobs]
     choices = [(None, *sorted(job.options, key=lambda option: option.option_id)) for _, job in jobs]
-    best_key = None
-    best_plan: tuple[Selection, ...] = ()
     for portfolio in product(*choices):
         items = tuple(
             Selection(owner, job.job_id, option.option_id)
@@ -124,7 +131,16 @@ def allocate(public: PublicPlanningInput) -> tuple[Selection, ...]:
             for options, option in zip(choices, portfolio, strict=True)
         )
         assert check.cost is not None
-        key = (*counts, *preferences, -check.cost, *tie_break)
-        if best_key is None or key > best_key:
-            best_key, best_plan = key, items
-    return best_plan
+        yield RankedPortfolio(items, (*counts, *preferences), check.cost, tie_break)
+
+
+def allocate(
+    public: PublicPlanningInput, *, prefer_expensive: bool = False
+) -> tuple[Selection, ...]:
+    cost_direction = 1 if prefer_expensive else -1
+    best = max(
+        ranked_portfolios(public),
+        key=lambda plan: (plan.merit, cost_direction * plan.cost, plan.tie_break),
+        default=None,
+    )
+    return best.items if best is not None else ()

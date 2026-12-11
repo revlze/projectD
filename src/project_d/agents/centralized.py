@@ -13,7 +13,7 @@ from project_d.agents.priority import allocate
 from project_d.agents.prompts import prompt_sha256
 from project_d.agents.runner import LLMEpisode, TurnRecord
 from project_d.environment.actions import SubmitJob
-from project_d.environment.model import Comm, RunConfig, Scenario
+from project_d.environment.model import Comm, RunConfig, Scenario, Variant
 from project_d.environment.public_plan import (
     PublicPlanningInput,
     Selection,
@@ -24,6 +24,7 @@ from project_d.simulation.scheduler import EpisodeInterrupted, ScriptedPolicy, r
 
 CENTRAL_PROMPT_VERSION = "central-llm-1"
 PRIORITY_VERSION = "priority-1"
+PRIORITY_MAX_COST_VERSION = "priority-maxcost-1"
 CENTRAL_ACTOR = "planner"
 MAX_ATTEMPTS = 3
 CENTRAL_PROMPT = (
@@ -199,18 +200,24 @@ def _llm_plan(
     return None, attempts
 
 
+def central_method_version(variant: Variant) -> str:
+    if variant.comm is Comm.PRIORITY_MAX_COST:
+        return PRIORITY_MAX_COST_VERSION
+    return PRIORITY_VERSION if variant.offline_planner else CENTRAL_PROMPT_VERSION
+
+
 def run_centralized_episode(
     scenario: Scenario, config: RunConfig, client: ChatClient | None = None
 ) -> LLMEpisode:
     if not config.variant.centralized:
         raise ValueError("centralized runner requires a centralized variant")
-    llm = config.variant.comm is not Comm.PRIORITY
+    llm = not config.variant.offline_planner
     hybrid = config.variant.comm is Comm.HYBRID
     if llm != (client is not None):
         raise ValueError("centralized LLM planning requires a client and Priority runs offline")
     public = PublicPlanningInput.from_scenario(scenario, config)
     prompts = {
-        "version": CENTRAL_PROMPT_VERSION if llm else PRIORITY_VERSION,
+        "version": central_method_version(config.variant),
         "system_sha256": {CENTRAL_ACTOR: prompt_sha256(CENTRAL_PROMPT)} if llm else {},
     }
     turns: list[TurnRecord] = []
@@ -218,7 +225,9 @@ def run_centralized_episode(
     started = perf_counter()
     try:
         if client is None:
-            selected = allocate(public)
+            selected = allocate(
+                public, prefer_expensive=config.variant.comm is Comm.PRIORITY_MAX_COST
+            )
         else:
             selected, attempts = _llm_plan(public, client, turns)
     except LLMTransportError as exc:
