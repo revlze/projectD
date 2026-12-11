@@ -22,7 +22,7 @@ from project_d.environment.journal import journal_lines
 from project_d.environment.model import Comm, RunConfig, Variant, load_scenario
 from project_d.experiments.e6_dataset import E6_ROOT
 from project_d.experiments.e8_dataset import E8_ROOT
-from project_d.experiments.matrix import DATA_ROOT
+from project_d.experiments.matrix import DATA_ROOT, DATASET_SERIES
 from project_d.experiments.storage import file_sha256, verified_historical_bytes
 
 LEGACY_ATTRIBUTION_COMMITS = ("32abf0e", "6a5b6f70")
@@ -159,6 +159,7 @@ def _replay(
     data_root: Path,
     *,
     legacy_attribution: bool = False,
+    historical: bool = False,
 ) -> tuple[str | None, str | None]:
     profile = data_root / identity["spec"]["profile"]
     if file_sha256(profile) != identity["scenario_sha256"]:
@@ -180,7 +181,7 @@ def _replay(
     )
     if mode.centralized:
         episode = run_centralized_episode(
-            scenario, config, None if mode.comm is Comm.PRIORITY else client
+            scenario, config, None if mode.offline_planner else client
         )
     else:
         episode = run_llm_episode(scenario, config, client)
@@ -188,7 +189,7 @@ def _replay(
     if request is None and client.calls > len(recorded):
         request = f"turn {client.calls} extra request"
     digest = None
-    if legacy_attribution:
+    if legacy_attribution or historical:
         receipt = json.loads((root / f"{name}.receipt.json").read_bytes())
         digest = receipt["sha256"]["log.jsonl"]
     return request, _journal_difference(root / f"{name}.log.jsonl", episode, digest)
@@ -212,10 +213,9 @@ def main(argv: list[str] | None = None) -> int:
                 for item in identities.values()
                 if item["spec"]["profile"].startswith("test/")
             }
+            datasets = {DATASET_SERIES.get(series) for series in test_series}
             default_root = (
-                E8_ROOT
-                if "E8" in test_series
-                else (E6_ROOT if test_series.intersection({"E6", "E7"}) else DATA_ROOT)
+                E8_ROOT if "E8" in datasets else E6_ROOT if "E6" in datasets else DATA_ROOT
             )
             data_root = args.data_root or default_root
             names = set(identities)

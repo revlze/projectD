@@ -23,7 +23,7 @@ from project_d.agents.plan_text import render_plan
 from project_d.agents.prompts import confirmation_blocked, prompt_sha256
 from project_d.agents.runner import TurnRecord
 from project_d.environment.journal import EpisodeMetadata, LogEntry
-from project_d.environment.model import PROPOSE_TIMES, STRICT_REPAIR_TIME, Comm, Variant
+from project_d.environment.model import PROPOSE_TIMES, STRICT_REPAIR_TIME, Variant
 from project_d.evaluation.audit import audit_episode
 from project_d.evaluation.central_audit import recorded_public
 
@@ -170,7 +170,7 @@ def _check_planner_records(
     public = recorded_public(record["input"], metadata)
     if prompt_sha256(public_text(public)) != expected["input_sha256"]:
         raise ValueError(f"{name}: public planning input differs from manifest")
-    if variant.comm is Comm.PRIORITY:
+    if variant.offline_planner:
         if turns:
             raise ValueError(f"{name}: offline allocator has LLM records")
         return
@@ -270,7 +270,11 @@ class RunStore:
     def __exit__(self, *_: Any) -> None:
         self.lock.unlink()
 
-    def load(self, name: str, *, archive_incomplete: bool = True) -> SavedEpisode | None:
+    def load(
+        self, name: str, *, archive_incomplete: bool = True, historical: bool = False
+    ) -> SavedEpisode | None:
+        if historical and archive_incomplete:
+            raise ValueError("historical verification is read-only")
         summary_path = self.root / f"{name}.summary.json"
         receipt_path = self.root / f"{name}.receipt.json"
         if not receipt_path.exists():
@@ -290,14 +294,18 @@ class RunStore:
         suffixes = ("log.jsonl", "llm.jsonl", "prompts.json", "summary.json")
         if set(receipt.get("sha256", {})) != set(suffixes):
             raise ValueError(f"{name}: incomplete artifact inventory")
+        artifacts = {}
         for suffix in suffixes:
             path = self.root / f"{name}.{suffix}"
-            if not path.exists() or file_sha256(path) != receipt["sha256"][suffix]:
+            if not path.exists():
                 raise ValueError(f"{name}: missing or modified {suffix}")
-        summary = json.loads(summary_path.read_bytes())
-        raw = [
-            json.loads(line) for line in (self.root / f"{name}.log.jsonl").read_bytes().splitlines()
-        ]
+            digest = receipt["sha256"][suffix]
+            data = verified_historical_bytes(path, digest) if historical else path.read_bytes()
+            if not historical and hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"{name}: missing or modified {suffix}")
+            artifacts[suffix] = data
+        summary = json.loads(artifacts["summary.json"])
+        raw = [json.loads(line) for line in artifacts["log.jsonl"].splitlines()]
         if not raw or raw[0].get("metadata") != expected["metadata"]:
             raise ValueError(f"{name}: journal metadata differs from the intended episode")
         metadata = EpisodeMetadata(**raw[0]["metadata"])
@@ -305,16 +313,13 @@ class RunStore:
         report = audit_episode(metadata, log, require_complete=True)
         if not report.consistent:
             raise ValueError(f"{name}: journal audit failed: {report.issues}")
-        prompts = json.loads((self.root / f"{name}.prompts.json").read_bytes())
+        prompts = json.loads(artifacts["prompts.json"])
         if prompts != {
             "version": expected.get("prompt_version", self.identity["prompt_version"]),
             "system_sha256": expected["system_sha256"],
         }:
             raise ValueError(f"{name}: prompts artifact differs from the manifest")
-        turns = [
-            TurnRecord(**json.loads(line))
-            for line in (self.root / f"{name}.llm.jsonl").read_bytes().splitlines()
-        ]
+        turns = [TurnRecord(**json.loads(line)) for line in artifacts["llm.jsonl"].splitlines()]
         variant = Variant.parse(metadata.variant)
         if variant.centralized:
             _check_planner_records(name, expected, metadata, log, turns, variant)

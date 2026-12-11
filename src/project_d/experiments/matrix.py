@@ -1,4 +1,4 @@
-"""Experiment matrix E0-E8 (docs/experiments.md, section 3) and its resumable runner."""
+"""Experiment matrix E0-E9 (docs/experiments.md, section 3) and its resumable runner."""
 
 from __future__ import annotations
 
@@ -24,9 +24,8 @@ from typing import Any
 from project_d.agents.centralized import (
     CENTRAL_ACTOR,
     CENTRAL_PROMPT,
-    CENTRAL_PROMPT_VERSION,
     PORTFOLIO_TOOLS,
-    PRIORITY_VERSION,
+    central_method_version,
     public_text,
     run_centralized_episode,
 )
@@ -56,6 +55,7 @@ from project_d.environment.model import (
     Option,
     RunConfig,
     Scenario,
+    Variant,
     load_scenario,
 )
 from project_d.environment.public_plan import PublicPlanningInput
@@ -110,7 +110,14 @@ E6_VARIANTS = (
 E6_MODEL = "deepseek-v4-1-flash-1017"
 E7_VARIANTS = (*FACTORIAL_VARIANTS, "A/VBC-Strict")
 E8_VARIANTS = (*(variant for variant in E6_VARIANTS if variant != "A/R3P"), Comm.HYBRID.value)
-SUPPLEMENTARY = {"E6": E6_VARIANTS, "E7": E7_VARIANTS, "E8": E8_VARIANTS}
+E9_DATASETS = {"E9-E6": "E6", "E9-E8": "E8"}
+DATASET_SERIES = {"E6": "E6", "E7": "E6", "E8": "E8", **E9_DATASETS}
+SUPPLEMENTARY = {
+    "E6": E6_VARIANTS,
+    "E7": E7_VARIANTS,
+    "E8": E8_VARIANTS,
+    **dict.fromkeys(E9_DATASETS, (Comm.PRIORITY_MAX_COST.value,)),
+}
 SERIES = ("E1", "E2", "E3", "E4-H1", "E4-delay", "E5", "E5-dev", *SUPPLEMENTARY)
 
 
@@ -128,8 +135,13 @@ class EpisodeSpec:
         if self.series in SUPPLEMENTARY:
             if self.variant not in SUPPLEMENTARY[self.series]:
                 raise ValueError(f"{self.variant} is outside the {self.series} matrix")
-        elif self.variant in (*E6_VARIANTS[4:], *FACTORIAL_VARIANTS, Comm.HYBRID):
-            raise ValueError(f"{self.variant} is exclusive to E6-E8")
+        elif self.variant in (
+            *E6_VARIANTS[4:],
+            *FACTORIAL_VARIANTS,
+            Comm.HYBRID,
+            Comm.PRIORITY_MAX_COST,
+        ):
+            raise ValueError(f"{self.variant} is exclusive to the supplementary series")
 
     @property
     def split(self) -> str:
@@ -178,7 +190,7 @@ def verify_profiles(data_root: Path, manifest: dict[str, Any], profiles: Iterabl
 
 
 def build_matrix(series: str, manifest: dict[str, Any]) -> list[EpisodeSpec]:
-    dataset_series = {"E6": "E6", "E7": "E6", "E8": "E8"}.get(series)
+    dataset_series = DATASET_SERIES.get(series)
     if manifest.get("series") != dataset_series:
         raise ValueError(f"{series} requires its frozen sample")
     files = manifest["files"]
@@ -193,9 +205,9 @@ def build_matrix(series: str, manifest: dict[str, Any]) -> list[EpisodeSpec]:
             for profile, variant, repeat in itertools.product(profiles, variants, repeats)
         ]
 
+    if series in SUPPLEMENTARY:
+        return grid(split["test"], SUPPLEMENTARY[series])
     match series:
-        case "E6" | "E7" | "E8":
-            return grid(split["test"], SUPPLEMENTARY[series])
         case "E1":
             return grid(split["dev"], E1_VARIANTS)
         case "E2":
@@ -374,7 +386,7 @@ def _summarize_records(
     }
     if spec.series in SUPPLEMENTARY and row["failure"] is None:
         row.update(e6_metrics(scenario, metadata, log, turns, metrics))
-        if spec.series in ("E7", "E8"):
+        if spec.series in ("E7", "E8", *E9_DATASETS):
             row["environment_actions"] = len(audit.tool_statuses)
             row["missing_usage_calls"] = sum(
                 any(turn.usage.get(key) is None for key in ("prompt_tokens", "completion_tokens"))
@@ -498,7 +510,7 @@ def run_manifest(
 
 
 def supplementary_manifest(series: str, root: Path) -> dict[str, Any]:
-    return validate_e8(root) if series == "E8" else validate_e6(root)
+    return validate_e8(root) if DATASET_SERIES[series] == "E8" else validate_e6(root)
 
 
 def _config_record(config: RunConfig) -> dict[str, Any]:
@@ -529,11 +541,16 @@ def run_specs(
     if supplementary and len(series) != 1:
         raise ValueError("Supplementary series cannot share a run directory")
     name = next(iter(supplementary), None)
-    held_out = name is not None and any(spec.split == "test" for spec in specs)
-    if client_for_seed is None and any(spec.variant != Comm.PRIORITY for spec in specs):
+    e9 = name in E9_DATASETS
+    held_out = e9 or (name is not None and any(spec.split == "test" for spec in specs))
+    if e9 and client_for_seed is not None:
+        raise ValueError("E9 accepts only offline execution")
+    if client_for_seed is None and any(
+        not Variant.parse(spec.variant).offline_planner for spec in specs
+    ):
         raise ValueError("the selection includes methods that require an LLM client")
     manifest = supplementary_manifest(name, data_root) if held_out else load_manifest(data_root)
-    if held_out and name in ("E7", "E8"):
+    if held_out and name in ("E7", "E8", *E9_DATASETS):
         expected = build_matrix(name, manifest)
         if name == "E8" and client_for_seed is None:
             expected = [spec for spec in expected if spec.variant == Comm.PRIORITY]
@@ -553,17 +570,17 @@ def run_specs(
         config = spec.run_config(scenario)
         if config.variant.centralized:
             public = PublicPlanningInput.from_scenario(scenario, config)
-            priority = config.variant.comm is Comm.PRIORITY
+            offline = config.variant.offline_planner
             identities[spec.name] = {
                 "spec": asdict(spec),
-                "llm_seed": None if priority else base_seed + spec.repeat,
+                "llm_seed": None if offline else base_seed + spec.repeat,
                 "scenario_sha256": file_sha256(data_root / spec.profile),
                 "config": _config_record(config),
                 "metadata": asdict(Environment(scenario, config).metadata),
                 "input_sha256": prompt_sha256(public_text(public)),
-                "prompt_version": PRIORITY_VERSION if priority else CENTRAL_PROMPT_VERSION,
-                "system_sha256": {} if priority else {CENTRAL_ACTOR: prompt_sha256(CENTRAL_PROMPT)},
-                "tools_sha256": {} if priority else {"planning": fingerprint(PORTFOLIO_TOOLS)},
+                "prompt_version": central_method_version(config.variant),
+                "system_sha256": {} if offline else {CENTRAL_ACTOR: prompt_sha256(CENTRAL_PROMPT)},
+                "tools_sha256": {} if offline else {"planning": fingerprint(PORTFOLIO_TOOLS)},
             }
             continue
         resolved = config.apply(scenario)
@@ -648,7 +665,7 @@ def run_specs(
                 raise RuntimeError("Run halted after an environment failure")
             scenario = load_scenario(data_root / spec.profile)
             config = spec.run_config(scenario)
-            if config.variant.comm is Comm.PRIORITY:
+            if config.variant.offline_planner:
                 episode = run_centralized_episode(scenario, config)
             else:
                 assert client_for_seed is not None
@@ -770,9 +787,19 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if any(r["audit_issues"] for r in rows) else 0
 
     supplementary = args.series in SUPPLEMENTARY
+    e9 = args.series in E9_DATASETS
+    offline = args.priority_only or e9
     if args.priority_only and args.series not in ("E6", "E8"):
         parser.error("--priority-only is exclusive to E6 and E8")
-    default_root = E8_ROOT if args.series == "E8" else E6_ROOT if supplementary else DATA_ROOT
+    if e9 and (args.profiles or args.variants or args.baseline_only or args.repeats != 4):
+        parser.error("E9 requires the entire frozen matrix")
+    default_root = (
+        E8_ROOT
+        if DATASET_SERIES.get(args.series) == "E8"
+        else E6_ROOT
+        if supplementary
+        else DATA_ROOT
+    )
     data_root = args.data_root or default_root
     manifest = (
         supplementary_manifest(args.series, data_root)
@@ -801,7 +828,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         counts = {"series": args.series, "episodes": len(specs)}
         if supplementary:
-            counts["offline_episodes"] = sum(spec.variant == Comm.PRIORITY for spec in specs)
+            counts["offline_episodes"] = sum(
+                Variant.parse(s.variant).offline_planner for s in specs
+            )
             counts["llm_episodes"] = len(specs) - counts["offline_episodes"]
         print(json.dumps(counts))
         return 0
@@ -824,7 +853,7 @@ def main(argv: list[str] | None = None) -> int:
     model = args.model or (E6_MODEL if supplementary else DEFAULT_MODEL)
     if (
         supplementary
-        and not args.priority_only
+        and not offline
         and (
             provider != "mistral"
             or model != E6_MODEL
@@ -837,10 +866,12 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"{args.series} requires the frozen Mistral model and decoding configuration")
     effort = None if args.reasoning_effort == "omit" else args.reasoning_effort
     base = LLMConfig(model=model, temperature=args.temperature, reasoning_effort=effort)
-    llm = provider_config(provider, base, base_url=args.base_url)
-    if args.priority_only:
+    llm = None if e9 else provider_config(provider, base, base_url=args.base_url)
+    if offline:
         actual_context = None
         runtime = {"provider": None, "git_commit": _command_output("git", "rev-parse", "HEAD")}
+        if e9:
+            runtime["git_dirty"] = bool(_command_output("git", "status", "--porcelain"))
     elif is_local(provider):
         actual_context = loaded_context_length(llm)
         if actual_context != args.context_length:
@@ -870,9 +901,7 @@ def main(argv: list[str] | None = None) -> int:
         specs,
         data_root,
         output_dir,
-        None
-        if args.priority_only
-        else lambda seed: OpenAICompatibleClient(replace(llm, seed=seed)),
+        None if offline else lambda seed: OpenAICompatibleClient(replace(llm, seed=seed)),
         args.llm_seed,
         actual_context,
         run_identity=runtime,
