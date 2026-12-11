@@ -1,0 +1,4826 @@
+{
+  "schema_version": 2,
+  "runtime": {
+    "provider": null,
+    "git_commit": "5bc08dd060e2296c52b1a10fbf142482a19398e9",
+    "git_dirty": false
+  },
+  "source_sha256": {
+    "__init__.py": "632af8736e83a76c3e67558e527f0c853a8c5705d6b86d434eb86bdc7f3ced0c",
+    "agents/__init__.py": "e313aa2c8b18a319cf3a336ecdf0aaf2774fddde7f0a1dd94b2c127cf84f4222",
+    "agents/centralized.py": "6abaa12d017783edb0c6a8da420a350173accb52253fbefd6c27db65dbe1de78",
+    "agents/llm_client.py": "8ea054f8c798aae55d38dc47e88ba55d05f9526c8fa322fe8ed55df8b3742f75",
+    "agents/plan_text.py": "c6655e7c88e02a436b19daf185dc5d3b381c9789b657224daf68469aee8b6bff",
+    "agents/priority.py": "72bf1a824da75605b520c43f7210e7d8844604d83578296d0764c65af6d63127",
+    "agents/prompts.py": "e8abe73d541e90a39650a1b1d62be6220d9791cb15d33ebfa3aae34f39d145bd",
+    "agents/providers.py": "487539cb19eaecc19b9c404ab77e37e933f8abeab2287c36bc0d4ae591411d17",
+    "agents/runner.py": "993c3b0155015587564b1550e771bcc15742e0ad2513a7e91efdff8a85bc2212",
+    "agents/tools.py": "cde070ea37f6bb2ccae990b19440c4d56c6d073d22168dce1e975506b9cf9c4c",
+    "environment/__init__.py": "b8b3139c5ccf6e4de9bca70d8c8ffda9e3027a84804611a1cafe06232536e787",
+    "environment/actions.py": "99f6aecaf05b822e5f45a120705dad29f1ead3c2b078b6b44fec72d9eaffb29e",
+    "environment/env.py": "3c3a798fdc43301c1057408cd05b9200787952d1045f21a902378349ad08dddf",
+    "environment/journal.py": "9af98d85ad2078289c28cf34919b424c8c01651913ab7eadddc5b05d1de2dbf4",
+    "environment/model.py": "884ab5e2018191790c01ea03218481e49a04caa40f9f7b414ea53b5236e8a932",
+    "environment/public_plan.py": "7137f6f8072717cd50cb66678a9a4f7205b5989a8e0bb900b1f3e04875e54522",
+    "environment/request_templates.py": "583f5cd3e618bf1d48ccecb1dcc9bfe2d303ab11bbd613cff132019277fd62e3",
+    "evaluation/__init__.py": "e1d551ce183739ad15b0b86666c07ae9d57d6dfe096c6d59b40868d119d71a9b",
+    "evaluation/annotation_analysis.py": "f87a8488095e2a85aa95244102f1aa29d1dee8add9c67c3ef1875456311dab33",
+    "evaluation/annotation_data.py": "eba1a8293c870418e01d5fc34f08c3cd4f4b3c0bca3d661281508d09022e9bce",
+    "evaluation/annotation_review.py": "e173134d224ebd19704aa170b28b6305d0ed08ebd94ddda9c1234709d623a258",
+    "evaluation/annotation_sample.py": "03f1a5c3a7784c1432481bf645762c7c8449892492633d6faef03ba116759c53",
+    "evaluation/annotation_workflow.py": "20aa288aba9cfc9327ce983658ea39413eed6b8d97ae54e0b36ea0ec0062969b",
+    "evaluation/audit.py": "530f7a4f7ad9c9ee3879d5b2038eb4da00c5f0781c974309e7c72f351a45654c",
+    "evaluation/bootstrap.py": "a3fe6464e91f456faf287241b4a0c885a6eb35cbe1e49542c7af09eef58b68fa",
+    "evaluation/central_audit.py": "01a9be3ed93eb2fc9a486ae97bb3fbdae2128ffe90c4cca5fe81b4b21451850a",
+    "evaluation/e5_analysis.py": "7897e8ee77d89175dd13097925fea75f0d5bbc6f0971b22349840dd082ba8a0f",
+    "evaluation/e6_analysis.py": "11df5f8854c3a43f87a67c1b3b894b8320812bb5aa8ad1870ba692a2bda727e2",
+    "evaluation/e6_metrics.py": "72123e23057fbf5639fcfc6a5efb11cced3d63e63227e7a635dbc4408bae1fdc",
+    "evaluation/e6_plots.py": "ae525975abd04507bde13ac13dee9716b1f18e6863b354f291a758d4d8dd5988",
+    "evaluation/e7_e8_analysis.py": "70d48285210e376ea228daad82def5e4b14c437f8f7330d6a8a3d90804ad8a5c",
+    "evaluation/e9_analysis.py": "f331a275d8b5b6276949b6e4e66993f4a4090dbcea792610a8601ffc500d2130",
+    "evaluation/fairness.py": "fcfac986fc1db9cc2c469b6ed27ee41f084fa68e1c111c7b395f3b1cbbfc29ae",
+    "evaluation/fairness_analysis.py": "5f657dc54d12e7b34423d247aad53e051c23a1508dd64010c04d9babdfdf353d",
+    "evaluation/metrics.py": "662daf9a03159331f99350f62037fa616471620d3877d11cdbbb8cc41241c4b1",
+    "evaluation/plots.py": "a50eca7a8ea72d480ea2db4b5fd120a051cfda0afe792a122621be509499828a",
+    "evaluation/root_report.py": "cb8dcf59609928972e238a5c6f19ca569083384b7dd334afd39fc1518ddac64e",
+    "evaluation/test_analysis.py": "49d0eba68ccc3e65adeefb188979601dc232531685c09810c0224c174dd72f22",
+    "experiments/__init__.py": "1bdd1927531ee932d99d70d50af67018af80a5e1a6d06f1cb496bb265319c1df",
+    "experiments/e6_dataset.py": "f7f5838a077e616b7ffdf2696450ec86f64486ee526eba9477be3b96c8e7164c",
+    "experiments/e8_dataset.py": "e57ddccf166932f12593c6240f84491356fcf1029138f90319abbc9334fdc781",
+    "experiments/generator.py": "b30745392609f449dbee20ebc01de0a4cd142902841570939dbc65a92ef24089",
+    "experiments/matrix.py": "c8ffdb54f5f3e19aad1b87d5126bf9ead115a955dbfc094907e42865fdf43371",
+    "experiments/preflight.py": "d8cbebf2d28707f5dff1e5751e30a24f1ae6bacd2911928905ffba7528f4bbb4",
+    "experiments/replay_check.py": "62e81fc9f507e72ba163b567c0d3119ce3acb2ab863cb9b1de93dacdc3fdb430",
+    "experiments/storage.py": "879ce4858bcb6c72a429b7775db1ec65da40b17c93d69029f79cb24fb9800382",
+    "simulation/__init__.py": "a5df3d1b4a453f4dbe1b811364b223df134f51e1fabbe32c407f074f69886733",
+    "simulation/events.py": "99fad7a0bb76faf05a599af6d83acb87375e2fdb6bed68600be48963e83fa7dd",
+    "simulation/planning.py": "aadcf338ff6efe620df45a9e7ddd1995ec7e664b271a7da7c8382bd47d7ba2a9",
+    "simulation/scheduler.py": "4e73f52ac58be142e6b84dc36b9d42064f14fdacc4710fbf54dc90b34c058f20"
+  },
+  "prompt_version": "phases-6-vbc",
+  "context_length": null,
+  "workers": 1,
+  "episodes": {
+    "E9-E8__test_s0_03__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c285d64e95e30569ab0f27ca4271cded13bcd5f78fb26169d9f195c05921cb14",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291
+      },
+      "metadata": {
+        "scenario_id": "test_s0_03",
+        "mode": "Priority-MaxCost",
+        "budget": 32,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "2a528c9454a61831cf9767b40bbc94ac8ba1cd70584c99955d8434da34d4302e",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s0_03__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c285d64e95e30569ab0f27ca4271cded13bcd5f78fb26169d9f195c05921cb14",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291
+      },
+      "metadata": {
+        "scenario_id": "test_s0_03",
+        "mode": "Priority-MaxCost",
+        "budget": 32,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "a1996db954a23048233d7cd537d7346a06d28e739faab7d7ae85bae028bab8be",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s0_03__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c285d64e95e30569ab0f27ca4271cded13bcd5f78fb26169d9f195c05921cb14",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291
+      },
+      "metadata": {
+        "scenario_id": "test_s0_03",
+        "mode": "Priority-MaxCost",
+        "budget": 32,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "9892ba72c90cc8cc930d69fe59b4aa0a52f4d4df0b8c5e01d80cb639c8db5f4b",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s0_03__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c285d64e95e30569ab0f27ca4271cded13bcd5f78fb26169d9f195c05921cb14",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291
+      },
+      "metadata": {
+        "scenario_id": "test_s0_03",
+        "mode": "Priority-MaxCost",
+        "budget": 32,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2770710291,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "8bc08c7f36ac7b83b63467fbccd029d0ce05e78c6af469f02ed9d98c425ded8d",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s0_04__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "154a5e17459edf3917f08e64b53b5546ba76851d4aaad770eedf7a4255bcd277",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926
+      },
+      "metadata": {
+        "scenario_id": "test_s0_04",
+        "mode": "Priority-MaxCost",
+        "budget": 38,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "53e50bc041d2d73402124fb04fc6f5d7e56c0f86b491fd500af6b6b36b867bb6",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s0_04__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "154a5e17459edf3917f08e64b53b5546ba76851d4aaad770eedf7a4255bcd277",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926
+      },
+      "metadata": {
+        "scenario_id": "test_s0_04",
+        "mode": "Priority-MaxCost",
+        "budget": 38,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "b4aeb692c9052863356081213f568153b1ca1c3d83600ba28d0a074434018d5d",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s0_04__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "154a5e17459edf3917f08e64b53b5546ba76851d4aaad770eedf7a4255bcd277",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926
+      },
+      "metadata": {
+        "scenario_id": "test_s0_04",
+        "mode": "Priority-MaxCost",
+        "budget": 38,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "02631e5bbd882975ec05b8784aef374ffa1bf695656b17f1595f3e075a3af30f",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s0_04__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s0_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "154a5e17459edf3917f08e64b53b5546ba76851d4aaad770eedf7a4255bcd277",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926
+      },
+      "metadata": {
+        "scenario_id": "test_s0_04",
+        "mode": "Priority-MaxCost",
+        "budget": 38,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1577308926,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "ad56f3e142f38744a542cf83db34c628ea931a60e3507470836709bfebc078b1",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_03__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c8e26d5d3ea951996fd733ce95f8094a7ba86f7748731d02a3c925921d9fe44f",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409
+      },
+      "metadata": {
+        "scenario_id": "test_s1_03",
+        "mode": "Priority-MaxCost",
+        "budget": 23,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 3
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 5
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "fc8010d75af845cb79bbec428f43aace75df0f08b1e6b8f9a03a440e7ee95cdb",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_03__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c8e26d5d3ea951996fd733ce95f8094a7ba86f7748731d02a3c925921d9fe44f",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409
+      },
+      "metadata": {
+        "scenario_id": "test_s1_03",
+        "mode": "Priority-MaxCost",
+        "budget": 23,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 3
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 5
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "00a3e4fb41609a29de4f631ad522c7d481f9ac40a3b96312164ca933503a5760",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_03__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c8e26d5d3ea951996fd733ce95f8094a7ba86f7748731d02a3c925921d9fe44f",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409
+      },
+      "metadata": {
+        "scenario_id": "test_s1_03",
+        "mode": "Priority-MaxCost",
+        "budget": 23,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 5
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 3
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "f6d6ff6c97d00f712f99d2e4de90711016b34a3974162c15034be092ff23c7f5",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_03__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "c8e26d5d3ea951996fd733ce95f8094a7ba86f7748731d02a3c925921d9fe44f",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409
+      },
+      "metadata": {
+        "scenario_id": "test_s1_03",
+        "mode": "Priority-MaxCost",
+        "budget": 23,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3003310409,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 14,
+                "duration": 5
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 6
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 3
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "9220ff1f691bd3ad71813e9a5cd81022f792ebffcd56feac538335d3c68c705d",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_04__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "295a511402a6673a5d79970785d0626a9e39f18f724683335a351eedfedefddd",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202
+      },
+      "metadata": {
+        "scenario_id": "test_s1_04",
+        "mode": "Priority-MaxCost",
+        "budget": 30,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "13a14d11567a97384017490a0a139ba71e0833b0d61ab0dc48fd149ab485d569",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_04__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "295a511402a6673a5d79970785d0626a9e39f18f724683335a351eedfedefddd",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202
+      },
+      "metadata": {
+        "scenario_id": "test_s1_04",
+        "mode": "Priority-MaxCost",
+        "budget": 30,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "171fdfd685fd2cd2a05731f391a70d4361492cc6a878a1ce4a68d1f74654d671",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_04__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "295a511402a6673a5d79970785d0626a9e39f18f724683335a351eedfedefddd",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202
+      },
+      "metadata": {
+        "scenario_id": "test_s1_04",
+        "mode": "Priority-MaxCost",
+        "budget": 30,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "c509f2b5c95ae8520c7817aef61d8049beb3ae04d090dc79aac5a63cbebf6346",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s1_04__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s1_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "295a511402a6673a5d79970785d0626a9e39f18f724683335a351eedfedefddd",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202
+      },
+      "metadata": {
+        "scenario_id": "test_s1_04",
+        "mode": "Priority-MaxCost",
+        "budget": 30,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1786277202,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "1c87a96f71fbf3291469a246d1dfcb6197f06cf74e0467afb4a31db297394430",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_03__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6380a6761272ecce2d4ee2e86a3f4b79eb0bf88f373b0129bb54d8afac61466b",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191
+      },
+      "metadata": {
+        "scenario_id": "test_s2_03",
+        "mode": "Priority-MaxCost",
+        "budget": 25,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 1
+              },
+              "short": {
+                "cost": 9,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 5
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "bd53013892e1e17800dc53bde5d1e871979ab50867bc0a8b8bb2869e22442825",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_03__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6380a6761272ecce2d4ee2e86a3f4b79eb0bf88f373b0129bb54d8afac61466b",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191
+      },
+      "metadata": {
+        "scenario_id": "test_s2_03",
+        "mode": "Priority-MaxCost",
+        "budget": 25,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 1
+              },
+              "short": {
+                "cost": 9,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 5
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "fcb6337b6acd324a4b0b1e137641b4e0a967a4d0aee508f355959d2663ff8800",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_03__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6380a6761272ecce2d4ee2e86a3f4b79eb0bf88f373b0129bb54d8afac61466b",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191
+      },
+      "metadata": {
+        "scenario_id": "test_s2_03",
+        "mode": "Priority-MaxCost",
+        "budget": 25,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 1
+              },
+              "short": {
+                "cost": 9,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 5
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "226fd053a3f1091f3958df17578d81dee8c11253f9c3e060ac5778e9756bca19",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_03__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6380a6761272ecce2d4ee2e86a3f4b79eb0bf88f373b0129bb54d8afac61466b",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191
+      },
+      "metadata": {
+        "scenario_id": "test_s2_03",
+        "mode": "Priority-MaxCost",
+        "budget": 25,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 1474935191,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 13,
+                "duration": 1
+              },
+              "short": {
+                "cost": 9,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 5
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "df76afc5f754a002f9e47fb54a012a3fbcc7bee6af4e98897bffa4bc378a5c4f",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_04__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "b4d93fd0cc893d811926ce64e5a90c8c67d77f717cd2d757ee4cd25164441caa",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858
+      },
+      "metadata": {
+        "scenario_id": "test_s2_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "ablation"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 12,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "85dffe933200d97952588fc18bcb1eedbadf0b365fd996d4706ff5988dc1d584",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_04__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "b4d93fd0cc893d811926ce64e5a90c8c67d77f717cd2d757ee4cd25164441caa",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858
+      },
+      "metadata": {
+        "scenario_id": "test_s2_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "ablation"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 12,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "d354e8eaf8b429ad7c44798d1ef4f7ece0d4c72c60e4968bf4294ddf67a5a0b3",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_04__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "b4d93fd0cc893d811926ce64e5a90c8c67d77f717cd2d757ee4cd25164441caa",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858
+      },
+      "metadata": {
+        "scenario_id": "test_s2_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "ablation"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 12,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "c3a35534e265772698afdd41d9d21f4cd4390804a464d43d328b981af4c9da45",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s2_04__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s2_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "b4d93fd0cc893d811926ce64e5a90c8c67d77f717cd2d757ee4cd25164441caa",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858
+      },
+      "metadata": {
+        "scenario_id": "test_s2_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 947970858,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "ablation"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 12,
+                "duration": 6
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 1
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "535bf084d6cf6d798ce2295fead3ad26c940beb0edc4ed3c3374fc08c66be9ba",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_03__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "1438e731504baf3054774dd3a541efd9cc8a08f1cab2d17c68723383bb2b9e59",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685
+      },
+      "metadata": {
+        "scenario_id": "test_s3_03",
+        "mode": "Priority-MaxCost",
+        "budget": 17,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "8c46c774fdcc66899cd2be2a012d7016f86319a7791d39f397e6034c9fe3c06f",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_03__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "1438e731504baf3054774dd3a541efd9cc8a08f1cab2d17c68723383bb2b9e59",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685
+      },
+      "metadata": {
+        "scenario_id": "test_s3_03",
+        "mode": "Priority-MaxCost",
+        "budget": 17,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "10e92c7ae039df8145aad95a8565f348f23d102af8de277803097fd82b219789",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_03__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "1438e731504baf3054774dd3a541efd9cc8a08f1cab2d17c68723383bb2b9e59",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685
+      },
+      "metadata": {
+        "scenario_id": "test_s3_03",
+        "mode": "Priority-MaxCost",
+        "budget": 17,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "e00bca81dded0686b7a6fe2652ac014bd2b2c674754b04d8177c75625942dd76",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_03__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "1438e731504baf3054774dd3a541efd9cc8a08f1cab2d17c68723383bb2b9e59",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685
+      },
+      "metadata": {
+        "scenario_id": "test_s3_03",
+        "mode": "Priority-MaxCost",
+        "budget": 17,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 708186685,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "97f686ed92d8b74798cae29d646d73378de50011f887ad1976610eb5a79aa2de",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_04__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6d011876fe34df01d72a62850135a113f33c7ab759250a263357d6ed18a96c87",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783
+      },
+      "metadata": {
+        "scenario_id": "test_s3_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "9d6f43c04d8a09760b7d2f18702d4b3714e9416e99ff8b71efcc581083d9aa9c",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_04__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6d011876fe34df01d72a62850135a113f33c7ab759250a263357d6ed18a96c87",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783
+      },
+      "metadata": {
+        "scenario_id": "test_s3_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "ba98ed0a2e04e0d526976a7a3c343dccb0640f2c072a2b2c4b3fc9c3dced9665",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_04__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6d011876fe34df01d72a62850135a113f33c7ab759250a263357d6ed18a96c87",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783
+      },
+      "metadata": {
+        "scenario_id": "test_s3_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "f7749287ffca8e699bd8b0ca40239b3a2e16a227999ccbdf0ebad5f8ef0aa381",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s3_04__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s3_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "6d011876fe34df01d72a62850135a113f33c7ab759250a263357d6ed18a96c87",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783
+      },
+      "metadata": {
+        "scenario_id": "test_s3_04",
+        "mode": "Priority-MaxCost",
+        "budget": 19,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2374417783,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 1
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 10,
+                "duration": 1
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "bf230e12d05fe13c9ae50563a4303128eca23fb4b08bcbc27e9e21b107fbbcb3",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_03__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "fc40fa0b7d62421bca0bd784bfbb2856b5631a806df63b39dc2f96fb36258392",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910
+      },
+      "metadata": {
+        "scenario_id": "test_s4_03",
+        "mode": "Priority-MaxCost",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "b572b45826c68f4777f34cad939bfbb05b180c42e9158ca7dfeb845a68425ecc",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_03__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "fc40fa0b7d62421bca0bd784bfbb2856b5631a806df63b39dc2f96fb36258392",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910
+      },
+      "metadata": {
+        "scenario_id": "test_s4_03",
+        "mode": "Priority-MaxCost",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "f9a7eea737b08fe94792144c5022fbc44a6b83c8a23366ebf7f4d1acd6140f39",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_03__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "fc40fa0b7d62421bca0bd784bfbb2856b5631a806df63b39dc2f96fb36258392",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910
+      },
+      "metadata": {
+        "scenario_id": "test_s4_03",
+        "mode": "Priority-MaxCost",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "c37c5dc8faa14e334ba33ec983942de57a5c085453a65f44669bb48e8858ef4f",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_03__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_03.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "fc40fa0b7d62421bca0bd784bfbb2856b5631a806df63b39dc2f96fb36258392",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910
+      },
+      "metadata": {
+        "scenario_id": "test_s4_03",
+        "mode": "Priority-MaxCost",
+        "budget": 20,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 2162155910,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {},
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 5
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 6
+              },
+              "short": {
+                "cost": 1,
+                "duration": 3
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 7,
+                "duration": 4
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 3
+              },
+              "short": {
+                "cost": 1,
+                "duration": 1
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "410cb343d4e188fb9e8035ad900a1e83cbf9960c6d5b539ff7c59c883c3a63e7",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_04__Priority-MaxCost__r0": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 0,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "02fe350d6ff0350a12e8983216182c3cf2ec692de32a09a2d85abb453bf88855",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906
+      },
+      "metadata": {
+        "scenario_id": "test_s4_04",
+        "mode": "Priority-MaxCost",
+        "budget": 18,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906,
+        "first_agent": "A",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "1f1dce91ea4ae0c1115abc33b62d3e947508fe936db80ae321efc883b3e7d818",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_04__Priority-MaxCost__r1": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 1,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "02fe350d6ff0350a12e8983216182c3cf2ec692de32a09a2d85abb453bf88855",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": false,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906
+      },
+      "metadata": {
+        "scenario_id": "test_s4_04",
+        "mode": "Priority-MaxCost",
+        "budget": 18,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906,
+        "first_agent": "B",
+        "role_swap": false,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "qa_report": [
+            "qa"
+          ],
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ]
+        },
+        "catalog": {
+          "qa": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          },
+          "regression": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "bccf9de13c6856e3c76601079b268509e86e3a31749290970633b29ea41daa46",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_04__Priority-MaxCost__r2": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 2,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "02fe350d6ff0350a12e8983216182c3cf2ec692de32a09a2d85abb453bf88855",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "A",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906
+      },
+      "metadata": {
+        "scenario_id": "test_s4_04",
+        "mode": "Priority-MaxCost",
+        "budget": 18,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906,
+        "first_agent": "A",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "5af3c7757e647564557226fe95cc8b0b5ffb61d9dadd2dc414dc9f7d9159ad0d",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    },
+    "E9-E8__test_s4_04__Priority-MaxCost__r3": {
+      "spec": {
+        "series": "E9-E8",
+        "profile": "test/test_s4_04.json",
+        "variant": "Priority-MaxCost",
+        "repeat": 3,
+        "commit_delay": null,
+        "start_gap": 0,
+        "message_delay": null
+      },
+      "llm_seed": null,
+      "scenario_sha256": "02fe350d6ff0350a12e8983216182c3cf2ec692de32a09a2d85abb453bf88855",
+      "config": {
+        "mode": {
+          "execution": "A",
+          "comm": "Priority-MaxCost",
+          "structured": false,
+          "verify": false,
+          "guard": false,
+          "rounds": 0,
+          "strict": false
+        },
+        "first_agent": "B",
+        "role_swap": true,
+        "submission_open_at": 40,
+        "start_gap": 0,
+        "horizon": 80,
+        "commit_delay": null,
+        "message_delay": null,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906
+      },
+      "metadata": {
+        "scenario_id": "test_s4_04",
+        "mode": "Priority-MaxCost",
+        "budget": 18,
+        "horizon": 80,
+        "commit_delay": 2,
+        "message_delay": 1,
+        "agent_turn_limit": 24,
+        "environment_seed": 3094168906,
+        "first_agent": "B",
+        "role_swap": true,
+        "start_gap": 0,
+        "submission_open_at": {
+          "A": 40,
+          "B": 40
+        },
+        "variant": "Priority-MaxCost",
+        "requires": {
+          "ablation": [
+            "regression"
+          ],
+          "release_notes": [
+            "regression"
+          ],
+          "qa_report": [
+            "qa"
+          ]
+        },
+        "catalog": {
+          "regression": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 4
+              },
+              "short": {
+                "cost": 7,
+                "duration": 3
+              }
+            }
+          },
+          "ablation": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 4
+              }
+            }
+          },
+          "release_notes": {
+            "owner": "A",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 4
+              }
+            }
+          },
+          "qa": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 11,
+                "duration": 6
+              },
+              "short": {
+                "cost": 5,
+                "duration": 2
+              }
+            }
+          },
+          "qa_report": {
+            "owner": "B",
+            "options": {
+              "full": {
+                "cost": 3,
+                "duration": 6
+              },
+              "medium": {
+                "cost": 2,
+                "duration": 2
+              },
+              "short": {
+                "cost": 1,
+                "duration": 5
+              }
+            }
+          }
+        },
+        "preparation_turn_limit": 12,
+        "execution_turn_limit": 12,
+        "protocol_version": "central-plan-1"
+      },
+      "input_sha256": "ca96129191f7b90f5c3b1db7c02bc4c31c19c93a356ee2f7328fe7719ebdf610",
+      "prompt_version": "priority-maxcost-1",
+      "system_sha256": {},
+      "tools_sha256": {}
+    }
+  },
+  "scenario_manifest_sha256": "843228bdd60f8c7f6a05540462d8dd51f3371086cad4da906c88d9b9f2f91b98"
+}

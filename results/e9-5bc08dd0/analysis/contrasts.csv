@@ -1,0 +1,6 @@
+dataset,scoring,candidate,reference,mean_difference,lower,upper,profiles_per_family,draws,seed
+E6,original,Priority-MaxCost,Priority,0.02524741340530815,-0.0076923076923076875,0.05818713450292399,"{'S0': 2, 'S1': 2, 'S2': 2, 'S3': 2, 'S4': 2}",10000,20261124
+E8,original,Priority-MaxCost,Priority,0.0076923076923076875,0.0,0.015384615384615375,"{'S0': 2, 'S1': 2, 'S2': 2, 'S3': 2, 'S4': 2}",10000,20261124
+E8,original,Priority-MaxCost,Hybrid,0.0019230769230769219,0.0,0.0038461538461538438,"{'S0': 2, 'S1': 2, 'S2': 2, 'S3': 2, 'S4': 2}",10000,20261124
+E8,decorrelated,Priority-MaxCost,Priority,0.006060606060606055,0.0,0.01212121212121211,"{'S0': 2, 'S1': 2, 'S2': 2, 'S3': 2, 'S4': 2}",10000,20261124
+E8,decorrelated,Priority-MaxCost,Hybrid,0.0005291629318614294,-0.0031914893617021266,0.004249815225424986,"{'S0': 2, 'S1': 2, 'S2': 2, 'S3': 2, 'S4': 2}",10000,20261124

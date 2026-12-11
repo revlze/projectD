@@ -1,0 +1,5 @@
+E9-E6: 40 completed, 0 audit issues
+E9-E8: 40 completed, 0 audit issues
+Both subsets: 0 budget violations, 0 LLM calls, $0 estimated API cost
+Independent second execution: 80/80 matched manifests, plans, summaries and journals after excluding only measured planning and execution wall time.
+All four analysis CSV files matched byte for byte.
