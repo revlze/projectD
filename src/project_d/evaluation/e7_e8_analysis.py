@@ -124,7 +124,14 @@ E8_OPERATION_METRICS = (
 )
 
 
-def complete_run(root: Path, series: str, data_root: Path):
+def complete_run(
+    root: Path,
+    series: str,
+    data_root: Path,
+    *,
+    variants: tuple[str, ...] | None = None,
+    historical: bool = False,
+):
     frozen = supplementary_manifest(series, data_root)
     identity = json.loads((root / "run_manifest.json").read_bytes())
     specs = build_matrix(series, frozen)
@@ -134,11 +141,13 @@ def complete_run(root: Path, series: str, data_root: Path):
         raise ValueError("the run did not use this frozen dataset and scoring manifest")
     store = RunStore(root, identity)
     for spec in specs:
+        if variants is not None and spec.variant not in variants:
+            continue
         path = data_root / spec.profile
         expected = identity["episodes"][spec.name]
         if expected["spec"] != asdict(spec) or expected["scenario_sha256"] != file_sha256(path):
             raise ValueError(f"{spec.name}: manifest does not describe the frozen cell")
-        saved = store.load(spec.name, archive_incomplete=False)
+        saved = store.load(spec.name, archive_incomplete=False, historical=historical)
         if saved is None:
             raise ValueError(f"{spec.name}: missing successful receipt")
         scenario = load_scenario(path)
