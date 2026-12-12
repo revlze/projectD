@@ -4,6 +4,8 @@ Research project on coordinating LLM agents that compete for a shared, limited r
 
 The research design and target contracts are in [docs/protocol.md](docs/protocol.md), [docs/system_spec.md](docs/system_spec.md), and [docs/experiments.md](docs/experiments.md). E0-E9 are complete.
 
+Source repository: [revlze/agent-resource-coordination](https://github.com/revlze/agent-resource-coordination).
+
 ## Structure
 
 ```
